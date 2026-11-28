@@ -20,9 +20,9 @@
 site_name: NeuroComp Docs
 site_description: "Notas pessoais sobre computação aplicada à neurociência: guias técnicos, código e referências — começando por um guia completo de EEG."
 site_author: NeuroComp Docs
-site_url: https://ariiialves.github.io/EEG-Docs/
-repo_url: https://github.com/AriiiAlves/EEG-Docs
-repo_name: AriiiAlves/EEG-Docs
+site_url: https://ariiialves.github.io/NeuroComp-Docs/
+repo_url: https://github.com/AriiiAlves/NeuroComp-Docs
+repo_name: AriiiAlves/NeuroComp-Docs
 edit_uri: edit/main/docs/
 remote_branch: gh-pages
 remote_name: origin

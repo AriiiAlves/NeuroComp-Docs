@@ -11,7 +11,6 @@ NeuroComp Docs (raiz do repositório)
 ├── Makefile                    ← atalhos: make serve | build | deploy | novo-topico | figuras | tabelas | testar
 ├── requirements.txt            ← dependências (site + análise)
 ├── README.md / CLAUDE.md       ← instruções para pessoas e para assistentes de código
-├── SPECS.md                    ← especificação original deste guia
 ├── overrides/home.html         ← modelo da página inicial (hero animado + cartões de tópicos)
 ├── scripts/
 │   ├── gerar_figuras.py        ← figuras didáticas (simulações, sinais sintéticos, modelo direto)

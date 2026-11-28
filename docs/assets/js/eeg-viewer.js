@@ -1,5 +1,5 @@
 /*
- * EEG-Docs — Visualizador de EEG no navegador
+ * NeuroComp Docs — Visualizador de EEG no navegador
  * -------------------------------------------
  * Lê arquivos EDF/EDF+/BDF localmente (nada é enviado a servidores), aplica
  * montagens (referencial, média comum, bipolar longitudinal/transversal),

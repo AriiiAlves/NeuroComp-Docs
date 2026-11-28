@@ -2,7 +2,7 @@
 
 Notas pessoais sobre **computação aplicada à neurociência**, publicadas como site estático com **MkDocs + Material for MkDocs**. Conteúdo em português do Brasil, organizado em **tópicos** independentes.
 
-Site: <https://ariiialves.github.io/EEG-Docs/>
+Site: <https://ariiialves.github.io/NeuroComp-Docs/>
 
 | Tópico | Pasta | Conteúdo |
 |---|---|---|
@@ -107,7 +107,7 @@ O ícone de tradução no cabeçalho abre a página atual traduzida automaticame
 
 ## Editando o Guia Técnico em EEG
 
-Veja **[docs/eeg/referencias/como-editar.md](docs/eeg/referencias/como-editar.md)** (também publicado no site): estrutura, figuras, tabelas geradas, testes de código e convenções editoriais. A especificação original do guia está em `SPECS.md`.
+Veja **[docs/eeg/referencias/como-editar.md](docs/eeg/referencias/como-editar.md)** (também publicado no site): estrutura, figuras, tabelas geradas, testes de código e convenções editoriais.
 
 ## Licenças dos dados usados
 

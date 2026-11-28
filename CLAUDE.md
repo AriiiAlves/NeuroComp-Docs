@@ -1,7 +1,7 @@
 # CLAUDE.md: instruções para assistentes de código neste projeto
 
 ## O que é
-**NeuroComp Docs**: site estático de notas pessoais sobre computação aplicada à neurociência (português do Brasil), feito com MkDocs + Material for MkDocs. O conteúdo é dividido em **tópicos** (uma pasta por tópico em `docs/<topico>/`). O primeiro tópico é o **Guia Técnico em EEG** (`docs/eeg/`), cuja especificação original está em `SPECS.md`. Visão geral e fluxo de trabalho em `README.md`.
+**NeuroComp Docs**: site estático de notas pessoais sobre computação aplicada à neurociência (português do Brasil), feito com MkDocs + Material for MkDocs. O conteúdo é dividido em **tópicos** (uma pasta por tópico em `docs/<topico>/`). O primeiro tópico é o **Guia Técnico em EEG** (`docs/eeg/`). Visão geral e fluxo de trabalho em `README.md`.
 
 ## Ambiente
 - Python em `.venv/` (use `.venv/bin/python`, `.venv/bin/mkdocs`). Dependências em `requirements.txt`.
