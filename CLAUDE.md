@@ -1,23 +1,31 @@
 # CLAUDE.md: instruções para assistentes de código neste projeto
 
 ## O que é
-Site estático de documentação técnica sobre EEG (português do Brasil), feito com MkDocs + Material for MkDocs. Especificação original em `SPECS.md`.
+**NeuroComp Docs**: site estático de notas pessoais sobre computação aplicada à neurociência (português do Brasil), feito com MkDocs + Material for MkDocs. O conteúdo é dividido em **tópicos** (uma pasta por tópico em `docs/<topico>/`). O primeiro tópico é o **Guia Técnico em EEG** (`docs/eeg/`), cuja especificação original está em `SPECS.md`. Visão geral e fluxo de trabalho em `README.md`.
 
 ## Ambiente
 - Python em `.venv/` (use `.venv/bin/python`, `.venv/bin/mkdocs`). Dependências em `requirements.txt`.
 - Dados de exemplo baixados para `~/mne_data` (MNE, MOABB) e para `.testes/<pagina>/` (EEGDash).
 
 ## Comandos
-- `make serve`: pré-visualização. `make build`: build estrito (deve terminar sem avisos).
-- `make tabelas`, `make figuras`, `make figuras-mne`, `make bibliografia`: regeneram conteúdo derivado.
-- `.venv/bin/python scripts/testar_codigo.py [filtro] [--pasta docs/...]`: executa os blocos ```python de cada página como um script.
+- `make serve`: pré-visualização. `make build`: build estrito (deve terminar sem avisos). `make deploy`: publica no GitHub Pages.
+- `make novo-topico SLUG=... TITULO="..."` e `make nova-pagina TOPICO=... TITULO="..."`: criam arquivos e entradas no `nav:` (`scripts/novo.py`).
+- Guia de EEG: `make tabelas`, `make figuras`, `make figuras-mne`, `make bibliografia` regeneram conteúdo derivado; `.venv/bin/python scripts/testar_codigo.py [filtro] [--pasta docs/eeg/...]` executa os blocos ```python de cada página como um script.
 
-## Regras ao editar
-1. Conteúdo em `docs/<secao>/*.md`. Toda página nova precisa entrar no `nav:` do `mkdocs.yml`.
-2. **Não edite `docs/_gerado/`** nem `docs/referencias/bibliografia.md` à mão: são gerados por `scripts/`.
-3. Toda página termina com `## Referências` (lista numerada; DOI quando houver). Depois de mudar referências, rode `make bibliografia`.
-4. Código nas páginas da trilha (`docs/05-analise/trilha`), do pré-processamento (`docs/06-preprocessamento`) e dos datasets (`docs/07-datasets`) deve ser **autocontido e executável**. Blocos que não devem rodar começam com `# nao-executar`. Após alterar código, rode o teste da página.
-5. Figuras: crie funções em `scripts/gerar_figuras.py` (registre em `FIGURAS`) e referencie `../assets/figuras/<nome>.svg` com a classe `{ .fig }`.
-6. Confira as APIs contra as versões instaladas (`inspect.signature`) antes de documentar funções.
-7. Links internos são relativos entre arquivos `.md` (o MkDocs os converte). O build estrito acusa links quebrados.
-8. Ao relatar resultados numéricos nas páginas, use os valores obtidos nos testes (logs em `.testes/*.log`).
+## Estrutura
+- `docs/index.md` + `overrides/home.html`: página inicial (hero animado: `docs/assets/js/home.js`, `docs/assets/css/home.css`). Os cartões de tópicos são gerados por `scripts/hook_topicos.py` a partir do `nav:` e da front matter `topico:` de cada `docs/<topico>/index.md`; não os escreva à mão.
+- `overrides/main.html` + `docs/assets/js/traducao.js`: menu de idioma (tradução automática via Google Tradutor, baseada em `site_url`).
+- `docs/assets/`: só recursos compartilhados pelo site inteiro. Figuras e dados de um tópico ficam em `docs/<topico>/assets/`.
+
+## Regras ao editar (todo o site)
+1. Toda página nova precisa entrar no `nav:` do `mkdocs.yml`, dentro do seu tópico. Novos tópicos entram acima do marcador `# ── NOVOS TÓPICOS`.
+2. Links internos são relativos entre arquivos `.md` (o MkDocs os converte). O build estrito acusa links quebrados.
+3. Não reescreva o conteúdo autoral dos tópicos que o usuário escreve: ajuste estrutura e formatação apenas quando pedido.
+
+## Regras do Guia Técnico em EEG (`docs/eeg/`)
+1. **Não edite `docs/eeg/_gerado/`** nem `docs/eeg/referencias/bibliografia.md` à mão: são gerados por `scripts/`. Snippets são incluídos com `--8<-- "eeg/_gerado/arquivo.md"`.
+2. Toda página termina com `## Referências` (lista numerada; DOI quando houver). Depois de mudar referências, rode `make bibliografia`.
+3. Código nas páginas da trilha (`docs/eeg/05-analise/trilha`), do pré-processamento (`docs/eeg/06-preprocessamento`) e dos datasets (`docs/eeg/07-datasets`) deve ser **autocontido e executável**. Blocos que não devem rodar começam com `# nao-executar`. Após alterar código, rode o teste da página.
+4. Figuras: crie funções em `scripts/gerar_figuras.py` (registre em `FIGURAS`; saída em `docs/eeg/assets/figuras/`) e referencie `../assets/figuras/<nome>.svg` com a classe `{ .fig }`.
+5. Confira as APIs contra as versões instaladas (`inspect.signature`) antes de documentar funções.
+6. Ao relatar resultados numéricos nas páginas, use os valores obtidos nos testes (logs em `.testes/*.log`).

@@ -26,12 +26,12 @@ STI	TRIG	n/a	n/a	n/a	n/a	good	canal de trigger
 
 Colunas (schema oficial):
 
---8<-- "_gerado/bids_channels.md"
+--8<-- "eeg/_gerado/bids_channels.md"
 
 ### Tipos de canal aceitos (`type`)
 
 ??? example "Ver todos os tipos de canal do schema"
-    --8<-- "_gerado/bids_tipos_canal.md"
+    --8<-- "eeg/_gerado/bids_tipos_canal.md"
 
 Mapeamento usual com o MNE: `EEG→eeg`, `EOG/HEOG/VEOG→eog`, `ECG→ecg`, `EMG→emg`, `TRIG→stim`, `MISC→misc`, `RESP→resp`, `GSR→gsr`, `TEMP→temp`.
 
@@ -52,7 +52,7 @@ Cz	0.0004	-0.0092	0.1005	cup	Ag/AgCl	2.9
 
 Colunas (schema oficial):
 
---8<-- "_gerado/bids_electrodes.md"
+--8<-- "eeg/_gerado/bids_electrodes.md"
 
 ## `_coordsystem.json`
 
@@ -71,13 +71,13 @@ Colunas (schema oficial):
 
 ### Sistemas de coordenadas aceitos para EEG
 
---8<-- "_gerado/bids_coord_sistemas.md"
+--8<-- "eeg/_gerado/bids_coord_sistemas.md"
 
 **CapTrak** (o mais comum para EEG digitalizado): eixos **RAS**, com **x** de LPA para RPA, **y** em direção ao násio (perpendicular a x) e **z** para cima; origem aproximadamente entre LPA e RPA. É equivalente ao sistema *head* do MNE (Neuromag).
 
 ### Campos do `_coordsystem.json` (schema oficial)
 
---8<-- "_gerado/bids_coordsystem.md"
+--8<-- "eeg/_gerado/bids_coordsystem.md"
 
 ## Com o MNE-BIDS
 

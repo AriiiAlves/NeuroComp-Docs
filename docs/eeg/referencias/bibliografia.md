@@ -299,7 +299,7 @@
 - Eisermann M, Kaminska A, Moutard ML, et al. Normal EEG in childhood: from neonates to adolescents. *Neurophysiol Clin*. 2013;43(1):35–65. [doi:10.1016/j.neucli.2012.09.091](https://doi.org/10.1016/j.neucli.2012.09.091)  
   <small>Citada em: [Desenvolvimento e envelhecimento](../01-neurociencia/desenvolvimento.md)</small>
 - Em `scripts/gerar_figuras.py`, crie uma função `fig_minha()` que termine com `salvar(fig, "minha_figura")`.  
-  <small>Citada em: [Como editar este site](../referencias/como-editar.md)</small>
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Engel AK, Fries P. Beta-band oscillations — signalling the status quo? *Curr Opin Neurobiol*. 2010;20(2):156–165. [doi:10.1016/j.conb.2010.02.015](https://doi.org/10.1016/j.conb.2010.02.015)  
   <small>Citada em: [Geração de oscilações](../01-neurociencia/oscilacoes.md)</small>
 - Eriksen BA, Eriksen CW. Effects of noise letters upon the identification of a target letter in a nonsearch task. *Percept Psychophys*. 1974;16(1):143–149. [doi:10.3758/BF03203267](https://doi.org/10.3758/BF03203267)  
@@ -363,7 +363,7 @@
 - Gramann K, Gwin JT, Ferris DP, et al. Cognition in action: imaging brain/body dynamics in mobile humans. *Rev Neurosci*. 2011;22(6):593–608. [doi:10.1515/RNS.2011.047](https://doi.org/10.1515/RNS.2011.047)  
   <small>Citada em: [Equipamentos](../02-aquisicao/equipamentos.md)</small>
 - Gramfort A, Luessi M, Larson E, et al. MEG and EEG data analysis with MNE-Python. *Front Neurosci*. 2013;7:267. [doi:10.3389/fnins.2013.00267](https://doi.org/10.3389/fnins.2013.00267)  
-  <small>Citada em: [4. Visualização de EEG](../04-visualizacao/index.md), [5. Análise de dados de EEG](../05-analise/index.md), [6. Pré-processamento de EEG](../06-preprocessamento/index.md), [Catálogo de sistemas de eletrodos](../02-aquisicao/catalogo-de-eletrodos.md), [EEG-Docs — Guia Técnico de Eletroencefalografia](../index.md), [Eventos, anotações e epochs](../03-dados/eventos-anotacoes-epochs.md), [Galeria de gráficos do MNE](../04-visualizacao/graficos-mne.md), [Glossário](../referencias/glossario.md), [MNE: estruturas de dados](../05-analise/mne-estruturas.md)</small>
+  <small>Citada em: [4. Visualização de EEG](../04-visualizacao/index.md), [5. Análise de dados de EEG](../05-analise/index.md), [6. Pré-processamento de EEG](../06-preprocessamento/index.md), [Catálogo de sistemas de eletrodos](../02-aquisicao/catalogo-de-eletrodos.md), [Eventos, anotações e epochs](../03-dados/eventos-anotacoes-epochs.md), [Galeria de gráficos do MNE](../04-visualizacao/graficos-mne.md), [Glossário](../referencias/glossario.md), [Guia Técnico em EEG](../index.md), [MNE: estruturas de dados](../05-analise/mne-estruturas.md)</small>
 - Gramfort A, Luessi M, Larson E, et al. MNE software for processing MEG and EEG data. *NeuroImage*. 2014;86:446–460. [doi:10.1016/j.neuroimage.2013.10.027](https://doi.org/10.1016/j.neuroimage.2013.10.027)  
   <small>Citada em: [09 · Localização de fontes com o template fsaverage](../05-analise/trilha/09-fontes.md), [5. Análise de dados de EEG](../05-analise/index.md), [MNE: o objeto `Raw`](../05-analise/mne-raw.md)</small>
 - Gratton G, Coles MGH, Donchin E. A new method for off-line removal of ocular artifact. *Electroencephalogr Clin Neurophysiol*. 1983;55(4):468–484. [doi:10.1016/0013-4694(83)90135-9](https://doi.org/10.1016/0013-4694(83)90135-9)  
@@ -696,7 +696,7 @@
 - Nunez PL, Srinivasan R. *Electric Fields of the Brain*. 2nd ed. Oxford University Press; 2006 (cap. 7, "Recording strategies, reference issues"). ISBN 978-0-19-505038-7.  
   <small>Citada em: [Montagens e referências](../02-aquisicao/montagens.md)</small>
 - Nunez PL, Srinivasan R. *Electric Fields of the Brain: The Neurophysics of EEG*. 2nd ed. Oxford University Press; 2006. ISBN 978-0-19-505038-7.  
-  <small>Citada em: [1. Neurociência do EEG](../01-neurociencia/index.md), [A origem do sinal EEG](../01-neurociencia/origem-do-sinal.md), [EEG-Docs — Guia Técnico de Eletroencefalografia](../index.md), [Glossário](../referencias/glossario.md)</small>
+  <small>Citada em: [1. Neurociência do EEG](../01-neurociencia/index.md), [A origem do sinal EEG](../01-neurociencia/origem-do-sinal.md), [Glossário](../referencias/glossario.md), [Guia Técnico em EEG](../index.md)</small>
 - Nuwer M. Assessment of digital EEG, quantitative EEG, and EEG brain mapping: report of the American Academy of Neurology and the American Clinical Neurophysiology Society. *Neurology*. 1997;49(1):277–292. [doi:10.1212/WNL.49.1.277](https://doi.org/10.1212/WNL.49.1.277)  
   <small>Citada em: [06 · Análise espectral e bandas de frequência](../05-analise/trilha/06-espectral.md), [Desordens neurológicas](../01-neurociencia/desordens-neurologicas.md)</small>
 - Nuwer MR, Hovda DA, Schrader LM, Vespa PM. Routine and quantitative EEG in mild traumatic brain injury. *Clin Neurophysiol*. 2005;116(9):2001–2025. [doi:10.1016/j.clinph.2005.05.008](https://doi.org/10.1016/j.clinph.2005.05.008)  
@@ -752,7 +752,7 @@
 - Pernet C, Garrido MI, Gramfort A, et al. Issues and recommendations from the OHBM COBIDAS MEEG committee for reproducible EEG and MEG research. *Nat Neurosci*. 2020;23:1473–1483. [doi:10.1038/s41593-020-00709-0](https://doi.org/10.1038/s41593-020-00709-0)  
   <small>Citada em: [02 · Análise exploratória e controle de qualidade](../05-analise/trilha/02-analise-exploratoria.md), [6. Pré-processamento de EEG](../06-preprocessamento/index.md), [Como usar este guia](../como-usar.md), [Compartilhamento, anonimização e ética](../03-dados/compartilhamento.md), [Pipeline completo comentado](../06-preprocessamento/pipeline-completo.md), [Pipelines padronizados](../06-preprocessamento/pipelines.md)</small>
 - Pernet CR, Appelhoff S, Gorgolewski KJ, et al. EEG-BIDS, an extension to the brain imaging data structure for electroencephalography. *Sci Data*. 2019;6:103. [doi:10.1038/s41597-019-0104-8](https://doi.org/10.1038/s41597-019-0104-8)  
-  <small>Citada em: [3. Dados de EEG](../03-dados/index.md), [BIDS: canais, eletrodos e sistemas de coordenadas](../03-dados/bids-canais-eletrodos.md), [BIDS: hierarquia de pastas e nomes de arquivos](../03-dados/bids-hierarquia.md), [BIDS: o arquivo `_eeg.json`](../03-dados/bids-eeg-json.md), [BIDS: referência completa gerada do schema oficial](../03-dados/bids-referencia-schema.md), [BIDS: visão geral](../03-dados/bids-visao-geral.md), [EEG-Docs — Guia Técnico de Eletroencefalografia](../index.md), [EEGDash: visão geral](../07-datasets/eegdash.md), [Formatos de arquivo](../03-dados/formatos.md)</small>
+  <small>Citada em: [3. Dados de EEG](../03-dados/index.md), [BIDS: canais, eletrodos e sistemas de coordenadas](../03-dados/bids-canais-eletrodos.md), [BIDS: hierarquia de pastas e nomes de arquivos](../03-dados/bids-hierarquia.md), [BIDS: o arquivo `_eeg.json`](../03-dados/bids-eeg-json.md), [BIDS: referência completa gerada do schema oficial](../03-dados/bids-referencia-schema.md), [BIDS: visão geral](../03-dados/bids-visao-geral.md), [EEGDash: visão geral](../07-datasets/eegdash.md), [Formatos de arquivo](../03-dados/formatos.md), [Guia Técnico em EEG](../index.md)</small>
 - Perrin F, Pernier J, Bertrand O, Echallier JF. Spherical splines for scalp potential and current density mapping. *Electroencephalogr Clin Neurophysiol*. 1989;72(2):184–187. [doi:10.1016/0013-4694(89)90180-6](https://doi.org/10.1016/0013-4694(89)90180-6)  
   <small>Citada em: [Canais ruins e interpolação](../06-preprocessamento/canais-ruins.md), [Montagens e referências](../02-aquisicao/montagens.md)</small>
 - Perslev M, Darkner S, Kempfner L, et al. U-Sleep: resilient high-frequency sleep staging. *npj Digit Med*. 2021;4:72. [doi:10.1038/s41746-021-00440-5](https://doi.org/10.1038/s41746-021-00440-5)  
@@ -797,7 +797,7 @@
 - Rechtschaffen A, Kales A. *A Manual of Standardized Terminology, Techniques and Scoring System for Sleep Stages of Human Subjects*. UCLA Brain Information Service; 1968.  
   <small>Citada em: [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
 - Registre-a em `FIGURAS = {..., "minha": fig_minha}`.  
-  <small>Citada em: [Como editar este site](../referencias/como-editar.md)</small>
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Risinger MW, Engel J Jr, Van Ness PC, Henry TR, Crandall PH. Ictal localization of temporal lobe seizures with scalp/sphenoidal recordings. *Neurology*. 1989;39(10):1288–1293. [doi:10.1212/WNL.39.10.1288](https://doi.org/10.1212/WNL.39.10.1288)  
   <small>Citada em: [Epilepsia](../01-neurociencia/epilepsia.md)</small>
 - Rivet B, Souloumiac A, Attina V, Gibert G. xDAWN algorithm to enhance evoked potentials: application to brain–computer interface. *IEEE Trans Biomed Eng*. 2009;56(8):2035–2043. [doi:10.1109/TBME.2009.2012869](https://doi.org/10.1109/TBME.2009.2012869)  
@@ -807,9 +807,9 @@
 - Robbins KA, Touryan J, Mullen T, Kothe C, Bigdely-Shamlo N. How sensitive are EEG results to preprocessing methods: a benchmarking study. *IEEE Trans Neural Syst Rehabil Eng*. 2020;28(5):1081–1090. [doi:10.1109/TNSRE.2020.2980223](https://doi.org/10.1109/TNSRE.2020.2980223)  
   <small>Citada em: [6. Pré-processamento de EEG](../06-preprocessamento/index.md)</small>
 - Rode `make bibliografia` para atualizar a bibliografia consolidada.  
-  <small>Citada em: [Como editar este site](../referencias/como-editar.md)</small>
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Rode `python scripts/gerar_figuras.py minha`.  
-  <small>Citada em: [Como editar este site](../referencias/como-editar.md)</small>
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Rommel C, Paillard J, Moreau T, Gramfort A. Data augmentation for learning predictive models on EEG: a systematic comparison. *J Neural Eng*. 2022;19(6):066020. [doi:10.1088/1741-2552/aca220](https://doi.org/10.1088/1741-2552/aca220)  
   <small>Citada em: [12 · Deep learning com Braindecode](../05-analise/trilha/12-deep-learning.md), [Braindecode: referência das principais funções](../05-analise/braindecode-referencia.md)</small>
 - Rosenberg RS, Van Hout S. The American Academy of Sleep Medicine inter-scorer reliability program: sleep stage scoring. *J Clin Sleep Med*. 2013;9(1):81–87. [doi:10.5664/jcsm.2350](https://doi.org/10.5664/jcsm.2350)  
@@ -840,7 +840,7 @@
 - Scheffer IE, Berkovic S, Capovilla G, et al. ILAE classification of the epilepsies: position paper of the ILAE Commission for Classification and Terminology. *Epilepsia*. 2017;58(4):512–521. [doi:10.1111/epi.13709](https://doi.org/10.1111/epi.13709)  
   <small>Citada em: [Epilepsia](../01-neurociencia/epilepsia.md)</small>
 - Schirrmeister RT, Springenberg JT, Fiederer LDJ, et al. Deep learning with convolutional neural networks for EEG decoding and visualization. *Hum Brain Mapp*. 2017;38(11):5391–5420. [doi:10.1002/hbm.23730](https://doi.org/10.1002/hbm.23730)  
-  <small>Citada em: [12 · Deep learning com Braindecode](../05-analise/trilha/12-deep-learning.md), [5. Análise de dados de EEG](../05-analise/index.md), [Braindecode: referência das principais funções](../05-analise/braindecode-referencia.md), [Braindecode: visão geral](../05-analise/braindecode.md), [Catálogo de datasets de referência](../07-datasets/catalogo.md), [EEG-Docs — Guia Técnico de Eletroencefalografia](../index.md), [EEGDash: referência da API e tutorial](../07-datasets/eegdash-referencia.md), [Eventos, anotações e epochs](../03-dados/eventos-anotacoes-epochs.md)</small>
+  <small>Citada em: [12 · Deep learning com Braindecode](../05-analise/trilha/12-deep-learning.md), [5. Análise de dados de EEG](../05-analise/index.md), [Braindecode: referência das principais funções](../05-analise/braindecode-referencia.md), [Braindecode: visão geral](../05-analise/braindecode.md), [Catálogo de datasets de referência](../07-datasets/catalogo.md), [EEGDash: referência da API e tutorial](../07-datasets/eegdash-referencia.md), [Eventos, anotações e epochs](../03-dados/eventos-anotacoes-epochs.md), [Guia Técnico em EEG](../index.md)</small>
 - Schlögl A. GDF — A general dataformat for biosignals. *arXiv*. 2006. [arXiv:cs/0608052](https://arxiv.org/abs/cs/0608052)  
   <small>Citada em: [Formatos de arquivo](../03-dados/formatos.md)</small>
 - Schmitt SE, Pargeon K, Frechette ES, et al. Extreme delta brush: a unique EEG pattern in adults with anti-NMDA receptor encephalitis. *Neurology*. 2012;79(11):1094–1100. [doi:10.1212/WNL.0b013e3182698cd8](https://doi.org/10.1212/WNL.0b013e3182698cd8)  
@@ -850,7 +850,7 @@
 - Schomer DL, Lopes da Silva FH (eds). *Niedermeyer's Electroencephalography*. 7th ed. Oxford University Press; 2018. ISBN 978-0-19-022848-4.  
   <small>Citada em: [1. Neurociência do EEG](../01-neurociencia/index.md), [Variantes normais e padrões benignos](../01-neurociencia/variantes-normais.md)</small>
 - Schomer DL, Lopes da Silva FH (eds). *Niedermeyer's Electroencephalography: Basic Principles, Clinical Applications, and Related Fields*. 7th ed. Oxford University Press; 2018. ISBN 978-0-19-022848-4.  
-  <small>Citada em: [EEG-Docs — Guia Técnico de Eletroencefalografia](../index.md)</small>
+  <small>Citada em: [Guia Técnico em EEG](../index.md)</small>
 - Schreuder M, Blankertz B, Tangermann M. A new auditory multi-class brain-computer interface paradigm: spatial hearing as an informative cue. *PLoS One*. 2010;5(4):e9813. [doi:10.1371/journal.pone.0009813](https://doi.org/10.1371/journal.pone.0009813)  
   <small>Citada em: [EEGDash: referência da API e tutorial](../07-datasets/eegdash-referencia.md)</small>
 - Schreuder M, Rost T, Tangermann M. Listen, you are writing! Speeding up online spelling with a dynamic auditory BCI. *Front Neurosci*. 2011;5:112. [doi:10.3389/fnins.2011.00112](https://doi.org/10.3389/fnins.2011.00112)  
@@ -972,7 +972,7 @@
 - Usakli AB. Improvement of EEG signal acquisition: an electrical aspect for state of the art of front end. *Comput Intell Neurosci*. 2010;2010:630649. [doi:10.1155/2010/630649](https://doi.org/10.1155/2010/630649)  
   <small>Citada em: [2. Aquisição do EEG](../02-aquisicao/index.md), [Amplificadores e digitalização](../02-aquisicao/amplificadores.md), [Fundamentos de eletricidade para EEG](../02-aquisicao/fundamentos-eletricos.md), [Teoria do ruído elétrico](../02-aquisicao/teoria-do-ruido.md)</small>
 - Use na página:  
-  <small>Citada em: [Como editar este site](../referencias/como-editar.md)</small>
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Uusitalo MA, Ilmoniemi RJ. Signal-space projection method for separating MEG or EEG into components. *Med Biol Eng Comput*. 1997;35(2):135–140. [doi:10.1007/BF02534144](https://doi.org/10.1007/BF02534144)  
   <small>Citada em: [Rejeição e correção de artefatos](../06-preprocessamento/rejeicao.md)</small>
 

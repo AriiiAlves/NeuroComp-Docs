@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Gera todas as figuras didáticas do site em docs/assets/figuras/.
+Gera todas as figuras didáticas do site em docs/eeg/assets/figuras/.
 
 Uso:
     python scripts/gerar_figuras.py            # gera todas
@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 from scipy import signal  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
-SAIDA = RAIZ / "docs" / "assets" / "figuras"
+SAIDA = RAIZ / "docs" / "eeg" / "assets" / "figuras"
 SAIDA.mkdir(parents=True, exist_ok=True)
 
 # Paleta consistente com docs/assets/css/extra.css

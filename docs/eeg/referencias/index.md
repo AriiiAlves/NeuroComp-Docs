@@ -4,9 +4,9 @@ Esta seção reúne o material de apoio do guia:
 
 | Página | Conteúdo |
 |---|---|
-| [Bibliografia completa](bibliografia.md) | Todas as referências citadas no site, deduplicadas e em ordem alfabética, com links para as páginas que as citam (gerada automaticamente) |
+| [Bibliografia completa](bibliografia.md) | Todas as referências citadas no guia, deduplicadas e em ordem alfabética, com links para as páginas que as citam (gerada automaticamente) |
 | [Glossário](glossario.md) | Definições de termos técnicos de neurofisiologia, aquisição, processamento de sinais e aprendizado de máquina |
-| [Como editar este site](como-editar.md) | Estrutura do projeto, scripts de geração e teste, como adicionar páginas, figuras e referências |
+| [Como editar este guia](como-editar.md) | Estrutura do projeto, scripts de geração e teste, como adicionar páginas, figuras e referências |
 
 ## Referências
 

@@ -27,7 +27,7 @@
 
 Tabela completa (gerada do schema oficial):
 
---8<-- "_gerado/bids_dataset_description.md"
+--8<-- "eeg/_gerado/bids_dataset_description.md"
 
 !!! tip "Licença"
     Para dados abertos, **CC0** é a mais comum (exigida pelo OpenNeuro) e maximiza reuso. Alternativas: CC-BY-4.0 (exige atribuição), PDDL, ODbL. Verifique compatibilidade com o consentimento dos participantes e com a LGPD (ver [Compartilhamento](compartilhamento.md)).
@@ -70,7 +70,7 @@ sub-03	41	F	L	patient	clozapine
 
 Colunas definidas pelo schema:
 
---8<-- "_gerado/bids_participants.md"
+--8<-- "eeg/_gerado/bids_participants.md"
 
 !!! danger "Privacidade"
     `participant_id` deve ser um **pseudônimo** (nunca nome, iniciais, prontuário ou CPF). Datas de nascimento e de exame são identificáveis: prefira **idade** (em anos, com casas decimais se necessário) e desloque datas (*date shifting*). Idades > 89 anos são agrupadas em algumas legislações (HIPAA).
@@ -85,7 +85,7 @@ ses-pre	2026-03-01T09:30:00	34.2	baseline
 ses-post	2026-06-01T09:45:00	34.5	after_treatment
 ```
 
---8<-- "_gerado/bids_sessions.md"
+--8<-- "eeg/_gerado/bids_sessions.md"
 
 ## `scans.tsv` (por sujeito/sessão)
 
@@ -97,7 +97,7 @@ eeg/sub-01_ses-01_task-oddball_run-1_eeg.vhdr	2026-03-01T09:42:13
 eeg/sub-01_ses-01_task-rest_acq-eyesclosed_eeg.vhdr	2026-03-01T10:15:02
 ```
 
---8<-- "_gerado/bids_scans.md"
+--8<-- "eeg/_gerado/bids_scans.md"
 
 ## `.bidsignore`
 

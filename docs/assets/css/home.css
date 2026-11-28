@@ -1,0 +1,359 @@
+/* =====================================================================
+   NeuroComp Docs — página inicial (carregado só por overrides/home.html)
+   ===================================================================== */
+
+:root {
+  --nc-noite: #070919;
+  --nc-noite-2: #0d1130;
+  --nc-noite-3: #1a2156;
+  --nc-claro: #c5cae9;
+  --nc-destaque-1: #8c9eff;
+  --nc-destaque-2: #ff9e5e;
+}
+
+/* Cabeçalho com a mesma cor do hero, só nesta página */
+.md-header,
+.md-header[data-md-state="shadow"],
+.md-header--shadow {
+  background-color: var(--nc-noite);
+  box-shadow: none;
+}
+.md-tabs { background-color: var(--nc-noite); }
+
+/* ------------------------------------------------------------------ hero */
+.nc-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(24rem, 70vh, 36rem);
+  color: #fff;
+  background:
+    radial-gradient(110% 85% at 50% 38%, var(--nc-noite-3) 0%, var(--nc-noite-2) 42%, var(--nc-noite) 100%);
+}
+
+.nc-hero__ondas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Escurece o centro para o título ficar legível sobre as ondas */
+.nc-hero__vinheta {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 22% at 50% 64%, rgba(7, 9, 25, .7) 0%, transparent 100%),
+    radial-gradient(40% 30% at 50% 45%, rgba(7, 9, 25, .55) 0%, transparent 100%);
+}
+
+.nc-hero__conteudo {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.2rem 5.5rem;
+  text-align: center;
+}
+
+.nc-hero__sobretitulo {
+  margin: 0 0 1rem;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--nc-claro);
+  opacity: .85;
+}
+
+.nc-hero__titulo {
+  margin: 0;
+  font-size: clamp(2.3rem, 7.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  color: #fff;
+  filter: drop-shadow(0 0 1.4rem rgba(92, 107, 192, .45));
+}
+.nc-hero__parte { display: inline-block; }
+.nc-hero__parte--2 {
+  background: linear-gradient(100deg, var(--nc-destaque-1) 0%, #b39ddb 45%, var(--nc-destaque-2) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  background-size: 200% 100%;
+  animation: nc-brilho 9s ease-in-out infinite alternate;
+}
+.nc-hero__parte--3 {
+  margin-left: .22em;
+  font-weight: 300;
+  color: rgba(255, 255, 255, .86);
+  text-shadow: 0 0 .6rem rgba(7, 9, 25, .9);   /* traço fino legível sobre as ondas */
+}
+
+.nc-hero__subtitulo {
+  max-width: 34rem;
+  margin: 1.1rem auto 0;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .76);
+}
+
+.nc-hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .7rem;
+  margin-top: 1.8rem;
+}
+
+.nc-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .6rem 1.15rem;
+  border: 1px solid rgba(197, 202, 233, .35);
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #fff;
+  background: rgba(255, 255, 255, .05);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+.nc-botao svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+.nc-botao:hover, .nc-botao:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(197, 202, 233, .7);
+  transform: translateY(-1px);
+}
+.nc-botao--primario {
+  border-color: transparent;
+  background: linear-gradient(100deg, #5c6bc0, #7e57c2);
+  box-shadow: 0 .4rem 1.4rem -0.4rem rgba(92, 107, 192, .8);
+}
+.nc-botao--primario:hover, .nc-botao--primario:focus-visible {
+  border-color: transparent;
+  background: linear-gradient(100deg, #6f7dd0, #9068d4);
+}
+.nc-botao:focus-visible { outline: 2px solid var(--nc-destaque-2); outline-offset: 2px; }
+
+/* Legenda das faixas (canto inferior direito) */
+.nc-hero__legenda {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 3.6rem;
+  display: flex;
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .7rem;
+  color: rgba(255, 255, 255, .5);
+}
+.nc-hero__legenda li { display: flex; align-items: center; gap: .25rem; }
+.nc-hero__legenda li::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 .4rem var(--c);
+}
+
+/* Borda inferior em forma de onda, na cor do fundo da página */
+.nc-hero__borda {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3.2rem;
+  fill: var(--md-default-bg-color);
+}
+
+/* Entrada suave dos textos */
+.nc-hero__sobretitulo, .nc-hero__titulo, .nc-hero__subtitulo, .nc-hero__acoes {
+  animation: nc-surgir .9s cubic-bezier(.2, .7, .2, 1) both;
+}
+.nc-hero__titulo    { animation-delay: .08s; }
+.nc-hero__subtitulo { animation-delay: .2s; }
+.nc-hero__acoes     { animation-delay: .32s; }
+.nc-hero__parte--2  { animation: nc-brilho 9s ease-in-out infinite alternate; }
+
+@keyframes nc-surgir {
+  from { opacity: 0; transform: translateY(.8rem); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nc-brilho {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+/* ------------------------------------------------------------- conteúdo */
+/* O hero já tem o título; o conteúdo começa logo abaixo */
+.md-main__inner { margin-top: 0; }
+.md-content__inner { padding-top: .4rem; }
+.md-content__inner::before { display: none; }
+
+.nc-secao { text-align: center; margin: .6rem auto 1.6rem; max-width: 36rem; }
+.nc-secao__sobretitulo {
+  margin: 0;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+}
+.md-typeset .nc-secao__titulo {
+  margin: .3rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--md-default-fg-color);
+}
+.nc-secao__texto { margin: .5rem 0 0; color: var(--md-default-fg-color--light); }
+
+/* ------------------------------------------------------------- cartões */
+.nc-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 23rem));
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.md-typeset a.nc-cartao {
+  --nc-cor: var(--md-primary-fg-color);
+  --nc-cor-texto: var(--nc-cor);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem 1.35rem 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .8rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  box-shadow: 0 .1rem .3rem rgba(0, 0, 0, .04);
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, border-color .25s;
+}
+[data-md-color-scheme="slate"] .md-typeset a.nc-cartao {
+  --nc-cor-texto: color-mix(in srgb, var(--nc-cor) 55%, #fff);
+  background: color-mix(in srgb, var(--md-default-bg-color) 92%, #fff);
+}
+/* faixa de cor no topo */
+.md-typeset a.nc-cartao::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--nc-cor), color-mix(in srgb, var(--nc-cor) 30%, var(--md-accent-fg-color)));
+}
+.md-typeset a.nc-cartao:hover,
+.md-typeset a.nc-cartao:focus-visible {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--nc-cor) 45%, transparent);
+  box-shadow: 0 1rem 2rem -1rem color-mix(in srgb, var(--nc-cor) 55%, transparent);
+  color: var(--md-default-fg-color);
+}
+.md-typeset a.nc-cartao:focus-visible { outline: 2px solid var(--nc-cor-texto); outline-offset: 3px; }
+
+.nc-cartao__topo { display: flex; align-items: center; justify-content: space-between; }
+.nc-cartao__icone {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .65rem;
+  background: color-mix(in srgb, var(--nc-cor) 14%, transparent);
+}
+.nc-cartao__icone svg { width: 1.4rem; height: 1.4rem; fill: var(--nc-cor-texto); }
+.nc-cartao__status {
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+  background: color-mix(in srgb, var(--md-accent-fg-color) 12%, transparent);
+}
+.md-typeset .nc-cartao__titulo {
+  margin: .9rem 0 .35rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+.md-typeset .nc-cartao__descricao {
+  margin: 0;
+  font-size: .7rem;
+  line-height: 1.55;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset ul.nc-cartao__secoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: .9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ul.nc-cartao__secoes li {
+  margin: 0;
+  padding: .08rem .45rem;
+  border-radius: .3rem;
+  font-size: .58rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-fg-color--lightest);
+}
+.nc-cartao__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: .64rem;
+  color: var(--md-default-fg-color--light);
+}
+.nc-cartao__abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  font-weight: 700;
+  color: var(--nc-cor-texto);
+}
+.nc-cartao__abrir svg { width: 1rem; height: 1rem; fill: currentColor; transition: transform .25s; }
+.md-typeset a.nc-cartao:hover .nc-cartao__abrir svg { transform: translateX(3px); }
+
+/* ---------------------------------------------------------------- sobre */
+.nc-sobre {
+  max-width: 46rem;
+  margin: 3rem auto 1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.nc-sobre h2 { margin-top: 0; }
+.nc-sobre .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+
+/* ------------------------------------------------------------ responsivo */
+@media screen and (max-width: 44.9375em) {
+  .nc-hero__conteudo { padding: 2.4rem 1rem 5rem; }
+  .nc-hero__legenda { right: 50%; transform: translateX(50%); bottom: 3.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-hero__sobretitulo, .nc-hero__titulo, .nc-hero__subtitulo,
+  .nc-hero__acoes, .nc-hero__parte--2 { animation: none; }
+  .md-typeset a.nc-cartao, .nc-botao { transition: none; }
+}

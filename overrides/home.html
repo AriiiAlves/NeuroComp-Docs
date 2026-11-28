@@ -1,0 +1,107 @@
+{#-
+  NeuroComp Docs: modelo da página inicial (usado por docs/index.md via `template: home.html`).
+
+  - Hero: animação de ondas (docs/assets/js/home.js) com o nome do site por cima.
+    Textos do hero vêm da front matter `hero:` de docs/index.md.
+  - Cartões: um por tópico, montados por scripts/hook_topicos.py a partir do `nav:`
+    e da front matter `topico:` de cada docs/<topico>/index.md.
+  - Abaixo dos cartões entra o conteúdo Markdown de docs/index.md.
+  Estilos em docs/assets/css/home.css (carregado só nesta página).
+-#}
+{% extends "main.html" %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/css/home.css' | url }}">
+{% endblock %}
+
+{% block hero %}
+  {% set hero = page.meta.hero or {} %}
+  <section class="nc-hero" aria-labelledby="nc-hero-titulo">
+    <canvas class="nc-hero__ondas" aria-hidden="true"></canvas>
+    <div class="nc-hero__vinheta" aria-hidden="true"></div>
+    <div class="nc-hero__conteudo">
+      {% if hero.sobretitulo %}
+        <p class="nc-hero__sobretitulo">{{ hero.sobretitulo }}</p>
+      {% endif %}
+      <h1 id="nc-hero-titulo" class="nc-hero__titulo" translate="no">
+        {%- for parte in (hero.titulo or [config.site_name]) -%}
+          <span class="nc-hero__parte nc-hero__parte--{{ loop.index }}">{{ parte }}</span>
+        {%- endfor -%}
+      </h1>
+      {% if hero.subtitulo %}
+        <p class="nc-hero__subtitulo">{{ hero.subtitulo }}</p>
+      {% endif %}
+      <div class="nc-hero__acoes">
+        <a class="nc-botao nc-botao--primario" href="#topicos">
+          Explorar tópicos
+          {% include ".icons/material/arrow-down.svg" %}
+        </a>
+        <label class="nc-botao" for="__search">
+          {% include ".icons/material/magnify.svg" %}
+          Buscar nas notas
+        </label>
+      </div>
+    </div>
+    <ul class="nc-hero__legenda" aria-label="Faixas de frequência representadas na animação" translate="no">
+      <li style="--c: var(--eeg-delta)">δ</li>
+      <li style="--c: var(--eeg-theta)">θ</li>
+      <li style="--c: var(--eeg-alpha)">α</li>
+      <li style="--c: var(--eeg-beta)">β</li>
+      <li style="--c: var(--eeg-gamma)">γ</li>
+    </ul>
+    <svg class="nc-hero__borda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 C180,78 360,82 540,58 C720,34 900,8 1080,22 C1260,36 1350,58 1440,52 L1440,80 L0,80 Z"></path>
+    </svg>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section id="topicos" class="nc-topicos">
+    <header class="nc-secao">
+      <p class="nc-secao__sobretitulo">Tópicos</p>
+      <h2 class="nc-secao__titulo">Por onde começar</h2>
+      {% if page.meta.hero and page.meta.hero.chamada_topicos %}
+        <p class="nc-secao__texto">{{ page.meta.hero.chamada_topicos }}</p>
+      {% endif %}
+    </header>
+
+    <div class="nc-cartoes">
+      {% for t in topicos %}
+        <a class="nc-cartao" href="{{ t.url | url }}"{% if t.cor %} style="--nc-cor: {{ t.cor }}"{% endif %}>
+          <div class="nc-cartao__topo">
+            <span class="nc-cartao__icone">{% include ".icons/" ~ t.icone ~ ".svg" %}</span>
+            {% if t.status %}<span class="nc-cartao__status">{{ t.status }}</span>{% endif %}
+          </div>
+          <h3 class="nc-cartao__titulo">{{ t.titulo }}</h3>
+          <p class="nc-cartao__descricao">{{ t.descricao }}</p>
+          {% if t.subsecoes %}
+            <ul class="nc-cartao__secoes">
+              {% for s in t.subsecoes %}<li>{{ s }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+          <div class="nc-cartao__rodape">
+            <span>
+              {{ t.n_paginas }} {{ "página" if t.n_paginas == 1 else "páginas" }}
+              {%- if t.subsecoes %} · {{ t.subsecoes | length }} {{ "seção" if t.subsecoes | length == 1 else "seções" }}{% endif %}
+            </span>
+            <span class="nc-cartao__abrir">
+              Abrir {% include ".icons/material/arrow-right.svg" %}
+            </span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if page.content %}
+    <section class="nc-sobre">
+      {{ page.content }}
+    </section>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'assets/js/home.js' | url }}"></script>
+{% endblock %}

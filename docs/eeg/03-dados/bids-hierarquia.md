@@ -65,7 +65,7 @@ Formato: `<chave>-<rótulo>`. A **ordem** é definida pela especificação e dev
 
 Tabela gerada do schema oficial com as entidades permitidas para cada arquivo de EEG:
 
---8<-- "_gerado/bids_entidades_eeg.md"
+--8<-- "eeg/_gerado/bids_entidades_eeg.md"
 
 !!! warning "Erros de nomenclatura frequentes"
     - `sub-01_rest_eeg.edf`: falta `task-`. Correto: `sub-01_task-rest_eeg.edf`.

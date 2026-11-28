@@ -1,0 +1,40 @@
+{#-
+  NeuroComp Docs: extensões do modelo base do Material, valem para TODAS as páginas.
+
+  - <meta nc:site-url>: endereço público do site (site_url do mkdocs.yml), usado
+    pelo seletor de idioma para montar o link da tradução automática.
+  - <template id="nc-idioma">: menu de idioma (ícone de tradução no cabeçalho);
+    docs/assets/js/traducao.js o insere no cabeçalho e ajusta os links para a
+    página atual. Não usamos `extra.alternate` do Material porque ele trata os
+    idiomas como sites independentes (busca o sitemap.xml de cada um), o que
+    não funciona com o proxy do Google Tradutor.
+-#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta name="nc:site-url" content="{{ config.site_url }}">
+{% endblock %}
+
+{% block scripts %}
+  <template id="nc-idioma">
+    <div class="md-header__option nc-idioma">
+      <div class="md-select">
+        <button class="md-header__button md-icon" aria-label="Idioma / Language" title="Idioma / Language">
+          {% include ".icons/material/translate.svg" %}
+        </button>
+        <div class="md-select__inner">
+          <ul class="md-select__list">
+            <li class="md-select__item">
+              <a class="md-select__link" data-idioma="pt" lang="pt-BR" translate="no">Português (original)</a>
+            </li>
+            <li class="md-select__item">
+              <a class="md-select__link" data-idioma="en" lang="en" translate="no">English (auto-translated)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </template>
+  {{ super() }}
+{% endblock %}

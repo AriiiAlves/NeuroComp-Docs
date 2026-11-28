@@ -8,7 +8,7 @@ baixado automaticamente por mne.datasets.eegbci (~2 MB por run).
 Uso:
     python scripts/gerar_figuras_mne.py
 
-As figuras são salvas em docs/assets/figuras/mne/.
+As figuras são salvas em docs/eeg/assets/figuras/mne/.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import numpy as np  # noqa: E402
 
 mne.set_log_level("ERROR")
 RAIZ = Path(__file__).resolve().parents[1]
-SAIDA = RAIZ / "docs" / "assets" / "figuras" / "mne"
+SAIDA = RAIZ / "docs" / "eeg" / "assets" / "figuras" / "mne"
 SAIDA.mkdir(parents=True, exist_ok=True)
 PREVIA = os.environ.get("EEG_FIG_PREVIA")
 

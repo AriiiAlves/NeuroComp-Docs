@@ -2,7 +2,7 @@
 """
 Executa o código Python das páginas do site para garantir que ele funciona.
 
-Para cada página (por padrão, todas em docs/05-analise/trilha/), extrai os
+Para cada página (por padrão, todas em docs/eeg/05-analise/trilha/), extrai os
 blocos ```python na ordem em que aparecem e os executa num único processo
 (cada página = um script). Blocos cuja primeira linha contém "# nao-executar"
 são pulados (ex.: exigem GPU, dados credenciados ou interface gráfica).
@@ -10,7 +10,7 @@ são pulados (ex.: exigem GPU, dados credenciados ou interface gráfica).
 Uso:
     python scripts/testar_codigo.py                     # todas as páginas da trilha
     python scripts/testar_codigo.py 05-erp 06           # filtra por parte do nome
-    python scripts/testar_codigo.py --pasta docs/06-preprocessamento
+    python scripts/testar_codigo.py --pasta docs/eeg/06-preprocessamento
     python scripts/testar_codigo.py --mostrar 05-erp    # só imprime o script gerado
 
 Saída: tabela com OK/FALHOU e tempo; scripts gerados ficam em .testes/.
@@ -61,7 +61,7 @@ def extrair(md: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("filtros", nargs="*")
-    ap.add_argument("--pasta", default="docs/05-analise/trilha")
+    ap.add_argument("--pasta", default="docs/eeg/05-analise/trilha")
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--mostrar", action="store_true")
     a = ap.parse_args()
@@ -93,7 +93,7 @@ def main() -> int:
             print(textwrap.indent(proc.stderr[-2500:], "    | "))
         # Artefatos que o site exibe: o JSON de QC do pipeline completo
         for qc in tmp.rglob("*_qc.json"):
-            destino = RAIZ / "docs" / "_gerado" / "qc_pipeline_exemplo.json"
+            destino = RAIZ / "docs" / "eeg" / "_gerado" / "qc_pipeline_exemplo.json"
             destino.write_text(qc.read_text(encoding="utf-8"), encoding="utf-8")
     falhas = [r for r in resultados if not r[1]]
     print(f"\n{len(resultados) - len(falhas)}/{len(resultados)} páginas OK")

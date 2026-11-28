@@ -143,7 +143,7 @@ m = Labram.from_pretrained("<usuario>/<repositorio-labram>")   # depois: m.reset
 
 ### Tabela de modelos (gerada automaticamente)
 
---8<-- "_gerado/braindecode_modelos.md"
+--8<-- "eeg/_gerado/braindecode_modelos.md"
 
 ## Treinamento: `EEGClassifier` e `EEGRegressor`
 

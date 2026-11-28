@@ -52,7 +52,7 @@ onset	duration	sample	trial_type	value	stim_file	response_time	accuracy
 
 ## Colunas
 
---8<-- "_gerado/bids_events.md"
+--8<-- "eeg/_gerado/bids_events.md"
 
 Colunas adicionais **comuns e aceitas** (definidas no JSON): `value` (código numérico ou texto do marcador), `sample` (índice da amostra), `trial` (número do ensaio), `accuracy`, condições experimentais (`congruency`, `load`, `block`).
 

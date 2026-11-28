@@ -126,7 +126,7 @@ O JSON de QC documenta **o que foi feito e com que resultado**: canais ruins, co
 
 ??? example "QC obtido na execução de teste"
     ```json
-    --8<-- "_gerado/qc_pipeline_exemplo.json"
+    --8<-- "eeg/_gerado/qc_pipeline_exemplo.json"
     ```
 
 **Leitura do QC acima:** 5 canais ruins (incluindo P9/P10, próximos às mastoides e frequentemente ruidosos), 3 componentes oculares removidos e todas as epochs mantidas após o reparo do autoreject. A diferença N2 em FCz é quase nula aqui porque o pipeline usa **todos os ensaios** (inclusive erros) e **referência média**. Na [Trilha 05](../05-analise/trilha/05-erp.md), com ensaios corretos e referência P9/P10, o efeito aparece. Escolhas de pré-processamento mudam resultados: documente-as.

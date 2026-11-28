@@ -2,12 +2,12 @@
 """
 Gera tabelas de referência (Markdown) a partir de fontes oficiais/programáticas:
 
-  1. docs/_gerado/montagens.md   ← montagens embutidas no MNE-Python
+  1. docs/eeg/_gerado/montagens.md   ← montagens embutidas no MNE-Python
                                    (nomes de canais de cada sistema de eletrodos)
-  2. docs/_gerado/bids_*.md      ← schema oficial do BIDS (pacote bidsschematools)
+  2. docs/eeg/_gerado/bids_*.md      ← schema oficial do BIDS (pacote bidsschematools)
 
 Esses arquivos são incluídos nas páginas com a sintaxe de snippets:
-    --8<-- "_gerado/montagens.md"
+    --8<-- "eeg/_gerado/montagens.md"
 
 Uso:
     python scripts/gerar_tabelas.py
@@ -20,7 +20,7 @@ from __future__ import annotations
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-SAIDA = RAIZ / "docs" / "_gerado"
+SAIDA = RAIZ / "docs" / "eeg" / "_gerado"
 SAIDA.mkdir(parents=True, exist_ok=True)
 
 NIVEL = {
@@ -92,7 +92,7 @@ def gerar_montagens() -> None:
             resumo.append(f"| [`{nome}`](#{_ancora(nome)}) | {n} | {_limpa(desc)} |")
             corpo.append(f"#### `{nome}` {{#{_ancora(nome)}}}\n")
             corpo.append(f"**{n} eletrodos** — {_limpa(desc)}\n")
-            fig = RAIZ / "docs" / "assets" / "figuras" / "montagens" / f"{nome}.svg"
+            fig = RAIZ / "docs" / "eeg" / "assets" / "figuras" / "montagens" / f"{nome}.svg"
             if fig.exists():
                 corpo.append(f'??? example "Ver mapa de posições de `{nome}`"\n'
                              f'    ![{nome}](../assets/figuras/montagens/{nome}.svg){{ .fig loading=lazy width="520" }}\n')
@@ -107,7 +107,7 @@ def gerar_montagens() -> None:
             corpo.append(f"#### `{nome}`\n\n<div class=\"canais\">{' · '.join(m.ch_names)}</div>\n")
     (SAIDA / "montagens_resumo.md").write_text(CABECALHO + "\n".join(resumo) + "\n", encoding="utf-8")
     (SAIDA / "montagens.md").write_text("\n".join(linhas + corpo), encoding="utf-8")
-    print("  ✓ docs/_gerado/montagens.md, montagens_resumo.md")
+    print("  ✓ docs/eeg/_gerado/montagens.md, montagens_resumo.md")
 
 
 def _ancora(nome: str) -> str:
@@ -231,7 +231,7 @@ def gerar_bids() -> None:
     linhas.append("\nTambém são aceitos os templates padrão: " + ", ".join(
         f"`{v}`" for v in enums["_StandardTemplateCoordSys"]["enum"]) + ".\n")
     (SAIDA / "bids_coord_sistemas.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
-    print("  ✓ docs/_gerado/bids_*.md")
+    print("  ✓ docs/eeg/_gerado/bids_*.md")
 
 
 # ---------------------------------------------------------------------------
@@ -266,7 +266,7 @@ def gerar_braindecode() -> None:
         n += 1
     linhas.insert(2, f"**{n} arquiteturas** disponíveis em `braindecode.models`.\n\n")
     (SAIDA / "braindecode_modelos.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
-    print("  ✓ docs/_gerado/braindecode_modelos.md")
+    print("  ✓ docs/eeg/_gerado/braindecode_modelos.md")
 
 
 if __name__ == "__main__":

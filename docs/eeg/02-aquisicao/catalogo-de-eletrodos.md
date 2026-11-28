@@ -30,7 +30,7 @@ montage = mne.channels.read_custom_montage("minha_touca.elc")
 
 ## Resumo de todas as montagens
 
---8<-- "_gerado/montagens_resumo.md"
+--8<-- "eeg/_gerado/montagens_resumo.md"
 
 ## Diferenças entre famílias de nomenclatura
 
@@ -47,7 +47,7 @@ montage = mne.channels.read_custom_montage("minha_touca.elc")
 
 ## Catálogo completo
 
---8<-- "_gerado/montagens.md"
+--8<-- "eeg/_gerado/montagens.md"
 
 ## Outros sistemas não incluídos no MNE
 

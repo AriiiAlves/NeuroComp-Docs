@@ -1,11 +1,11 @@
-# EEG-Docs: atalhos de desenvolvimento
+# NeuroComp Docs: atalhos de desenvolvimento
 # Uso: make <alvo>        (requer o ambiente .venv; veja README.md)
 
 PY := .venv/bin/python
 MKDOCS := .venv/bin/mkdocs
 export NO_MKDOCS_2_WARNING := 1
 
-.PHONY: help serve build figuras figuras-mne tabelas bibliografia testar testar-trilha tudo deploy limpar
+.PHONY: help serve build novo-topico nova-pagina figuras figuras-mne tabelas bibliografia testar testar-trilha tudo deploy limpar
 
 help:            ## Mostra esta ajuda
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -16,13 +16,29 @@ serve:           ## Servidor local com recarga automática (http://127.0.0.1:800
 build:           ## Gera o site estático em site/ (falha se houver avisos)
 	$(MKDOCS) build --strict
 
-figuras:         ## Regenera as figuras didáticas (docs/assets/figuras/)
+# --- Conteúdo ---------------------------------------------------------------
+# Exemplos:
+#   make novo-topico SLUG=ml TITULO="Aprendizado de máquina" DESCRICAO="Modelos para dados neurais." ICONE=material/robot
+#   make nova-pagina TOPICO=ml TITULO="Validação cruzada"
+ICONE ?= material/book-open-page-variant
+DESCRICAO ?= Descreva este tópico em uma ou duas frases.
+
+novo-topico:     ## Cria um tópico: SLUG=... TITULO="..." [DESCRICAO="..."] [ICONE=material/...] [COR="#hex"]
+	@test -n "$(SLUG)" -a -n "$(TITULO)" || { echo 'Uso: make novo-topico SLUG=meu-topico TITULO="Meu tópico" [DESCRICAO="..."] [ICONE=material/...] [COR="#26a69a"]'; exit 1; }
+	@python3 scripts/novo.py topico "$(SLUG)" "$(TITULO)" --descricao "$(DESCRICAO)" --icone "$(ICONE)" $(if $(COR),--cor "$(COR)")
+
+nova-pagina:     ## Cria uma página num tópico: TOPICO=... TITULO="..." [ARQUIVO=nome]
+	@test -n "$(TOPICO)" -a -n "$(TITULO)" || { echo 'Uso: make nova-pagina TOPICO=eeg TITULO="Minha página" [ARQUIVO=minha-pagina]'; exit 1; }
+	@python3 scripts/novo.py pagina "$(TOPICO)" "$(TITULO)" $(if $(ARQUIVO),--arquivo "$(ARQUIVO)")
+
+# --- Guia Técnico em EEG (docs/eeg/) ------------------------------------------
+figuras:         ## Regenera as figuras didáticas (docs/eeg/assets/figuras/)
 	$(PY) scripts/gerar_figuras.py
 
 figuras-mne:     ## Regenera as figuras com dados reais (baixa dados da PhysioNet)
 	$(PY) scripts/gerar_figuras_mne.py
 
-tabelas:         ## Regenera tabelas de montagens, BIDS e modelos (docs/_gerado/)
+tabelas:         ## Regenera tabelas de montagens, BIDS e modelos (docs/eeg/_gerado/)
 	$(PY) scripts/gerar_tabelas.py
 
 bibliografia:    ## Regenera a bibliografia consolidada
@@ -33,8 +49,8 @@ testar-trilha:   ## Executa o código das páginas da trilha de análise
 
 testar:          ## Executa o código de todas as seções com código (trilha, pré-processamento, datasets)
 	$(PY) scripts/testar_codigo.py
-	$(PY) scripts/testar_codigo.py --pasta docs/06-preprocessamento
-	$(PY) scripts/testar_codigo.py --pasta docs/07-datasets
+	$(PY) scripts/testar_codigo.py --pasta docs/eeg/06-preprocessamento
+	$(PY) scripts/testar_codigo.py --pasta docs/eeg/07-datasets
 
 tudo: figuras figuras-mne tabelas bibliografia build  ## Regenera tudo e constrói o site
 

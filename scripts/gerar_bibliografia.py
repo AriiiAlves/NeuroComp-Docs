@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
-Gera docs/referencias/bibliografia.md a partir das seções "## Referências" de
-todas as páginas do site.
+Gera docs/eeg/referencias/bibliografia.md a partir das seções "## Referências" de
+todas as páginas do Guia Técnico em EEG (docs/eeg/).
 
 - Deduplica por DOI (quando houver) ou pelo texto normalizado da referência.
 - Ordena alfabeticamente pelo primeiro autor.
@@ -20,7 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-DOCS = RAIZ / "docs"
+DOCS = RAIZ / "docs" / "eeg"   # tópico cuja bibliografia é consolidada
 SAIDA = DOCS / "referencias" / "bibliografia.md"
 IGNORAR = {SAIDA, DOCS / "referencias" / "index.md"}
 
@@ -29,6 +29,7 @@ DOI = re.compile(r"doi:(10\.[^\s\]]+)", re.I)
 
 
 def titulo_da_pagina(md: Path, texto: str) -> str:
+    texto = re.sub(r"\A---\n.*?\n---\n", "", texto, flags=re.S)   # ignora a front matter YAML
     m = re.search(r"^#\s+(.+)$", texto, re.M)
     return m.group(1).strip() if m else md.stem
 

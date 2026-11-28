@@ -5,51 +5,51 @@
 
 ## Entidades válidas por arquivo de EEG
 
---8<-- "_gerado/bids_entidades_eeg.md"
+--8<-- "eeg/_gerado/bids_entidades_eeg.md"
 
 ## `dataset_description.json`
 
---8<-- "_gerado/bids_dataset_description.md"
+--8<-- "eeg/_gerado/bids_dataset_description.md"
 
 ## `*_eeg.json`
 
---8<-- "_gerado/bids_eeg_json.md"
+--8<-- "eeg/_gerado/bids_eeg_json.md"
 
 ## `*_channels.tsv`
 
---8<-- "_gerado/bids_channels.md"
+--8<-- "eeg/_gerado/bids_channels.md"
 
 ### Tipos de canal
 
---8<-- "_gerado/bids_tipos_canal.md"
+--8<-- "eeg/_gerado/bids_tipos_canal.md"
 
 ## `*_electrodes.tsv`
 
---8<-- "_gerado/bids_electrodes.md"
+--8<-- "eeg/_gerado/bids_electrodes.md"
 
 ## `*_coordsystem.json`
 
---8<-- "_gerado/bids_coordsystem.md"
+--8<-- "eeg/_gerado/bids_coordsystem.md"
 
 ### Sistemas de coordenadas
 
---8<-- "_gerado/bids_coord_sistemas.md"
+--8<-- "eeg/_gerado/bids_coord_sistemas.md"
 
 ## `*_events.tsv`
 
---8<-- "_gerado/bids_events.md"
+--8<-- "eeg/_gerado/bids_events.md"
 
 ## `participants.tsv`
 
---8<-- "_gerado/bids_participants.md"
+--8<-- "eeg/_gerado/bids_participants.md"
 
 ## `sessions.tsv`
 
---8<-- "_gerado/bids_sessions.md"
+--8<-- "eeg/_gerado/bids_sessions.md"
 
 ## `scans.tsv`
 
---8<-- "_gerado/bids_scans.md"
+--8<-- "eeg/_gerado/bids_scans.md"
 
 ## Referências
 

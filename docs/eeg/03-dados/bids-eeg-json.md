@@ -63,7 +63,7 @@
 
 ## Tabela completa de campos (schema oficial)
 
---8<-- "_gerado/bids_eeg_json.md"
+--8<-- "eeg/_gerado/bids_eeg_json.md"
 
 ## Atualizando sidecars com código
 
