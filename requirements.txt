@@ -1,0 +1,35 @@
+# --- Site ---
+mkdocs>=1.6
+mkdocs-material>=9.5
+pymdown-extensions>=10.7
+
+# --- Geração de figuras e tabelas ---
+numpy
+scipy
+matplotlib
+pandas
+mne>=1.8
+bidsschematools
+
+# --- Análise (código das páginas) ---
+mne-bids
+mne-connectivity
+mne-icalabel
+onnxruntime
+autoreject
+pyprep
+python-picard
+nibabel
+specparam
+meegkit
+hedtools
+scikit-learn
+pyriemann
+moabb
+braindecode[eegprep]
+eegdash
+openneuro-py
+edfio
+eeglabio
+pybv
+mne-qt-browser

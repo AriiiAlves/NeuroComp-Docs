@@ -1,0 +1,61 @@
+{
+  "parametros": {
+    "sfreq": 256.0,
+    "l_freq": 0.1,
+    "h_freq": 40.0,
+    "ica_l_freq": 1.0,
+    "ica_method": "picard",
+    "ica_seed": 97,
+    "iclabel_limiar_olho": 0.5,
+    "iclabel_limiar_coracao": 0.8,
+    "tmin": -0.2,
+    "tmax": 0.8,
+    "baseline": [
+      -0.2,
+      0.0
+    ],
+    "autoreject_n_interpolate": [
+      1,
+      4,
+      8
+    ],
+    "autoreject_cv": 5
+  },
+  "versoes": {
+    "mne": "1.13.2"
+  },
+  "arquivo": "ERP-CORE_Subject-001_Task-Flankers_eeg.fif",
+  "duracao_s": 914.0,
+  "canais_ruins": [
+    "C6",
+    "F7",
+    "F8",
+    "P10",
+    "P9"
+  ],
+  "ica": {
+    "n_componentes": 24,
+    "excluidos": [
+      0,
+      1,
+      2
+    ],
+    "rotulos_excluidos": [
+      "eye blink",
+      "eye blink",
+      "eye blink"
+    ]
+  },
+  "epochs": {
+    "total": 400,
+    "mantidas": 400,
+    "pct_mantidas": 100.0,
+    "por_condicao": {
+      "compatible": 200,
+      "incompatible": 200
+    }
+  },
+  "resultado": {
+    "N2_diferenca_FCz_uV_250_350ms": -0.05
+  }
+}

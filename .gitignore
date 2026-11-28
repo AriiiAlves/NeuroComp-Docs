@@ -1,0 +1,11 @@
+# Site gerado (publicado no ramo gh-pages por `make deploy`)
+site/
+
+# Ambiente e caches
+.venv/
+__pycache__/
+*.pyc
+.cache/
+
+# Saídas dos testes de código das páginas
+.testes/

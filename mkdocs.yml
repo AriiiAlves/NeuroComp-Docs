@@ -1,0 +1,238 @@
+# =====================================================================
+#  EEG-Docs — Guia técnico de referência sobre EEG
+#  Configuração do site (MkDocs + Material for MkDocs)
+#
+#  COMO EDITAR:
+#   - Todo o conteúdo está em docs/ (Markdown).
+#   - Para adicionar uma página: crie o .md e inclua-o em `nav:` abaixo.
+#   - Figuras são geradas por scripts/gerar_figuras.py (docs/assets/figuras/).
+#   - Tabelas de montagens e campos BIDS são geradas por scripts/ (ver README.md).
+#   - Pré-visualizar:  make serve   |   Construir: make build
+# =====================================================================
+
+site_name: EEG-Docs — Guia Técnico de EEG
+site_description: Guia prático e teórico de referência sobre eletroencefalografia (EEG) — neurofisiologia, aquisição, dados (BIDS), visualização, análise (MNE-Python, Braindecode), pré-processamento e busca de datasets (EEGDash).
+site_author: EEG-Docs
+site_url: https://ariiialves.github.io/EEG-Docs/
+repo_url: https://github.com/AriiiAlves/EEG-Docs
+repo_name: AriiiAlves/EEG-Docs
+edit_uri: edit/main/docs/
+remote_branch: gh-pages
+remote_name: origin
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+exclude_docs: |
+  _gerado/
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  language: pt-BR
+  icon:
+    logo: material/brain
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - navigation.path
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+
+extra_css:
+  - assets/css/extra.css
+
+extra_javascript:
+  - assets/js/mathjax-config.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - assets/js/eeg-viewer.js
+
+plugins:
+  - search:
+      lang:
+        - pt
+        - en
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.blocks.caption
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      base_path: ["docs", "."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  generator: false
+
+nav:
+  - Início:
+      - index.md
+      - Como usar este guia: como-usar.md
+  - 1. Neurociência:
+      - 01-neurociencia/index.md
+      - Neurônio e potenciais elétricos: 01-neurociencia/neuronio-e-potenciais.md
+      - Sinapses e neurotransmissão: 01-neurociencia/sinapses.md
+      - Anatomia cortical e redes: 01-neurociencia/anatomia-cortical.md
+      - A origem do sinal EEG: 01-neurociencia/origem-do-sinal.md
+      - Geração de oscilações: 01-neurociencia/oscilacoes.md
+      - Faixas de frequência: 01-neurociencia/faixas-de-frequencia.md
+      - Sono, vigília e consciência: 01-neurociencia/sono-e-vigilia.md
+      - Potenciais relacionados a eventos: 01-neurociencia/potenciais-evocados.md
+      - Desenvolvimento e envelhecimento: 01-neurociencia/desenvolvimento.md
+      - Variantes normais e padrões benignos: 01-neurociencia/variantes-normais.md
+      - Epilepsia: 01-neurociencia/epilepsia.md
+      - Desordens neurológicas: 01-neurociencia/desordens-neurologicas.md
+      - Neurodivergências: 01-neurociencia/neurodivergencias.md
+      - Transtornos psiquiátricos: 01-neurociencia/transtornos-psiquiatricos.md
+      - Fármacos e substâncias: 01-neurociencia/farmacos.md
+  - 2. Aquisição:
+      - 02-aquisicao/index.md
+      - Fundamentos de eletricidade: 02-aquisicao/fundamentos-eletricos.md
+      - Eletrodos e interface pele-eletrodo: 02-aquisicao/eletrodos.md
+      - Amplificadores e digitalização: 02-aquisicao/amplificadores.md
+      - Teoria do ruído elétrico: 02-aquisicao/teoria-do-ruido.md
+      - Sistema internacional 10-20: 02-aquisicao/sistema-10-20.md
+      - Montagens e referências: 02-aquisicao/montagens.md
+      - Catálogo de sistemas de eletrodos: 02-aquisicao/catalogo-de-eletrodos.md
+      - Equipamentos: 02-aquisicao/equipamentos.md
+      - Protocolo de coleta: 02-aquisicao/protocolo-de-coleta.md
+      - Artefatos: 02-aquisicao/artefatos.md
+      - Sincronização e marcadores: 02-aquisicao/sincronizacao.md
+      - Normas clínicas: 02-aquisicao/normas-clinicas.md
+  - 3. Dados:
+      - 03-dados/index.md
+      - Formatos de arquivo: 03-dados/formatos.md
+      - "BIDS: visão geral": 03-dados/bids-visao-geral.md
+      - "BIDS: hierarquia e nomes": 03-dados/bids-hierarquia.md
+      - "BIDS: arquivos de nível raiz": 03-dados/bids-arquivos-raiz.md
+      - "BIDS: _eeg.json": 03-dados/bids-eeg-json.md
+      - "BIDS: canais, eletrodos e coordenadas": 03-dados/bids-canais-eletrodos.md
+      - "BIDS: eventos": 03-dados/bids-eventos.md
+      - "BIDS: HED": 03-dados/hed.md
+      - "BIDS: derivados": 03-dados/bids-derivados.md
+      - "BIDS: referência completa (schema)": 03-dados/bids-referencia-schema.md
+      - Eventos, anotações e epochs: 03-dados/eventos-anotacoes-epochs.md
+      - Conversão e validação: 03-dados/conversao-validacao.md
+      - Compartilhamento e ética: 03-dados/compartilhamento.md
+  - 4. Visualização:
+      - 04-visualizacao/index.md
+      - Navegador de sinais do MNE: 04-visualizacao/mne-browser.md
+      - Galeria de gráficos MNE: 04-visualizacao/graficos-mne.md
+      - Leitura visual clínica: 04-visualizacao/leitura-clinica.md
+      - Visualizador no navegador: 04-visualizacao/visualizador-web.md
+      - Outras ferramentas: 04-visualizacao/outras-ferramentas.md
+  - 5. Análise:
+      - 05-analise/index.md
+      - Instalação e ambiente: 05-analise/instalacao.md
+      - "MNE: estruturas de dados": 05-analise/mne-estruturas.md
+      - "MNE: leitura e escrita": 05-analise/mne-io.md
+      - "MNE: Raw": 05-analise/mne-raw.md
+      - "MNE: Epochs e Evoked": 05-analise/mne-epochs-evoked.md
+      - "MNE: espectro e tempo-frequência": 05-analise/mne-tempo-frequencia.md
+      - "MNE: fontes, conectividade e estatística": 05-analise/mne-fontes-estatistica.md
+      - "Braindecode: visão geral": 05-analise/braindecode.md
+      - "Braindecode: referência": 05-analise/braindecode-referencia.md
+      - Trilha de aprendizado:
+          - 05-analise/trilha/index.md
+          - "01 · Primeiro contato": 05-analise/trilha/01-primeiro-contato.md
+          - "02 · Análise exploratória": 05-analise/trilha/02-analise-exploratoria.md
+          - "03 · Filtragem e referência": 05-analise/trilha/03-filtragem-referencia.md
+          - "04 · Eventos e epochs": 05-analise/trilha/04-eventos-epochs.md
+          - "05 · Potenciais evocados (ERP)": 05-analise/trilha/05-erp.md
+          - "06 · Análise espectral e bandas": 05-analise/trilha/06-espectral.md
+          - "07 · Tempo-frequência": 05-analise/trilha/07-tempo-frequencia.md
+          - "08 · Conectividade": 05-analise/trilha/08-conectividade.md
+          - "09 · Localização de fontes": 05-analise/trilha/09-fontes.md
+          - "10 · Estatística": 05-analise/trilha/10-estatistica.md
+          - "11 · Machine learning clássico": 05-analise/trilha/11-ml-classico.md
+          - "12 · Deep learning (Braindecode)": 05-analise/trilha/12-deep-learning.md
+          - "13 · Casos clínicos": 05-analise/trilha/13-casos-clinicos.md
+  - 6. Pré-processamento:
+      - 06-preprocessamento/index.md
+      - Filtragem digital: 06-preprocessamento/filtragem.md
+      - Ruído de linha: 06-preprocessamento/ruido-de-linha.md
+      - Re-referenciamento: 06-preprocessamento/referenciamento.md
+      - Canais ruins e interpolação: 06-preprocessamento/canais-ruins.md
+      - ICA: 06-preprocessamento/ica.md
+      - Rejeição de artefatos: 06-preprocessamento/rejeicao.md
+      - Reamostragem: 06-preprocessamento/reamostragem.md
+      - Pipelines padronizados: 06-preprocessamento/pipelines.md
+      - Pipeline completo comentado: 06-preprocessamento/pipeline-completo.md
+  - 7. Datasets:
+      - 07-datasets/index.md
+      - "EEGDash: visão geral": 07-datasets/eegdash.md
+      - "EEGDash: referência e tutorial": 07-datasets/eegdash-referencia.md
+      - MOABB: 07-datasets/moabb.md
+      - OpenNeuro, NEMAR e DataLad: 07-datasets/openneuro.md
+      - Outros repositórios: 07-datasets/outros-repositorios.md
+      - Catálogo de datasets: 07-datasets/catalogo.md
+  - Referências:
+      - referencias/index.md
+      - Bibliografia completa: referencias/bibliografia.md
+      - Glossário: referencias/glossario.md
+      - Como editar este site: referencias/como-editar.md
