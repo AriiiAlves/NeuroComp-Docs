@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Guia prático e teórico de referência sobre eletroencefalografia (EEG) — neurofisiologia, aquisição, dados (BIDS), visualização, análise (MNE-Python, Braindecode), pré-processamento e busca de datasets (EEGDash).">
+        <meta name="description" content="Notas pessoais sobre computação aplicada à neurociência: guias técnicos, código e referências — começando por um guia completo de EEG.">
       
       
-        <meta name="author" content="EEG-Docs">
+        <meta name="author" content="NeuroComp Docs">
       
       
         <link rel="canonical" href="https://ariiialves.github.io/EEG-Docs/">
       
       
       
-        <link rel="next" href="como-usar/">
+        <link rel="next" href="eeg/">
       
       
         
@@ -27,10 +27,11 @@
     
     
       
-        <title>Início - EEG-Docs — Guia Técnico de EEG</title>
+        <title>Início - NeuroComp Docs</title>
       
     
     
+  
       <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
@@ -40,6 +41,8 @@
 
 
     
+  <link rel="stylesheet" href="assets/css/home.css">
+
     
       
     
@@ -61,6 +64,9 @@
 
     
     
+  
+  <meta name="nc:site-url" content="https://ariiialves.github.io/EEG-Docs/">
+
   </head>
   
   
@@ -80,7 +86,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#eeg-docs-guia-tecnico-de-eletroencefalografia" class="md-skip">
+        <a href="#sobre-estas-notas" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -96,7 +102,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
-    <a href="." title="EEG-Docs — Guia Técnico de EEG" class="md-header__button md-logo" aria-label="EEG-Docs — Guia Técnico de EEG" data-md-component="logo">
+    <a href="." title="NeuroComp Docs" class="md-header__button md-logo" aria-label="NeuroComp Docs" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.33 12.91c.09 1.55-.62 3.04-1.89 3.95l.77 1.49c.23.45.26.98.06 1.45-.19.47-.58.84-1.06 1l-.79.25a1.687 1.687 0 0 1-1.86-.55L14.44 18c-.89-.15-1.73-.53-2.44-1.1-.5.15-1 .23-1.5.23-.88 0-1.76-.27-2.5-.79-.53.16-1.07.23-1.62.22-.79.01-1.57-.15-2.3-.45a4.1 4.1 0 0 1-2.43-3.61c-.08-.72.04-1.45.35-2.11-.29-.75-.32-1.57-.07-2.33C2.3 7.11 3 6.32 3.87 5.82c.58-1.69 2.21-2.82 4-2.7 1.6-1.5 4.05-1.66 5.83-.37.42-.11.86-.17 1.3-.17 1.36-.03 2.65.57 3.5 1.64 2.04.53 3.5 2.35 3.58 4.47.05 1.11-.25 2.2-.86 3.13.07.36.11.72.11 1.09m-5-1.41c.57.07 1.02.5 1.02 1.07a1 1 0 0 1-1 1h-.63c-.32.9-.88 1.69-1.62 2.29.25.09.51.14.77.21 5.13-.07 4.53-3.2 4.53-3.25a2.59 2.59 0 0 0-2.69-2.49 1 1 0 0 1-1-1 1 1 0 0 1 1-1c1.23.03 2.41.49 3.33 1.3.05-.29.08-.59.08-.89-.06-1.24-.62-2.32-2.87-2.53-1.25-2.96-4.4-1.32-4.4-.4-.03.23.21.72.25.75a1 1 0 0 1 1 1c0 .55-.45 1-1 1-.53-.02-1.03-.22-1.43-.56-.48.31-1.03.5-1.6.56-.57.05-1.04-.35-1.07-.9a.97.97 0 0 1 .88-1.1c.16-.02.94-.14.94-.77 0-.66.25-1.29.68-1.79-.92-.25-1.91.08-2.91 1.29C6.75 5 6 5.25 5.45 7.2 4.5 7.67 4 8 3.78 9c1.08-.22 2.19-.13 3.22.25.5.19.78.75.59 1.29-.19.52-.77.78-1.29.59-.73-.32-1.55-.34-2.3-.06-.32.27-.32.83-.32 1.27 0 .74.37 1.43 1 1.83.53.27 1.12.41 1.71.4q-.225-.39-.39-.81a1.038 1.038 0 0 1 1.96-.68c.4 1.14 1.42 1.92 2.62 2.05 1.37-.07 2.59-.88 3.19-2.13.23-1.38 1.34-1.5 2.56-1.5m2 7.47-.62-1.3-.71.16 1 1.25zm-4.65-8.61a1 1 0 0 0-.91-1.03c-.71-.04-1.4.2-1.93.67-.57.58-.87 1.38-.84 2.19a1 1 0 0 0 1 1c.57 0 1-.45 1-1 0-.27.07-.54.23-.76.12-.1.27-.15.43-.15.55.03 1.02-.38 1.02-.92"/></svg>
@@ -110,7 +116,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            EEG-Docs — Guia Técnico de EEG
+            NeuroComp Docs
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -229,20 +235,17 @@
     
   
   
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="." class="md-tabs__link">
-          
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="." class="md-tabs__link">
+        
   
   
     
   
   Início
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -254,167 +257,13 @@
     
     
       <li class="md-tabs__item">
-        <a href="01-neurociencia/" class="md-tabs__link">
+        <a href="eeg/" class="md-tabs__link">
           
   
   
     
   
-  1. Neurociência
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="02-aquisicao/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  2. Aquisição
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="03-dados/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  3. Dados
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="04-visualizacao/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  4. Visualização
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="05-analise/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  5. Análise
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="06-preprocessamento/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  6. Pré-processamento
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="07-datasets/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  7. Datasets
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="referencias/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Referências
+  Guia Técnico em EEG
 
         </a>
       </li>
@@ -431,6 +280,41 @@
     
     <div class="md-container" data-md-component="container">
       
+  
+  <section class="nc-hero" aria-labelledby="nc-hero-titulo">
+    <canvas class="nc-hero__ondas" aria-hidden="true"></canvas>
+    <div class="nc-hero__vinheta" aria-hidden="true"></div>
+    <div class="nc-hero__conteudo">
+      
+        <p class="nc-hero__sobretitulo">Notas pessoais · computação aplicada à neurociência</p>
+      
+      <h1 id="nc-hero-titulo" class="nc-hero__titulo" translate="no"><span class="nc-hero__parte nc-hero__parte--1">Neuro</span><span class="nc-hero__parte nc-hero__parte--2">Comp</span><span class="nc-hero__parte nc-hero__parte--3">Docs</span></h1>
+      
+        <p class="nc-hero__subtitulo">Guias técnicos, código e referências sobre sinais cerebrais, análise de dados e aprendizado de máquina, escritos para consulta e organizados por tópico.</p>
+      
+      <div class="nc-hero__acoes">
+        <a class="nc-botao nc-botao--primario" href="#topicos">
+          Explorar tópicos
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></svg>
+        </a>
+        <label class="nc-botao" for="__search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          Buscar nas notas
+        </label>
+      </div>
+    </div>
+    <ul class="nc-hero__legenda" aria-label="Faixas de frequência representadas na animação" translate="no">
+      <li style="--c: var(--eeg-delta)">δ</li>
+      <li style="--c: var(--eeg-theta)">θ</li>
+      <li style="--c: var(--eeg-alpha)">α</li>
+      <li style="--c: var(--eeg-beta)">β</li>
+      <li style="--c: var(--eeg-gamma)">γ</li>
+    </ul>
+    <svg class="nc-hero__borda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 C180,78 360,82 540,58 C720,34 900,8 1080,22 C1260,36 1350,58 1440,52 L1440,80 L0,80 Z"></path>
+    </svg>
+  </section>
+
       
         
       
@@ -452,13 +336,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="." title="EEG-Docs — Guia Técnico de EEG" class="md-nav__button md-logo" aria-label="EEG-Docs — Guia Técnico de EEG" data-md-component="logo">
+    <a href="." title="NeuroComp Docs" class="md-nav__button md-logo" aria-label="NeuroComp Docs" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.33 12.91c.09 1.55-.62 3.04-1.89 3.95l.77 1.49c.23.45.26.98.06 1.45-.19.47-.58.84-1.06 1l-.79.25a1.687 1.687 0 0 1-1.86-.55L14.44 18c-.89-.15-1.73-.53-2.44-1.1-.5.15-1 .23-1.5.23-.88 0-1.76-.27-2.5-.79-.53.16-1.07.23-1.62.22-.79.01-1.57-.15-2.3-.45a4.1 4.1 0 0 1-2.43-3.61c-.08-.72.04-1.45.35-2.11-.29-.75-.32-1.57-.07-2.33C2.3 7.11 3 6.32 3.87 5.82c.58-1.69 2.21-2.82 4-2.7 1.6-1.5 4.05-1.66 5.83-.37.42-.11.86-.17 1.3-.17 1.36-.03 2.65.57 3.5 1.64 2.04.53 3.5 2.35 3.58 4.47.05 1.11-.25 2.2-.86 3.13.07.36.11.72.11 1.09m-5-1.41c.57.07 1.02.5 1.02 1.07a1 1 0 0 1-1 1h-.63c-.32.9-.88 1.69-1.62 2.29.25.09.51.14.77.21 5.13-.07 4.53-3.2 4.53-3.25a2.59 2.59 0 0 0-2.69-2.49 1 1 0 0 1-1-1 1 1 0 0 1 1-1c1.23.03 2.41.49 3.33 1.3.05-.29.08-.59.08-.89-.06-1.24-.62-2.32-2.87-2.53-1.25-2.96-4.4-1.32-4.4-.4-.03.23.21.72.25.75a1 1 0 0 1 1 1c0 .55-.45 1-1 1-.53-.02-1.03-.22-1.43-.56-.48.31-1.03.5-1.6.56-.57.05-1.04-.35-1.07-.9a.97.97 0 0 1 .88-1.1c.16-.02.94-.14.94-.77 0-.66.25-1.29.68-1.79-.92-.25-1.91.08-2.91 1.29C6.75 5 6 5.25 5.45 7.2 4.5 7.67 4 8 3.78 9c1.08-.22 2.19-.13 3.22.25.5.19.78.75.59 1.29-.19.52-.77.78-1.29.59-.73-.32-1.55-.34-2.3-.06-.32.27-.32.83-.32 1.27 0 .74.37 1.43 1 1.83.53.27 1.12.41 1.71.4q-.225-.39-.39-.81a1.038 1.038 0 0 1 1.96-.68c.4 1.14 1.42 1.92 2.62 2.05 1.37-.07 2.59-.88 3.19-2.13.23-1.38 1.34-1.5 2.56-1.5m2 7.47-.62-1.3-.71.16 1 1.25zm-4.65-8.61a1 1 0 0 0-.91-1.03c-.71-.04-1.4.2-1.93.67-.57.58-.87 1.38-.84 2.19a1 1 0 0 0 1 1c.57 0 1-.45 1-1 0-.27.07-.54.23-.76.12-.1.27-.15.43-.15.55.03 1.02-.38 1.02-.92"/></svg>
 
     </a>
-    EEG-Docs — Guia Técnico de EEG
+    NeuroComp Docs
   </label>
   
     <div class="md-nav__source">
@@ -483,37 +367,14 @@
   
   
   
-    
-    
+    <li class="md-nav__item md-nav__item--active">
       
-        
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
           
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="." class="md-nav__link md-nav__link--active">
-              
   
   
   <span class="md-ellipsis">
@@ -527,43 +388,17 @@
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link md-nav__link--active" for="__nav_1" id="__nav_1_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Início
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="como-usar/" class="md-nav__link">
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Como usar este guia
+    Início
   
 
     
@@ -572,13 +407,34 @@
   
 
       </a>
-    </li>
-  
+      
+        
 
-              
-            
-          </ul>
-        </nav>
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sobre-estas-notas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sobre estas notas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -615,24 +471,10 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
       
-      
-        
       
     
     
@@ -644,14 +486,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="01-neurociencia/" class="md-nav__link ">
+            <a href="eeg/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    1. Neurociência
+    Guia Técnico em EEG
   
 
     
@@ -673,6 +515,129 @@
             <span class="md-nav__icon md-icon"></span>
             
   
+    Guia Técnico em EEG
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="eeg/como-usar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Como usar este guia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="eeg/01-neurociencia/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Neurociência
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
     1. Neurociência
   
 
@@ -688,7 +653,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/neuronio-e-potenciais/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/neuronio-e-potenciais/" class="md-nav__link">
         
   
   
@@ -716,7 +681,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/sinapses/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/sinapses/" class="md-nav__link">
         
   
   
@@ -744,7 +709,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/anatomia-cortical/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/anatomia-cortical/" class="md-nav__link">
         
   
   
@@ -772,7 +737,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/origem-do-sinal/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/origem-do-sinal/" class="md-nav__link">
         
   
   
@@ -800,7 +765,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/oscilacoes/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/oscilacoes/" class="md-nav__link">
         
   
   
@@ -828,7 +793,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/faixas-de-frequencia/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/faixas-de-frequencia/" class="md-nav__link">
         
   
   
@@ -856,7 +821,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/sono-e-vigilia/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/sono-e-vigilia/" class="md-nav__link">
         
   
   
@@ -884,7 +849,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/potenciais-evocados/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/potenciais-evocados/" class="md-nav__link">
         
   
   
@@ -912,7 +877,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/desenvolvimento/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/desenvolvimento/" class="md-nav__link">
         
   
   
@@ -940,7 +905,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/variantes-normais/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/variantes-normais/" class="md-nav__link">
         
   
   
@@ -968,7 +933,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/epilepsia/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/epilepsia/" class="md-nav__link">
         
   
   
@@ -996,7 +961,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/desordens-neurologicas/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/desordens-neurologicas/" class="md-nav__link">
         
   
   
@@ -1024,7 +989,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/neurodivergencias/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/neurodivergencias/" class="md-nav__link">
         
   
   
@@ -1052,7 +1017,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/transtornos-psiquiatricos/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/transtornos-psiquiatricos/" class="md-nav__link">
         
   
   
@@ -1080,7 +1045,7 @@
   
   
     <li class="md-nav__item">
-      <a href="01-neurociencia/farmacos/" class="md-nav__link">
+      <a href="eeg/01-neurociencia/farmacos/" class="md-nav__link">
         
   
   
@@ -1107,9 +1072,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1149,8 +1115,6 @@
     
     
       
-      
-        
       
     
     
@@ -1158,11 +1122,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="02-aquisicao/" class="md-nav__link ">
+            <a href="eeg/02-aquisicao/" class="md-nav__link ">
               
   
   
@@ -1180,14 +1144,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1206,7 +1170,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/fundamentos-eletricos/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/fundamentos-eletricos/" class="md-nav__link">
         
   
   
@@ -1234,7 +1198,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/eletrodos/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/eletrodos/" class="md-nav__link">
         
   
   
@@ -1262,7 +1226,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/amplificadores/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/amplificadores/" class="md-nav__link">
         
   
   
@@ -1290,7 +1254,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/teoria-do-ruido/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/teoria-do-ruido/" class="md-nav__link">
         
   
   
@@ -1318,7 +1282,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/sistema-10-20/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/sistema-10-20/" class="md-nav__link">
         
   
   
@@ -1346,7 +1310,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/montagens/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/montagens/" class="md-nav__link">
         
   
   
@@ -1374,7 +1338,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/catalogo-de-eletrodos/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/catalogo-de-eletrodos/" class="md-nav__link">
         
   
   
@@ -1402,7 +1366,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/equipamentos/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/equipamentos/" class="md-nav__link">
         
   
   
@@ -1430,7 +1394,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/protocolo-de-coleta/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/protocolo-de-coleta/" class="md-nav__link">
         
   
   
@@ -1458,7 +1422,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/artefatos/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/artefatos/" class="md-nav__link">
         
   
   
@@ -1486,7 +1450,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/sincronizacao/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/sincronizacao/" class="md-nav__link">
         
   
   
@@ -1514,7 +1478,7 @@
   
   
     <li class="md-nav__item">
-      <a href="02-aquisicao/normas-clinicas/" class="md-nav__link">
+      <a href="eeg/02-aquisicao/normas-clinicas/" class="md-nav__link">
         
   
   
@@ -1541,9 +1505,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -1585,8 +1550,6 @@
     
     
       
-      
-        
       
     
     
@@ -1594,11 +1557,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="03-dados/" class="md-nav__link ">
+            <a href="eeg/03-dados/" class="md-nav__link ">
               
   
   
@@ -1616,14 +1579,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1642,7 +1605,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/formatos/" class="md-nav__link">
+      <a href="eeg/03-dados/formatos/" class="md-nav__link">
         
   
   
@@ -1670,7 +1633,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-visao-geral/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-visao-geral/" class="md-nav__link">
         
   
   
@@ -1698,7 +1661,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-hierarquia/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-hierarquia/" class="md-nav__link">
         
   
   
@@ -1726,7 +1689,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-arquivos-raiz/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-arquivos-raiz/" class="md-nav__link">
         
   
   
@@ -1754,7 +1717,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-eeg-json/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-eeg-json/" class="md-nav__link">
         
   
   
@@ -1782,7 +1745,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-canais-eletrodos/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-canais-eletrodos/" class="md-nav__link">
         
   
   
@@ -1810,7 +1773,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-eventos/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-eventos/" class="md-nav__link">
         
   
   
@@ -1838,7 +1801,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/hed/" class="md-nav__link">
+      <a href="eeg/03-dados/hed/" class="md-nav__link">
         
   
   
@@ -1866,7 +1829,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-derivados/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-derivados/" class="md-nav__link">
         
   
   
@@ -1894,7 +1857,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/bids-referencia-schema/" class="md-nav__link">
+      <a href="eeg/03-dados/bids-referencia-schema/" class="md-nav__link">
         
   
   
@@ -1922,7 +1885,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/eventos-anotacoes-epochs/" class="md-nav__link">
+      <a href="eeg/03-dados/eventos-anotacoes-epochs/" class="md-nav__link">
         
   
   
@@ -1950,7 +1913,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/conversao-validacao/" class="md-nav__link">
+      <a href="eeg/03-dados/conversao-validacao/" class="md-nav__link">
         
   
   
@@ -1978,7 +1941,7 @@
   
   
     <li class="md-nav__item">
-      <a href="03-dados/compartilhamento/" class="md-nav__link">
+      <a href="eeg/03-dados/compartilhamento/" class="md-nav__link">
         
   
   
@@ -2005,9 +1968,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -2033,8 +1997,6 @@
     
     
       
-      
-        
       
     
     
@@ -2042,11 +2004,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="04-visualizacao/" class="md-nav__link ">
+            <a href="eeg/04-visualizacao/" class="md-nav__link ">
               
   
   
@@ -2064,14 +2026,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2090,7 +2052,7 @@
   
   
     <li class="md-nav__item">
-      <a href="04-visualizacao/mne-browser/" class="md-nav__link">
+      <a href="eeg/04-visualizacao/mne-browser/" class="md-nav__link">
         
   
   
@@ -2118,7 +2080,7 @@
   
   
     <li class="md-nav__item">
-      <a href="04-visualizacao/graficos-mne/" class="md-nav__link">
+      <a href="eeg/04-visualizacao/graficos-mne/" class="md-nav__link">
         
   
   
@@ -2146,7 +2108,7 @@
   
   
     <li class="md-nav__item">
-      <a href="04-visualizacao/leitura-clinica/" class="md-nav__link">
+      <a href="eeg/04-visualizacao/leitura-clinica/" class="md-nav__link">
         
   
   
@@ -2174,7 +2136,7 @@
   
   
     <li class="md-nav__item">
-      <a href="04-visualizacao/visualizador-web/" class="md-nav__link">
+      <a href="eeg/04-visualizacao/visualizador-web/" class="md-nav__link">
         
   
   
@@ -2202,7 +2164,7 @@
   
   
     <li class="md-nav__item">
-      <a href="04-visualizacao/outras-ferramentas/" class="md-nav__link">
+      <a href="eeg/04-visualizacao/outras-ferramentas/" class="md-nav__link">
         
   
   
@@ -2229,9 +2191,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -2267,8 +2230,6 @@
     
     
       
-      
-        
       
     
     
@@ -2276,11 +2237,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="05-analise/" class="md-nav__link ">
+            <a href="eeg/05-analise/" class="md-nav__link ">
               
   
   
@@ -2298,14 +2259,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2324,7 +2285,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/instalacao/" class="md-nav__link">
+      <a href="eeg/05-analise/instalacao/" class="md-nav__link">
         
   
   
@@ -2352,7 +2313,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/mne-estruturas/" class="md-nav__link">
+      <a href="eeg/05-analise/mne-estruturas/" class="md-nav__link">
         
   
   
@@ -2380,7 +2341,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/mne-io/" class="md-nav__link">
+      <a href="eeg/05-analise/mne-io/" class="md-nav__link">
         
   
   
@@ -2408,7 +2369,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/mne-raw/" class="md-nav__link">
+      <a href="eeg/05-analise/mne-raw/" class="md-nav__link">
         
   
   
@@ -2436,7 +2397,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/mne-epochs-evoked/" class="md-nav__link">
+      <a href="eeg/05-analise/mne-epochs-evoked/" class="md-nav__link">
         
   
   
@@ -2464,7 +2425,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/mne-tempo-frequencia/" class="md-nav__link">
+      <a href="eeg/05-analise/mne-tempo-frequencia/" class="md-nav__link">
         
   
   
@@ -2492,7 +2453,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/mne-fontes-estatistica/" class="md-nav__link">
+      <a href="eeg/05-analise/mne-fontes-estatistica/" class="md-nav__link">
         
   
   
@@ -2520,7 +2481,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/braindecode/" class="md-nav__link">
+      <a href="eeg/05-analise/braindecode/" class="md-nav__link">
         
   
   
@@ -2548,7 +2509,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/braindecode-referencia/" class="md-nav__link">
+      <a href="eeg/05-analise/braindecode-referencia/" class="md-nav__link">
         
   
   
@@ -2613,19 +2574,17 @@
     
       
       
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7_11" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="05-analise/trilha/" class="md-nav__link ">
+            <a href="eeg/05-analise/trilha/" class="md-nav__link ">
               
   
   
@@ -2643,14 +2602,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_11" id="__nav_6_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_7_11" id="__nav_2_7_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_11">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_11">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2669,7 +2628,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/01-primeiro-contato/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/01-primeiro-contato/" class="md-nav__link">
         
   
   
@@ -2697,7 +2656,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/02-analise-exploratoria/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/02-analise-exploratoria/" class="md-nav__link">
         
   
   
@@ -2725,7 +2684,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/03-filtragem-referencia/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/03-filtragem-referencia/" class="md-nav__link">
         
   
   
@@ -2753,7 +2712,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/04-eventos-epochs/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/04-eventos-epochs/" class="md-nav__link">
         
   
   
@@ -2781,7 +2740,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/05-erp/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/05-erp/" class="md-nav__link">
         
   
   
@@ -2809,7 +2768,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/06-espectral/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/06-espectral/" class="md-nav__link">
         
   
   
@@ -2837,7 +2796,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/07-tempo-frequencia/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/07-tempo-frequencia/" class="md-nav__link">
         
   
   
@@ -2865,7 +2824,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/08-conectividade/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/08-conectividade/" class="md-nav__link">
         
   
   
@@ -2893,7 +2852,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/09-fontes/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/09-fontes/" class="md-nav__link">
         
   
   
@@ -2921,7 +2880,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/10-estatistica/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/10-estatistica/" class="md-nav__link">
         
   
   
@@ -2949,7 +2908,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/11-ml-classico/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/11-ml-classico/" class="md-nav__link">
         
   
   
@@ -2977,7 +2936,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/12-deep-learning/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/12-deep-learning/" class="md-nav__link">
         
   
   
@@ -3005,7 +2964,7 @@
   
   
     <li class="md-nav__item">
-      <a href="05-analise/trilha/13-casos-clinicos/" class="md-nav__link">
+      <a href="eeg/05-analise/trilha/13-casos-clinicos/" class="md-nav__link">
         
   
   
@@ -3040,9 +2999,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -3076,8 +3036,6 @@
     
     
       
-      
-        
       
     
     
@@ -3085,11 +3043,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="06-preprocessamento/" class="md-nav__link ">
+            <a href="eeg/06-preprocessamento/" class="md-nav__link ">
               
   
   
@@ -3107,14 +3065,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3133,7 +3091,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/filtragem/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/filtragem/" class="md-nav__link">
         
   
   
@@ -3161,7 +3119,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/ruido-de-linha/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/ruido-de-linha/" class="md-nav__link">
         
   
   
@@ -3189,7 +3147,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/referenciamento/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/referenciamento/" class="md-nav__link">
         
   
   
@@ -3217,7 +3175,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/canais-ruins/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/canais-ruins/" class="md-nav__link">
         
   
   
@@ -3245,7 +3203,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/ica/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/ica/" class="md-nav__link">
         
   
   
@@ -3273,7 +3231,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/rejeicao/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/rejeicao/" class="md-nav__link">
         
   
   
@@ -3301,7 +3259,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/reamostragem/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/reamostragem/" class="md-nav__link">
         
   
   
@@ -3329,7 +3287,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/pipelines/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/pipelines/" class="md-nav__link">
         
   
   
@@ -3357,7 +3315,7 @@
   
   
     <li class="md-nav__item">
-      <a href="06-preprocessamento/pipeline-completo/" class="md-nav__link">
+      <a href="eeg/06-preprocessamento/pipeline-completo/" class="md-nav__link">
         
   
   
@@ -3384,9 +3342,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -3414,8 +3373,6 @@
     
     
       
-      
-        
       
     
     
@@ -3423,11 +3380,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="07-datasets/" class="md-nav__link ">
+            <a href="eeg/07-datasets/" class="md-nav__link ">
               
   
   
@@ -3445,14 +3402,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3471,7 +3428,7 @@
   
   
     <li class="md-nav__item">
-      <a href="07-datasets/eegdash/" class="md-nav__link">
+      <a href="eeg/07-datasets/eegdash/" class="md-nav__link">
         
   
   
@@ -3499,7 +3456,7 @@
   
   
     <li class="md-nav__item">
-      <a href="07-datasets/eegdash-referencia/" class="md-nav__link">
+      <a href="eeg/07-datasets/eegdash-referencia/" class="md-nav__link">
         
   
   
@@ -3527,7 +3484,7 @@
   
   
     <li class="md-nav__item">
-      <a href="07-datasets/moabb/" class="md-nav__link">
+      <a href="eeg/07-datasets/moabb/" class="md-nav__link">
         
   
   
@@ -3555,7 +3512,7 @@
   
   
     <li class="md-nav__item">
-      <a href="07-datasets/openneuro/" class="md-nav__link">
+      <a href="eeg/07-datasets/openneuro/" class="md-nav__link">
         
   
   
@@ -3583,7 +3540,7 @@
   
   
     <li class="md-nav__item">
-      <a href="07-datasets/outros-repositorios/" class="md-nav__link">
+      <a href="eeg/07-datasets/outros-repositorios/" class="md-nav__link">
         
   
   
@@ -3611,7 +3568,7 @@
   
   
     <li class="md-nav__item">
-      <a href="07-datasets/catalogo/" class="md-nav__link">
+      <a href="eeg/07-datasets/catalogo/" class="md-nav__link">
         
   
   
@@ -3638,9 +3595,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -3662,8 +3620,6 @@
     
     
       
-      
-        
       
     
     
@@ -3671,11 +3627,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="referencias/" class="md-nav__link ">
+            <a href="eeg/referencias/" class="md-nav__link ">
               
   
   
@@ -3693,14 +3649,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3719,7 +3675,7 @@
   
   
     <li class="md-nav__item">
-      <a href="referencias/bibliografia/" class="md-nav__link">
+      <a href="eeg/referencias/bibliografia/" class="md-nav__link">
         
   
   
@@ -3747,7 +3703,7 @@
   
   
     <li class="md-nav__item">
-      <a href="referencias/glossario/" class="md-nav__link">
+      <a href="eeg/referencias/glossario/" class="md-nav__link">
         
   
   
@@ -3775,14 +3731,14 @@
   
   
     <li class="md-nav__item">
-      <a href="referencias/como-editar/" class="md-nav__link">
+      <a href="eeg/referencias/como-editar/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Como editar este site
+    Como editar este guia
   
 
     
@@ -3791,6 +3747,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3813,7 +3777,7 @@
               
                 
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -3821,8 +3785,6 @@
 <nav class="md-nav md-nav--secondary" aria-label="Índice">
   
   
-  
-    
   
   
     <label class="md-nav__title" for="__toc">
@@ -3832,54 +3794,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#mapa-do-guia" class="md-nav__link">
+  <a href="#sobre-estas-notas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mapa do guia
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fluxo-de-trabalho-completo-com-eeg" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Fluxo de trabalho completo com EEG
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ferramentas-principais-adotadas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ferramentas principais adotadas
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#convencoes-usadas-no-guia" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Convenções usadas no guia
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#referencias" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Referências
+        Sobre estas notas
       
     </span>
   </a>
@@ -3903,180 +3821,60 @@
 
 
 
+  
+
 
               
               <article class="md-content__inner md-typeset">
                 
-                  
+  <section id="topicos" class="nc-topicos">
+    <header class="nc-secao">
+      <p class="nc-secao__sobretitulo">Tópicos</p>
+      <h2 class="nc-secao__titulo">Por onde começar</h2>
+      
+        <p class="nc-secao__texto">Cada tópico é um caderno independente, com suas próprias seções, figuras e referências.</p>
+      
+    </header>
+
+    <div class="nc-cartoes">
+      
+        <a class="nc-cartao" href="eeg/" style="--nc-cor: #5c6bc0">
+          <div class="nc-cartao__topo">
+            <span class="nc-cartao__icone"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.33 12.91c.09 1.55-.62 3.04-1.89 3.95l.77 1.49c.23.45.26.98.06 1.45-.19.47-.58.84-1.06 1l-.79.25a1.687 1.687 0 0 1-1.86-.55L14.44 18c-.89-.15-1.73-.53-2.44-1.1-.5.15-1 .23-1.5.23-.88 0-1.76-.27-2.5-.79-.53.16-1.07.23-1.62.22-.79.01-1.57-.15-2.3-.45a4.1 4.1 0 0 1-2.43-3.61c-.08-.72.04-1.45.35-2.11-.29-.75-.32-1.57-.07-2.33C2.3 7.11 3 6.32 3.87 5.82c.58-1.69 2.21-2.82 4-2.7 1.6-1.5 4.05-1.66 5.83-.37.42-.11.86-.17 1.3-.17 1.36-.03 2.65.57 3.5 1.64 2.04.53 3.5 2.35 3.58 4.47.05 1.11-.25 2.2-.86 3.13.07.36.11.72.11 1.09m-5-1.41c.57.07 1.02.5 1.02 1.07a1 1 0 0 1-1 1h-.63c-.32.9-.88 1.69-1.62 2.29.25.09.51.14.77.21 5.13-.07 4.53-3.2 4.53-3.25a2.59 2.59 0 0 0-2.69-2.49 1 1 0 0 1-1-1 1 1 0 0 1 1-1c1.23.03 2.41.49 3.33 1.3.05-.29.08-.59.08-.89-.06-1.24-.62-2.32-2.87-2.53-1.25-2.96-4.4-1.32-4.4-.4-.03.23.21.72.25.75a1 1 0 0 1 1 1c0 .55-.45 1-1 1-.53-.02-1.03-.22-1.43-.56-.48.31-1.03.5-1.6.56-.57.05-1.04-.35-1.07-.9a.97.97 0 0 1 .88-1.1c.16-.02.94-.14.94-.77 0-.66.25-1.29.68-1.79-.92-.25-1.91.08-2.91 1.29C6.75 5 6 5.25 5.45 7.2 4.5 7.67 4 8 3.78 9c1.08-.22 2.19-.13 3.22.25.5.19.78.75.59 1.29-.19.52-.77.78-1.29.59-.73-.32-1.55-.34-2.3-.06-.32.27-.32.83-.32 1.27 0 .74.37 1.43 1 1.83.53.27 1.12.41 1.71.4q-.225-.39-.39-.81a1.038 1.038 0 0 1 1.96-.68c.4 1.14 1.42 1.92 2.62 2.05 1.37-.07 2.59-.88 3.19-2.13.23-1.38 1.34-1.5 2.56-1.5m2 7.47-.62-1.3-.71.16 1 1.25zm-4.65-8.61a1 1 0 0 0-.91-1.03c-.71-.04-1.4.2-1.93.67-.57.58-.87 1.38-.84 2.19a1 1 0 0 0 1 1c.57 0 1-.45 1-1 0-.27.07-.54.23-.76.12-.1.27-.15.43-.15.55.03 1.02-.38 1.02-.92"/></svg></span>
+            
+          </div>
+          <h3 class="nc-cartao__titulo">Guia Técnico em EEG</h3>
+          <p class="nc-cartao__descricao">Guia de referência, teórico e prático, sobre eletroencefalografia: da biofísica do neurônio ao deep learning, passando por aquisição, BIDS, visualização, pré-processamento, análise com MNE-Python e Braindecode, e busca de datasets.</p>
+          
+            <ul class="nc-cartao__secoes">
+              <li>1. Neurociência</li><li>2. Aquisição</li><li>3. Dados</li><li>4. Visualização</li><li>5. Análise</li><li>6. Pré-processamento</li><li>7. Datasets</li><li>Referências</li>
+            </ul>
+          
+          <div class="nc-cartao__rodape">
+            <span>
+              96 páginas · 8 seções
+            </span>
+            <span class="nc-cartao__abrir">
+              Abrir <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </span>
+          </div>
+        </a>
+      
+    </div>
+  </section>
+
   
-
-
-
-  
-  
-
-
-<h1 id="eeg-docs-guia-tecnico-de-eletroencefalografia">EEG-Docs — Guia Técnico de Eletroencefalografia<a class="headerlink" href="#eeg-docs-guia-tecnico-de-eletroencefalografia" title="Permanent link">&para;</a></h1>
-<p><strong>Um guia de consulta, prático e teórico, sobre EEG</strong> — da biofísica do neurônio ao <em>deep learning</em>, passando por aquisição, padrões de dados (BIDS), visualização, pré-processamento e busca de datasets públicos. Cada página traz suas <strong>referências técnicas</strong> (artigos revisados por pares, diretrizes clínicas, especificações e documentação oficial), de modo que o leitor não precise buscar fontes externas para fundamentar o que lê.</p>
-<div class="admonition info">
-<p class="admonition-title">Para quem é este guia</p>
-<ul>
-<li><strong>Médicos e profissionais de saúde</strong> (neurologia, neurofisiologia clínica, psiquiatria, pediatria, medicina do sono, terapia intensiva) que querem entender o sinal em profundidade e conduzir suas próprias análises quantitativas.</li>
-<li><strong>Pesquisadores e estudantes</strong> de neurociência, engenharia biomédica, psicologia e ciência de dados.</li>
-<li><strong>Engenheiros e desenvolvedores</strong> que constroem <em>pipelines</em>, equipamentos ou modelos de aprendizado de máquina para EEG.</li>
-</ul>
+    <section class="nc-sobre">
+      <h2 id="sobre-estas-notas">Sobre estas notas<a class="headerlink" href="#sobre-estas-notas" title="Permanent link">&para;</a></h2>
+<p>O <strong>NeuroComp Docs</strong> reúne anotações sobre a interseção entre <strong>computação</strong> e <strong>neurociência</strong>: como os sinais do cérebro são gerados e registrados, como organizá-los, processá-los e analisá-los, e como construir modelos a partir deles. O conteúdo é escrito para consulta: cada página tenta ser autocontida, com exemplos de código executáveis e referências para aprofundamento.</p>
+<div class="grid">
+<p class="card"><span class="twemoji lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span> <strong>Busca</strong>: o campo no topo procura em todos os tópicos de uma vez.</p>
+<p class="card"><span class="twemoji lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span> <strong>English</strong>: o ícone de tradução no cabeçalho abre a página atual traduzida automaticamente.</p>
+<p class="card"><span class="twemoji lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2H3v2h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2v-2H8v-5a2 2 0 0 0-2-2 2 2 0 0 0 2-2V5h2V3m6 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3z"/></svg></span> <strong>Código</strong>: os blocos de código têm botão de copiar, e os da análise de EEG são testados.</p>
 </div>
-<h2 id="mapa-do-guia">Mapa do guia<a class="headerlink" href="#mapa-do-guia" title="Permanent link">&para;</a></h2>
-<div class="grid cards">
-<ul>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.33 12.91c.09 1.55-.62 3.04-1.89 3.95l.77 1.49c.23.45.26.98.06 1.45-.19.47-.58.84-1.06 1l-.79.25a1.687 1.687 0 0 1-1.86-.55L14.44 18c-.89-.15-1.73-.53-2.44-1.1-.5.15-1 .23-1.5.23-.88 0-1.76-.27-2.5-.79-.53.16-1.07.23-1.62.22-.79.01-1.57-.15-2.3-.45a4.1 4.1 0 0 1-2.43-3.61c-.08-.72.04-1.45.35-2.11-.29-.75-.32-1.57-.07-2.33C2.3 7.11 3 6.32 3.87 5.82c.58-1.69 2.21-2.82 4-2.7 1.6-1.5 4.05-1.66 5.83-.37.42-.11.86-.17 1.3-.17 1.36-.03 2.65.57 3.5 1.64 2.04.53 3.5 2.35 3.58 4.47.05 1.11-.25 2.2-.86 3.13.07.36.11.72.11 1.09m-5-1.41c.57.07 1.02.5 1.02 1.07a1 1 0 0 1-1 1h-.63c-.32.9-.88 1.69-1.62 2.29.25.09.51.14.77.21 5.13-.07 4.53-3.2 4.53-3.25a2.59 2.59 0 0 0-2.69-2.49 1 1 0 0 1-1-1 1 1 0 0 1 1-1c1.23.03 2.41.49 3.33 1.3.05-.29.08-.59.08-.89-.06-1.24-.62-2.32-2.87-2.53-1.25-2.96-4.4-1.32-4.4-.4-.03.23.21.72.25.75a1 1 0 0 1 1 1c0 .55-.45 1-1 1-.53-.02-1.03-.22-1.43-.56-.48.31-1.03.5-1.6.56-.57.05-1.04-.35-1.07-.9a.97.97 0 0 1 .88-1.1c.16-.02.94-.14.94-.77 0-.66.25-1.29.68-1.79-.92-.25-1.91.08-2.91 1.29C6.75 5 6 5.25 5.45 7.2 4.5 7.67 4 8 3.78 9c1.08-.22 2.19-.13 3.22.25.5.19.78.75.59 1.29-.19.52-.77.78-1.29.59-.73-.32-1.55-.34-2.3-.06-.32.27-.32.83-.32 1.27 0 .74.37 1.43 1 1.83.53.27 1.12.41 1.71.4q-.225-.39-.39-.81a1.038 1.038 0 0 1 1.96-.68c.4 1.14 1.42 1.92 2.62 2.05 1.37-.07 2.59-.88 3.19-2.13.23-1.38 1.34-1.5 2.56-1.5m2 7.47-.62-1.3-.71.16 1 1.25zm-4.65-8.61a1 1 0 0 0-.91-1.03c-.71-.04-1.4.2-1.93.67-.57.58-.87 1.38-.84 2.19a1 1 0 0 0 1 1c.57 0 1-.45 1-1 0-.27.07-.54.23-.76.12-.1.27-.15.43-.15.55.03 1.02-.38 1.02-.92"/></svg></span> <strong>1. Neurociência</strong></p>
-<hr />
-<p>Neurônio, potenciais de membrana, sinapses, córtex, <strong>origem física do sinal</strong>, geração de oscilações, faixas de frequência, sono, ERPs, desenvolvimento, epilepsia, desordens neurológicas, <strong>neurodivergências</strong>, transtornos psiquiátricos e fármacos.</p>
-<p><a href="01-neurociencia/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Começar</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.5 21c-3 0-4.19-4.24-5.45-8.72C10.14 9.04 9 5 7.5 5 4.11 5 4 11.93 4 12H2c0-.37.06-9 5.5-9 3 0 4.21 4.25 5.47 8.74C13.83 14.8 15 19 16.5 19c3.44 0 3.53-6.93 3.53-7h2c0 .37-.06 9-5.53 9"/></svg></span> <strong>2. Aquisição</strong></p>
-<hr />
-<p>Eletricidade aplicada, eletrodos, amplificadores, ADC, <strong>teoria do ruído</strong>, sistema 10-20/10-10/10-5, montagens, <strong>catálogo completo de sistemas de eletrodos com nomes de canais</strong>, equipamentos, protocolo de coleta, artefatos e normas.</p>
-<p><a href="02-aquisicao/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Coletar</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm8 5h3v2h-3zm4 0h3v2h-3zm-4 3h3v2h-3zm4 0h3v2h-3zm-4 3h3v2h-3zm4 0h3v2h-3z"/></svg></span> <strong>3. Dados</strong></p>
-<hr />
-<p>Formatos (EDF, BDF, BrainVision, EEGLAB, FIF…), <strong>BIDS completo</strong> (hierarquia, entidades, cada JSON/TSV, eventos, HED, derivados), eventos × anotações × <strong>epochs</strong>, conversão, validação e compartilhamento.</p>
-<p><a href="03-dados/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Organizar</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m16 11.78 4.24-7.33 1.73 1-5.23 9.05-6.51-3.75L5.46 19H22v2H2V3h2v14.54L9.5 8z"/></svg></span> <strong>4. Visualização</strong></p>
-<hr />
-<p>Navegador interativo do MNE, galeria de gráficos (PSD, topomapas, ERPs, TFR, 3D), leitura visual clínica e um <strong>visualizador de EDF que roda no próprio navegador</strong>.</p>
-<p><a href="04-visualizacao/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Visualizar</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.14 7.5A2.86 2.86 0 0 1 22 10.36v3.78A2.86 2.86 0 0 1 19.14 17H12c0 .39.32.96.71.96H17v1.68a2.86 2.86 0 0 1-2.86 2.86H9.86A2.86 2.86 0 0 1 7 19.64v-3.75a2.85 2.85 0 0 1 2.86-2.85h5.25a2.85 2.85 0 0 0 2.85-2.86V7.5zm-4.28 11.79c-.4 0-.72.3-.72.89s.32.71.72.71a.71.71 0 0 0 .71-.71c0-.59-.32-.89-.71-.89m-10-1.79A2.86 2.86 0 0 1 2 14.64v-3.78A2.86 2.86 0 0 1 4.86 8H12c0-.39-.32-.96-.71-.96H7V5.36A2.86 2.86 0 0 1 9.86 2.5h4.28A2.86 2.86 0 0 1 17 5.36v3.75a2.85 2.85 0 0 1-2.86 2.85H8.89a2.85 2.85 0 0 0-2.85 2.86v2.68zM9.14 5.71c.4 0 .72-.3.72-.89s-.32-.71-.72-.71c-.39 0-.71.12-.71.71s.32.89.71.89"/></svg></span> <strong>5. Análise</strong></p>
-<hr />
-<p>Referência das funções principais do <strong>MNE-Python</strong> e do <strong>Braindecode</strong> + <strong>trilha de 13 etapas</strong> do básico ao avançado: exploração, ERPs, espectro, tempo-frequência, conectividade, fontes, estatística, ML e deep learning, casos clínicos.</p>
-<p><a href="05-analise/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Analisar</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m22.77 19.32-1.07-.82c.02-.17.04-.33.04-.5s-.01-.33-.04-.5l1.06-.82a.26.26 0 0 0 .06-.32l-1-1.73c-.06-.13-.19-.13-.32-.13l-1.23.5c-.27-.18-.54-.35-.85-.47l-.19-1.32A.236.236 0 0 0 19 13h-2a.26.26 0 0 0-.26.21l-.19 1.32c-.3.13-.59.29-.85.47l-1.24-.5c-.11 0-.24 0-.31.13l-1 1.73c-.06.11-.04.24.06.32l1.06.82a4.2 4.2 0 0 0 0 1l-1.06.82a.26.26 0 0 0-.06.32l1 1.73c.06.13.19.13.31.13l1.24-.5c.26.18.54.35.85.47l.19 1.32c.02.12.12.21.26.21h2c.11 0 .22-.09.24-.21l.19-1.32c.3-.13.57-.29.84-.47l1.23.5c.13 0 .26 0 .33-.13l1-1.73a.26.26 0 0 0-.06-.32M18 19.5c-.84 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5M3 3c-.22 0-.43.08-.62.22a1 1 0 0 0-.17 1.4L7.97 12H8v5.87c-.04.29.06.6.29.83l2.01 2.01c.35.35.89.37 1.28.09-.38-.89-.58-1.84-.58-2.8 0-1.27.35-2.5 1-3.6V12h.03l5.76-7.38a1 1 0 0 0-.17-1.4c-.19-.14-.4-.22-.62-.22z"/></svg></span> <strong>6. Pré-processamento</strong></p>
-<hr />
-<p>Filtragem digital (teoria e prática), ruído de linha, referência, canais ruins (PyPREP), <strong>ICA + ICLabel</strong>, autoreject, reamostragem, pipelines padronizados e um <strong>pipeline completo comentado</strong>.</p>
-<p><a href="06-preprocessamento/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Limpar</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.68 12.32a4.49 4.49 0 0 0-6.36.01 4.49 4.49 0 0 0 0 6.36 4.51 4.51 0 0 0 5.57.63L21 22.39 22.39 21l-3.09-3.11c1.13-1.77.87-4.09-.62-5.57m-1.41 4.95c-.98.98-2.56.97-3.54 0-.97-.98-.97-2.56.01-3.54.97-.97 2.55-.97 3.53 0 .97.98.97 2.56 0 3.54M10.9 20.1a6.5 6.5 0 0 1-1.48-2.32C6.27 17.25 4 15.76 4 14v3c0 2.21 3.58 4 8 4-.4-.26-.77-.56-1.1-.9M4 9v3c0 1.68 2.07 3.12 5 3.7v-.2c0-.93.2-1.85.58-2.69C6.34 12.3 4 10.79 4 9m8-6C7.58 3 4 4.79 4 7c0 2 3 3.68 6.85 4h.05c1.2-1.26 2.86-2 4.6-2 .91 0 1.81.19 2.64.56A3.22 3.22 0 0 0 20 7c0-2.21-3.58-4-8-4"/></svg></span> <strong>7. Datasets</strong></p>
-<hr />
-<p><strong>EEGDash</strong> (API de busca e carregamento de centenas de datasets BIDS), MOABB, OpenNeuro/NEMAR/DataLad, PhysioNet, TUH, e um catálogo de datasets de referência.</p>
-<p><a href="07-datasets/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Buscar</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> <strong>Referências</strong></p>
-<hr />
-<p>Bibliografia consolidada de todas as páginas, glossário técnico e instruções para editar e estender este site.</p>
-<p><a href="referencias/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Consultar</a></p>
-</li>
-</ul>
-</div>
-<h2 id="fluxo-de-trabalho-completo-com-eeg">Fluxo de trabalho completo com EEG<a class="headerlink" href="#fluxo-de-trabalho-completo-com-eeg" title="Permanent link">&para;</a></h2>
-<p>O guia segue a ordem natural de um projeto de EEG. Use o diagrama para saltar à etapa que lhe interessa.</p>
-<pre class="mermaid"><code>flowchart LR
-    A["🧠 Fisiologia&lt;br/&gt;o que gera o sinal"] --&gt; B["🔌 Aquisição&lt;br/&gt;eletrodos, amplificador"]
-    B --&gt; C["💾 Dados brutos&lt;br/&gt;EDF / BDF / BrainVision"]
-    C --&gt; D["📁 Organização&lt;br/&gt;BIDS + eventos + HED"]
-    D --&gt; E["🧹 Pré-processamento&lt;br/&gt;filtro, referência, ICA"]
-    E --&gt; F["👁️ Visualização&lt;br/&gt;inspeção e controle de qualidade"]
-    F --&gt; G["📊 Análise&lt;br/&gt;ERP, espectro, TFR, conectividade, fontes"]
-    G --&gt; H["🤖 Modelagem&lt;br/&gt;estatística, ML, deep learning"]
-    H --&gt; I["📤 Compartilhamento&lt;br/&gt;OpenNeuro / NEMAR / EEGDash"]
-    I -. reuso .-&gt; D
-    click A "01-neurociencia/"
-    click B "02-aquisicao/"
-    click D "03-dados/"
-    click E "06-preprocessamento/"
-    click F "04-visualizacao/"
-    click G "05-analise/"
-    click I "07-datasets/"</code></pre>
-<h2 id="ferramentas-principais-adotadas">Ferramentas principais adotadas<a class="headerlink" href="#ferramentas-principais-adotadas" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Função</th>
-<th>Ferramenta</th>
-<th>Por que esta</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Biblioteca central de EEG</td>
-<td><a href="https://mne.tools">MNE-Python</a></td>
-<td>Padrão de fato em Python; cobre leitura, pré-processamento, visualização, tempo-frequência, fontes e estatística (Gramfort et al., 2013).</td>
-</tr>
-<tr>
-<td>Visualização interativa</td>
-<td><code>raw.plot()</code> + <a href="https://github.com/mne-tools/mne-qt-browser">mne-qt-browser</a></td>
-<td>Navegador de sinais rápido, com anotação, marcação de canais ruins e projeções.</td>
-</tr>
-<tr>
-<td>Pré-processamento</td>
-<td>MNE + <a href="https://pyprep.readthedocs.io">PyPREP</a>, <a href="https://autoreject.github.io">autoreject</a>, <a href="https://mne.tools/mne-icalabel">MNE-ICALabel</a></td>
-<td>Implementações validadas de PREP, rejeição automática e classificação de ICs.</td>
-</tr>
-<tr>
-<td>Deep learning</td>
-<td><a href="https://braindecode.org">Braindecode</a></td>
-<td>Modelos de referência (ShallowFBCSPNet, Deep4Net, EEGNet, EEG Conformer, foundation models) integrados ao MNE e ao PyTorch.</td>
-</tr>
-<tr>
-<td>Padrão de dados</td>
-<td><a href="https://bids-specification.readthedocs.io">BIDS</a> + <a href="https://mne.tools/mne-bids">MNE-BIDS</a></td>
-<td>Padrão internacional para organizar e compartilhar dados de EEG (Pernet et al., 2019).</td>
-</tr>
-<tr>
-<td>Busca de datasets</td>
-<td><a href="https://github.com/eegdash/EEGDash">EEGDash</a></td>
-<td>API de consulta a metadados de centenas de datasets (OpenNeuro/NEMAR) com carregamento direto no Braindecode.</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition warning">
-<p class="admonition-title">Aviso clínico</p>
-<p>Este guia tem finalidade <strong>educacional e de referência técnica</strong>. Não substitui formação em neurofisiologia clínica, laudo por especialista habilitado ou diretrizes institucionais. Algoritmos de análise quantitativa e modelos de IA apresentados aqui <strong>não são dispositivos médicos certificados</strong>.</p>
-</div>
-<h2 id="convencoes-usadas-no-guia">Convenções usadas no guia<a class="headerlink" href="#convencoes-usadas-no-guia" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Unidades</strong>: o MNE armazena EEG em <strong>volts</strong> (V); gráficos e textos usam <strong>microvolts</strong> (µV = 10⁻⁶ V).</li>
-<li><strong>Polaridade</strong>: em EEG clínico a convenção é <strong>negativo para cima</strong>; em pesquisa (ERP) predomina positivo para cima. Cada figura indica a convenção usada.</li>
-<li><strong>Código</strong>: os exemplos usam Python ≥ 3.10, MNE ≥ 1.8 e Braindecode ≥ 1.0; as versões testadas estão em <a href="05-analise/instalacao/">Instalação e ambiente</a>.</li>
-<li><strong>Níveis de evidência</strong> em temas clínicos: <span class="badge ev-a">ESTABELECIDO</span> uso clínico consolidado / diretrizes; <span class="badge ev-b">PROMISSOR</span> replicado, sem uso clínico rotineiro; <span class="badge ev-c">EXPERIMENTAL</span> achados inconsistentes ou preliminares.</li>
-</ul>
-<h2 id="referencias">Referências<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Gramfort A, Luessi M, Larson E, et al. MEG and EEG data analysis with MNE-Python. <em>Front Neurosci</em>. 2013;7:267. <a href="https://doi.org/10.3389/fnins.2013.00267">doi:10.3389/fnins.2013.00267</a></li>
-<li>Pernet CR, Appelhoff S, Gorgolewski KJ, et al. EEG-BIDS, an extension to the brain imaging data structure for electroencephalography. <em>Sci Data</em>. 2019;6:103. <a href="https://doi.org/10.1038/s41597-019-0104-8">doi:10.1038/s41597-019-0104-8</a></li>
-<li>Schirrmeister RT, Springenberg JT, Fiederer LDJ, et al. Deep learning with convolutional neural networks for EEG decoding and visualization. <em>Hum Brain Mapp</em>. 2017;38(11):5391–5420. <a href="https://doi.org/10.1002/hbm.23730">doi:10.1002/hbm.23730</a></li>
-<li>Schomer DL, Lopes da Silva FH (eds). <em>Niedermeyer's Electroencephalography: Basic Principles, Clinical Applications, and Related Fields</em>. 7<sup>th</sup> ed. Oxford University Press; 2018. ISBN 978-0-19-022848-4.</li>
-<li>Nunez PL, Srinivasan R. <em>Electric Fields of the Brain: The Neurophysics of EEG</em>. 2<sup>nd</sup> ed. Oxford University Press; 2006. ISBN 978-0-19-505038-7.</li>
-</ol>
-
-
-
-
-
-
-
-  
+    </section>
   
 
-
-
-
-  
-
-
-
-                
               </article>
             </div>
           
@@ -4100,17 +3898,17 @@
       
         
       
-      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" hidden>
         
         
           
-          <a href="como-usar/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Como usar este guia">
+          <a href="eeg/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Guia Técnico em EEG">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Como usar este guia
+                Guia Técnico em EEG
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -4142,9 +3940,30 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.tracking", "navigation.path", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.tracking", "navigation.path", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
+  
+  <template id="nc-idioma">
+    <div class="md-header__option nc-idioma">
+      <div class="md-select">
+        <button class="md-header__button md-icon" aria-label="Idioma / Language" title="Idioma / Language">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+        </button>
+        <div class="md-select__inner">
+          <ul class="md-select__list">
+            <li class="md-select__item">
+              <a class="md-select__link" data-idioma="pt" lang="pt-BR" translate="no">Português (original)</a>
+            </li>
+            <li class="md-select__item">
+              <a class="md-select__link" data-idioma="en" lang="en" translate="no">English (auto-translated)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </template>
+  
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="assets/js/mathjax-config.js"></script>
@@ -4153,6 +3972,11 @@
       
         <script src="assets/js/eeg-viewer.js"></script>
       
+        <script src="assets/js/traducao.js"></script>
+      
     
+
+  <script src="assets/js/home.js"></script>
+
   </body>
 </html>
