@@ -77,6 +77,10 @@ extra_javascript:
   - assets/js/mathjax-config.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - assets/js/eeg-viewer.js
+  - assets/js/traducao.js
+
+hooks:
+  - scripts/hook_traducao.py
 
 plugins:
   - search:
@@ -128,6 +132,16 @@ markdown_extensions:
 
 extra:
   generator: false
+  # Seletor de idioma (ícone de tradução no cabeçalho). O inglês é uma
+  # tradução automática do Google Tradutor; o script assets/js/traducao.js
+  # faz cada link apontar para a página atual.
+  alternate:
+    - name: Português (original)
+      link: https://ariiialves.github.io/EEG-Docs/
+      lang: pt-BR
+    - name: English (tradução automática)
+      link: https://ariiialves-github-io.translate.goog/EEG-Docs/?_x_tr_sl=pt&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp
+      lang: en
 
 nav:
   - Início:
