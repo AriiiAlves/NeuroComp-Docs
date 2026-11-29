@@ -1,14 +1,14 @@
 # Como editar este guia
 
 !!! abstract "Resumo"
-    Este guia é um dos tópicos do **NeuroComp Docs**, um site **MkDocs + Material for MkDocs**. O conteúdo do guia está em **Markdown** em `docs/eeg/`, a navegação em `mkdocs.yml` (sob a entrada `Guia Técnico em EEG`), e as partes técnicas repetitivas (figuras, tabelas de montagens, campos BIDS, modelos do Braindecode, bibliografia) são **geradas por scripts Python** em `scripts/`. O código das páginas de análise é **testado automaticamente**. Para editar: altere o `.md`, rode `make serve` para pré-visualizar e `make build` para conferir o build estrito. Para criar **outro tópico** do site, veja o `README.md` na raiz do projeto (`make novo-topico`).
+    Este guia é um dos tópicos do **NeuroComp Docs**, um site **MkDocs + Material for MkDocs**. O conteúdo do guia está em **Markdown** em `docs/eeg/`, a navegação em `mkdocs.yml` (sob a entrada `Guia Técnico em EEG`), e as partes técnicas repetitivas (figuras, tabelas de montagens, campos BIDS, modelos do Braindecode, bibliografia) são **geradas por scripts Python** em `scripts/`. O código das páginas de análise é **testado automaticamente**. Para editar: altere o `.md`, rode `make serve` para pré-visualizar e `make build` para conferir o build estrito. Para criar **outro tópico** do site, veja o `README.md` na raiz do projeto (`make new-topic`).
 
 ## Estrutura do projeto
 
 ```text
 NeuroComp Docs (raiz do repositório)
 ├── mkdocs.yml                  ← configuração e NAVEGAÇÃO (ordem das páginas e dos tópicos)
-├── Makefile                    ← atalhos: make serve | build | deploy | novo-topico | excluir-pagina | figuras | testar…
+├── Makefile                    ← atalhos: make serve | build | deploy | new-topic | delete-page | figures | test…
 ├── requirements.txt            ← dependências (site + análise)
 ├── README.md / CLAUDE.md       ← instruções para pessoas e para assistentes de código
 ├── overrides/home.html         ← modelo da página inicial (hero animado + cartões de tópicos)
@@ -55,7 +55,7 @@ NeuroComp Docs (raiz do repositório)
                - Minha página: eeg/02-aquisicao/minha-pagina.md
        ```
     3. Inclua uma seção `## Referências` com itens numerados (`1. Autor. Título. *Revista*. Ano;vol:pág. [doi:...](https://doi.org/...)`).
-    4. Rode `make bibliografia` para atualizar a bibliografia consolidada.
+    4. Rode `make bibliography` para atualizar a bibliografia consolidada.
 
 === "Adicionar uma figura"
 
@@ -73,14 +73,14 @@ NeuroComp Docs (raiz do repositório)
 === "Atualizar tabelas geradas"
 
     ```bash
-    make tabelas        # montagens (MNE), BIDS (bidsschematools), modelos (braindecode)
+    make tables         # montagens (MNE), BIDS (bidsschematools), modelos (braindecode)
     ```
     Depois de atualizar as bibliotecas (`pip install -U mne bidsschematools braindecode`), as tabelas refletem automaticamente as novas versões.
 
 === "Testar o código das páginas"
 
     ```bash
-    make testar                                       # trilha + pré-processamento + datasets
+    make test                                         # trilha + pré-processamento + datasets
     python scripts/testar_codigo.py 05-erp            # uma página
     python scripts/testar_codigo.py --pasta docs/eeg/06-preprocessamento
     ```

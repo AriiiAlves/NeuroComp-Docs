@@ -1,16 +1,16 @@
 """Hook do MkDocs: monta a lista de TÓPICOS exibida em cartões na página inicial.
 
 Um tópico é uma seção de primeiro nível do `nav:` (mkdocs.yml) cuja página
-índice (docs/<topico>/index.md) tem, na front matter, a chave `topico:`:
+índice (docs/<topico>/index.md) tem, na front matter, a chave `topic:`:
 
     ---
-    topico:
-      descricao: Uma ou duas frases sobre o tópico.   # obrigatório
-      icone: material/brain        # opcional; qualquer ícone do Material
-      cor: "#3f51b5"               # opcional; cor de destaque do cartão
+    topic:
+      description: Uma ou duas frases sobre o tópico.   # obrigatório
+      icon: material/brain         # opcional; qualquer ícone do Material
+      color: "#3f51b5"             # opcional; cor de destaque do cartão
       status: em construção        # opcional; aparece como selo no cartão
-      ia: true                     # opcional; selo "AI Generated" (ver scripts/hook_ia.py)
-      manual: true                 # opcional; selo "Hand-Written" (autoria própria); só no cartão
+      ai: true                     # opcional; selo "AI Generated" (ver scripts/hook_ia.py)
+      handwritten: true            # opcional; selo "Hand-Written" (autoria própria); só no cartão
     ---
 
 O título do cartão é o título da seção no `nav:`; o número de páginas e a
@@ -18,7 +18,7 @@ lista de subseções são calculados automaticamente. A ordem dos cartões é a
 ordem do `nav:`. Nada mais precisa ser editado para o cartão aparecer.
 
 Registrado em `hooks:` no mkdocs.yml. O modelo overrides/home.html lê a
-variável `topicos` definida aqui.
+variável `topics` definida aqui.
 """
 
 from __future__ import annotations
@@ -71,15 +71,15 @@ def _topicos(nav: Navigation) -> list[dict]:
         if not isinstance(item, Section):
             continue
         indice = _indice(item)
-        if indice is None or not isinstance(indice.meta.get("topico"), dict):
-            log.debug("Seção '%s' sem `topico:` no index.md; ignorada.", item.title)
+        if indice is None or not isinstance(indice.meta.get("topic"), dict):
+            log.debug("Seção '%s' sem `topic:` no index.md; ignorada.", item.title)
             continue
-        meta = indice.meta["topico"]
+        meta = indice.meta["topic"]
         origem = indice.file.src_uri
 
-        if not meta.get("descricao"):
-            raise PluginError(f"{origem}: a front matter `topico:` precisa de `descricao:`.")
-        icone = str(meta.get("icone") or _ICONE_PADRAO).removesuffix(".svg")
+        if not meta.get("description"):
+            raise PluginError(f"{origem}: a front matter `topic:` precisa de `description:`.")
+        icone = str(meta.get("icon") or _ICONE_PADRAO).removesuffix(".svg")
         if not (_ICONES / f"{icone}.svg").is_file():
             raise PluginError(
                 f"{origem}: ícone '{icone}' não existe. Use um nome como 'material/brain' "
@@ -88,27 +88,27 @@ def _topicos(nav: Navigation) -> list[dict]:
 
         subsecoes = [f.title for f in item.children if isinstance(f, Section)]
         topicos.append({
-            "titulo": item.title,
-            "descricao": meta["descricao"],
-            "icone": icone,
-            "cor": meta.get("cor"),
+            "title": item.title,
+            "description": meta["description"],
+            "icon": icone,
+            "color": meta.get("color"),
             "status": meta.get("status"),
-            "selos": [hook_ia.selo_html(tipo, nota, classe="nc-cartao__selo") for tipo, nota in hook_ia.selos(meta)],
+            "badges": [hook_ia.selo_html(tipo, nota, classe="nc-cartao__selo") for tipo, nota in hook_ia.selos(meta)],
             "url": indice.url,
-            "n_paginas": len(_paginas(item)),
-            "subsecoes": subsecoes,
+            "n_pages": len(_paginas(item)),
+            "subsections": subsecoes,
         })
     return topicos
 
 
 def on_env(env, config, files):
     # Neste ponto todas as páginas já foram lidas (front matter disponível).
-    env.globals["topicos"] = _topicos(_nav) if _nav else []
+    env.globals["topics"] = _topicos(_nav) if _nav else []
     # Legenda dos selos de autoria, exibida abaixo dos cartões (textos de scripts/hook_ia.py)
-    env.globals["selos_legenda"] = [
-        {"selo": hook_ia.selo_html(tipo, classe="nc-cartao__selo"), "explicacao": explicacao}
-        for tipo, (_chave, _texto, _icone, explicacao) in hook_ia.SELOS.items()
+    env.globals["badges_legend"] = [
+        {"badge": hook_ia.selo_html(tipo, classe="nc-cartao__selo"), "explanation": selo[3]}
+        for tipo, selo in hook_ia.SELOS.items()
     ]
-    if not env.globals["topicos"]:
+    if not env.globals["topics"]:
         log.warning("Nenhum tópico encontrado: a página inicial ficará sem cartões.")
     return env

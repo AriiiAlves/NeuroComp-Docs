@@ -816,7 +816,7 @@
   <small>Citada em: [BIDS: eventos (`_events.tsv` e `_events.json`)](../03-dados/bids-eventos.md), [HED: Hierarchical Event Descriptors](../03-dados/hed.md)</small>
 - Robbins KA, Touryan J, Mullen T, Kothe C, Bigdely-Shamlo N. How sensitive are EEG results to preprocessing methods: a benchmarking study. *IEEE Trans Neural Syst Rehabil Eng*. 2020;28(5):1081–1090. [doi:10.1109/TNSRE.2020.2980223](https://doi.org/10.1109/TNSRE.2020.2980223)  
   <small>Citada em: [6. Pré-processamento de EEG](../06-preprocessamento/index.md)</small>
-- Rode `make bibliografia` para atualizar a bibliografia consolidada.  
+- Rode `make bibliography` para atualizar a bibliografia consolidada.  
   <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Rode `python scripts/gerar_figuras.py minha`.  
   <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>

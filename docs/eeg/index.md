@@ -1,14 +1,14 @@
 ---
 # Cartão deste tópico na página inicial (ver scripts/hook_topicos.py)
-topico:
-  descricao: >-
+topic:
+  description: >-
     Guia de referência, teórico e prático, sobre eletroencefalografia: da biofísica
     do neurônio ao deep learning, passando por aquisição, BIDS, visualização,
     pré-processamento, análise com MNE-Python e Braindecode, e busca de datasets.
-  icone: material/brain
-  cor: "#5c6bc0"
-  ia: true
-  ia_nota: "Gerado com o Claude Opus 5.5."
+  icon: material/brain
+  color: "#5c6bc0"
+  ai: true
+  ai_note: "Gerado com o Claude Opus 5.5."
 ---
 
 # Guia Técnico em EEG

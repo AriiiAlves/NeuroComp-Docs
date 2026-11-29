@@ -4,7 +4,7 @@
   - Hero: animação de ondas (docs/assets/js/home.js) com o nome do site por cima.
     Textos do hero vêm da front matter `hero:` de docs/index.md.
   - Cartões: um por tópico, montados por scripts/hook_topicos.py a partir do `nav:`
-    e da front matter `topico:` de cada docs/<topico>/index.md.
+    e da front matter `topic:` de cada docs/<topico>/index.md.
   - Abaixo dos cartões entra o conteúdo Markdown de docs/index.md.
   Estilos em docs/assets/css/home.css (carregado só nesta página).
 -#}
@@ -21,16 +21,16 @@
     <canvas class="nc-hero__ondas" aria-hidden="true"></canvas>
     <div class="nc-hero__vinheta" aria-hidden="true"></div>
     <div class="nc-hero__conteudo">
-      {% if hero.sobretitulo %}
-        <p class="nc-hero__sobretitulo">{{ hero.sobretitulo }}</p>
+      {% if hero.overline %}
+        <p class="nc-hero__sobretitulo">{{ hero.overline }}</p>
       {% endif %}
       <h1 id="nc-hero-titulo" class="nc-hero__titulo" translate="no">
-        {%- for parte in (hero.titulo or [config.site_name]) -%}
+        {%- for parte in (hero.title or [config.site_name]) -%}
           <span class="nc-hero__parte nc-hero__parte--{{ loop.index }}">{{ parte }}</span>
         {%- endfor -%}
       </h1>
-      {% if hero.subtitulo %}
-        <p class="nc-hero__subtitulo">{{ hero.subtitulo }}</p>
+      {% if hero.subtitle %}
+        <p class="nc-hero__subtitulo">{{ hero.subtitle }}</p>
       {% endif %}
       <div class="nc-hero__acoes">
         <a class="nc-botao nc-botao--primario" href="#topicos">
@@ -63,24 +63,24 @@
     </header>
 
     <div class="nc-cartoes">
-      {% for t in topicos %}
-        <a class="nc-cartao" href="{{ t.url | url }}"{% if t.cor %} style="--nc-cor: {{ t.cor }}"{% endif %}>
+      {% for t in topics %}
+        <a class="nc-cartao" href="{{ t.url | url }}"{% if t.color %} style="--nc-cor: {{ t.color }}"{% endif %}>
           <div class="nc-cartao__topo">
-            <span class="nc-cartao__icone">{% include ".icons/" ~ t.icone ~ ".svg" %}</span>
+            <span class="nc-cartao__icone">{% include ".icons/" ~ t.icon ~ ".svg" %}</span>
             {% if t.status %}<span class="nc-cartao__status">{{ t.status }}</span>{% endif %}
-            {% if t.selos %}<span class="nc-cartao__selos" translate="no">{{ t.selos | join("") }}</span>{% endif %}
+            {% if t.badges %}<span class="nc-cartao__selos" translate="no">{{ t.badges | join("") }}</span>{% endif %}
           </div>
-          <h3 class="nc-cartao__titulo">{{ t.titulo }}</h3>
-          <p class="nc-cartao__descricao">{{ t.descricao }}</p>
-          {% if t.subsecoes %}
+          <h3 class="nc-cartao__titulo">{{ t.title }}</h3>
+          <p class="nc-cartao__descricao">{{ t.description }}</p>
+          {% if t.subsections %}
             <ul class="nc-cartao__secoes">
-              {% for s in t.subsecoes %}<li>{{ s }}</li>{% endfor %}
+              {% for s in t.subsections %}<li>{{ s }}</li>{% endfor %}
             </ul>
           {% endif %}
           <div class="nc-cartao__rodape">
             <span>
-              {{ t.n_paginas }} {{ "página" if t.n_paginas == 1 else "páginas" }}
-              {%- if t.subsecoes %} · {{ t.subsecoes | length }} {{ "seção" if t.subsecoes | length == 1 else "seções" }}{% endif %}
+              {{ t.n_pages }} {{ "página" if t.n_pages == 1 else "páginas" }}
+              {%- if t.subsections %} · {{ t.subsections | length }} {{ "seção" if t.subsections | length == 1 else "seções" }}{% endif %}
             </span>
             <span class="nc-cartao__abrir">
               Abrir {% include ".icons/material/arrow-right.svg" %}
@@ -90,10 +90,10 @@
       {% endfor %}
     </div>
 
-    {% if selos_legenda %}
+    {% if badges_legend %}
       <ul class="nc-legenda-selos" aria-label="O que significam os selos de autoria">
-        {% for item in selos_legenda %}
-          <li><span translate="no">{{ item.selo }}</span> {{ item.explicacao }}</li>
+        {% for item in badges_legend %}
+          <li><span translate="no">{{ item.badge }}</span> {{ item.explanation }}</li>
         {% endfor %}
       </ul>
     {% endif %}

@@ -1,11 +1,11 @@
 ---
 # Cartão deste tópico na página inicial (lido por scripts/hook_topicos.py).
-topico:
-  descricao: "Guia prático da ferramenta EEG-FM-Analyzer: limpe um dataset de EEG e veja como modelos de fundação enxergam os seus dados, com UMAPs e relatório em PDF."
-  icone: material/chart-scatter-plot
-  cor: "#8e24aa"
-  ia: true
-  ia_nota: "Guia gerado com o Claude Opus 5.5 a partir do README e do código da ferramenta."
+topic:
+  description: "Guia prático da ferramenta EEG-FM-Analyzer: limpe um dataset de EEG e veja como modelos de fundação enxergam os seus dados, com UMAPs e relatório em PDF."
+  icon: material/chart-scatter-plot
+  color: "#8e24aa"
+  ai: true
+  ai_note: "Guia gerado com o Claude Opus 5.5 a partir do README e do código da ferramenta."
 ---
 
 # EEG-FM-Analyzer

@@ -1,77 +1,77 @@
-# NeuroComp Docs: atalhos de desenvolvimento
-# Uso: make <alvo>        (requer o ambiente .venv; veja README.md)
+# NeuroComp Docs: development shortcuts
+# Usage: make <target>        (requires the .venv environment; see README.md)
 
 PY := .venv/bin/python
 MKDOCS := .venv/bin/mkdocs
 export NO_MKDOCS_2_WARNING := 1
 
-.PHONY: help serve build novo-topico nova-pagina excluir-topico excluir-pagina figuras figuras-mne tabelas bibliografia citacoes testar testar-trilha tudo deploy limpar
+.PHONY: help serve build new-topic new-page delete-topic delete-page figures figures-mne tables bibliography citations test test-track all deploy clean
 
-help:            ## Mostra esta ajuda
+help:            ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
 
-serve:           ## Servidor local com recarga automática (http://127.0.0.1:8000)
+serve:           ## Local server with live reload (http://127.0.0.1:8000)
 	$(MKDOCS) serve
 
-build:           ## Gera o site estático em site/ (falha se houver avisos)
+build:           ## Build the static site into site/ (fails on any warning)
 	$(MKDOCS) build --strict
 
-# --- Conteúdo ---------------------------------------------------------------
-# Exemplos:
-#   make novo-topico SLUG=ml TITULO="Aprendizado de máquina" DESCRICAO="Modelos para dados neurais." ICONE=material/robot
-#   make nova-pagina TOPICO=ml TITULO="Validação cruzada"
-#   make excluir-pagina PAGINA=ml/validacao-cruzada.md
-#   make excluir-topico SLUG=ml
-# A exclusão pede confirmação (ou CONFIRMAR=sim) e move os arquivos para .lixeira/.
-ICONE ?= material/book-open-page-variant
-DESCRICAO ?= Descreva este tópico em uma ou duas frases.
+# --- Content ------------------------------------------------------------------
+# Examples:
+#   make new-topic SLUG=ml TITLE="Machine Learning" DESCRIPTION="Models for neural data." ICON=material/robot
+#   make new-page TOPIC=ml TITLE="Cross-Validation"
+#   make delete-page PAGE=ml/cross-validation.md
+#   make delete-topic SLUG=ml
+# Deleting asks for confirmation (or CONFIRM=yes) and moves the files to .lixeira/ (the trash folder).
+ICON ?= material/book-open-page-variant
+DESCRIPTION ?= Descreva este tópico em uma ou duas frases.
 
-novo-topico:     ## Cria um tópico: SLUG=... TITULO="..." [DESCRICAO="..."] [ICONE=material/...] [COR="#hex"]
-	@test -n "$(SLUG)" -a -n "$(TITULO)" || { echo 'Uso: make novo-topico SLUG=meu-topico TITULO="Meu tópico" [DESCRICAO="..."] [ICONE=material/...] [COR="#26a69a"]'; exit 1; }
-	@python3 scripts/conteudo.py topico "$(SLUG)" "$(TITULO)" --descricao "$(DESCRICAO)" --icone "$(ICONE)" $(if $(COR),--cor "$(COR)")
+new-topic:       ## Create a topic: SLUG=... TITLE="..." [DESCRIPTION="..."] [ICON=material/...] [COLOR="#hex"]
+	@test -n "$(SLUG)" -a -n "$(TITLE)" || { echo 'Usage: make new-topic SLUG=my-topic TITLE="My topic" [DESCRIPTION="..."] [ICON=material/...] [COLOR="#26a69a"]'; exit 1; }
+	@python3 scripts/conteudo.py topic "$(SLUG)" "$(TITLE)" --description "$(DESCRIPTION)" --icon "$(ICON)" $(if $(COLOR),--color "$(COLOR)")
 
-nova-pagina:     ## Cria uma página num tópico: TOPICO=... TITULO="..." [ARQUIVO=nome]
-	@test -n "$(TOPICO)" -a -n "$(TITULO)" || { echo 'Uso: make nova-pagina TOPICO=eeg TITULO="Minha página" [ARQUIVO=minha-pagina]'; exit 1; }
-	@python3 scripts/conteudo.py pagina "$(TOPICO)" "$(TITULO)" $(if $(ARQUIVO),--arquivo "$(ARQUIVO)")
+new-page:        ## Create a page in a topic: TOPIC=... TITLE="..." [FILE=name]
+	@test -n "$(TOPIC)" -a -n "$(TITLE)" || { echo 'Usage: make new-page TOPIC=eeg TITLE="My page" [FILE=my-page]'; exit 1; }
+	@python3 scripts/conteudo.py page "$(TOPIC)" "$(TITLE)" $(if $(FILE),--file "$(FILE)")
 
-excluir-topico:  ## Exclui um tópico inteiro: SLUG=... [CONFIRMAR=sim]  (arquivos vão para .lixeira/)
-	@test -n "$(SLUG)" || { echo 'Uso: make excluir-topico SLUG=meu-topico [CONFIRMAR=sim]'; exit 1; }
-	@python3 scripts/conteudo.py excluir-topico "$(SLUG)" $(if $(filter sim,$(CONFIRMAR)),--sim)
+delete-topic:    ## Delete a whole topic: SLUG=... [CONFIRM=yes]  (files go to .lixeira/)
+	@test -n "$(SLUG)" || { echo 'Usage: make delete-topic SLUG=my-topic [CONFIRM=yes]'; exit 1; }
+	@python3 scripts/conteudo.py delete-topic "$(SLUG)" $(if $(filter yes,$(CONFIRM)),--yes)
 
-excluir-pagina:  ## Exclui uma página: PAGINA=topico/arquivo.md [CONFIRMAR=sim]  (vai para .lixeira/)
-	@test -n "$(PAGINA)" || { echo 'Uso: make excluir-pagina PAGINA=meu-topico/minha-pagina.md [CONFIRMAR=sim]'; exit 1; }
-	@python3 scripts/conteudo.py excluir-pagina "$(PAGINA)" $(if $(filter sim,$(CONFIRMAR)),--sim)
+delete-page:     ## Delete a page: PAGE=topic/file.md [CONFIRM=yes]  (goes to .lixeira/)
+	@test -n "$(PAGE)" || { echo 'Usage: make delete-page PAGE=my-topic/my-page.md [CONFIRM=yes]'; exit 1; }
+	@python3 scripts/conteudo.py delete-page "$(PAGE)" $(if $(filter yes,$(CONFIRM)),--yes)
 
-# --- Guia Técnico em EEG (docs/eeg/) ------------------------------------------
-figuras:         ## Regenera as figuras didáticas (docs/eeg/assets/figuras/)
+# --- Generated content (EEG guide and EEG-FM-Analyzer) -------------------------
+figures:         ## Regenerate the diagrams and synthetic figures (docs/<topic>/assets/figuras/)
 	$(PY) scripts/gerar_figuras.py
 
-figuras-mne:     ## Regenera as figuras com dados reais (baixa dados da PhysioNet)
+figures-mne:     ## Regenerate the figures made from real data (downloads data from PhysioNet)
 	$(PY) scripts/gerar_figuras_mne.py
 
-tabelas:         ## Regenera tabelas de montagens, BIDS e modelos (docs/eeg/_gerado/)
+tables:          ## Regenerate the montage, BIDS and model tables (docs/eeg/_gerado/)
 	$(PY) scripts/gerar_tabelas.py
 
-bibliografia:    ## Regenera a bibliografia consolidada
+bibliography:    ## Regenerate the consolidated bibliography of the EEG guide
 	$(PY) scripts/gerar_bibliografia.py
 
-citacoes:        ## Transforma citações autor-ano do texto em links para o artigo (DOI)
+citations:       ## Turn author-year citations in the text into links to the article (DOI)
 	$(PY) scripts/linkar_citacoes.py
 
-testar-trilha:   ## Executa o código das páginas da trilha de análise
+test-track:      ## Run the code of the EEG analysis track pages
 	$(PY) scripts/testar_codigo.py
 
-testar:          ## Executa o código de todas as seções com código (trilha, pré-processamento, datasets)
+test:            ## Run the code of every section with code (track, preprocessing, datasets)
 	$(PY) scripts/testar_codigo.py
 	$(PY) scripts/testar_codigo.py --pasta docs/eeg/06-preprocessamento
 	$(PY) scripts/testar_codigo.py --pasta docs/eeg/07-datasets
 
-tudo: figuras figuras-mne tabelas citacoes bibliografia build  ## Regenera tudo e constrói o site
+all: figures figures-mne tables citations bibliography build  ## Regenerate everything and build the site
 
-deploy:          ## Publica o site no GitHub Pages (build estrito + push para o ramo gh-pages)
-	@test -x $(MKDOCS) || { echo "Erro: $(MKDOCS) não encontrado. Crie o ambiente: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"; exit 1; }
-	@test -z "$$(git status --porcelain -- docs mkdocs.yml)" || echo "Aviso: há alterações não commitadas em docs/ ou mkdocs.yml; elas serão publicadas mesmo assim."
+deploy:          ## Publish the site to GitHub Pages (strict build + push to the gh-pages branch)
+	@test -x $(MKDOCS) || { echo "Error: $(MKDOCS) not found. Create the environment: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"; exit 1; }
+	@test -z "$$(git status --porcelain -- docs mkdocs.yml)" || echo "Warning: there are uncommitted changes in docs/ or mkdocs.yml; they will be published anyway."
 	$(MKDOCS) gh-deploy --strict --force --message "Deploy {sha} (MkDocs {version})"
 
-limpar:          ## Remove saídas geradas (site/ e .testes/)
+clean:           ## Remove generated outputs (site/ and .testes/)
 	rm -rf site .testes

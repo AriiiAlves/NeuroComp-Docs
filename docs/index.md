@@ -6,11 +6,11 @@ hide:
   - toc
   - footer
 # Textos do topo da página inicial (modelo: overrides/home.html).
-# Os cartões de tópicos são gerados automaticamente: veja README.md → "Criar um tópico".
+# Os cartões de tópicos são gerados automaticamente: veja README.md → "Creating a topic".
 hero:
-  sobretitulo: Notas pessoais · computação aplicada à neurociência
-  titulo: ["Neuro", "Comp", "Docs"]
-  subtitulo: >-
+  overline: Notas pessoais · computação aplicada à neurociência
+  title: ["Neuro", "Comp", "Docs"]
+  subtitle: >-
     Guias técnicos, código e referências sobre sinais cerebrais, análise de dados
     e aprendizado de máquina, escritos para consulta e organizados por tópico.
 ---

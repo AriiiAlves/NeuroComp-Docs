@@ -6,19 +6,19 @@ conteúdo foi escrito. A marcação fica na front matter, em dois níveis:
     # Tópico (docs/<topico>/index.md): o selo aparece SÓ no cartão da página
     # inicial (as páginas do tópico não o repetem, para não poluir).
     ---
-    topico:
-      descricao: ...
-      ia: true                                   # selo "AI Generated"
-      ia_nota: Gerado com o Claude Opus 5.5.     # opcional (aparece na dica do cartão)
+    topic:
+      description: ...
+      ai: true                                   # selo "AI Generated"
+      ai_note: Gerado com o Claude Opus 5.5.     # opcional (aparece na dica do cartão)
       # ou
-      manual: true                               # selo "Hand-Written"
-      manual_nota: Escrito por mim.              # opcional
+      handwritten: true                          # selo "Hand-Written"
+      handwritten_note: Escrito por mim.         # opcional
     ---
 
     # Página: o selo aparece logo abaixo do título, só nas páginas que o declaram.
     ---
-    manual: true                 # ou ia: true; as duas juntas mostram os dois selos
-    manual_nota: Escrito por mim.   # opcional, mostrada ao lado do selo
+    handwritten: true                  # ou ai: true; as duas juntas mostram os dois selos
+    handwritten_note: Escrito por mim. # opcional, mostrada ao lado do selo
     ---
 
 Os cartões são montados por scripts/hook_topicos.py com as funções `selos()` e
@@ -39,10 +39,10 @@ _ICONES = Path(material.__file__).parent / "templates" / ".icons" / "material"
 
 # tipo: (chave da front matter, texto do selo, ícone do Material, explicação na dica)
 SELOS = {
-    "ia": ("ia", "AI Generated", "robot-outline",
+    "ia": ("ai", "AI Generated", "robot-outline",
            "Conteúdo gerado por inteligência artificial. Confira as referências originais "
            "antes de citar ou usar estas informações."),
-    "manual": ("manual", "Hand-Written", "fountain-pen-tip",
+    "manual": ("handwritten", "Hand-Written", "fountain-pen-tip",
                "Conteúdo de autoria própria, escrito sem geração por inteligência artificial."),
 }
 
@@ -53,8 +53,8 @@ def icone(nome: str) -> str:
 
 
 def selos(meta: dict) -> list[tuple[str, str]]:
-    """(tipo, nota) de cada selo declarado em `meta` (front matter da página ou bloco `topico:`)."""
-    return [(tipo, str(meta.get(f"{chave}_nota") or ""))
+    """(tipo, nota) de cada selo declarado em `meta` (front matter da página ou bloco `topic:`)."""
+    return [(tipo, str(meta.get(f"{chave}_note") or ""))
             for tipo, (chave, *_resto) in SELOS.items() if meta.get(chave)]
 
 

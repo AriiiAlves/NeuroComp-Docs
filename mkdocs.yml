@@ -4,14 +4,14 @@
 #
 #  ORGANIZAÇÃO:
 #   - Cada grande TÓPICO é uma pasta em docs/<topico>/ com um index.md
-#     (cuja front matter `topico:` gera o cartão na página inicial) e uma
+#     (cuja front matter `topic:` gera o cartão na página inicial) e uma
 #     entrada de primeiro nível em `nav:` abaixo.
 #   - docs/index.md: página inicial (modelo overrides/home.html).
 #   - docs/assets/: CSS, JS e favicon compartilhados pelo site inteiro.
 #   - docs/<topico>/assets/: figuras e dados de cada tópico.
 #
 #  COMO EDITAR:
-#   - Novo tópico:  make novo-topico SLUG=meu-topico TITULO="Meu tópico"
+#   - Novo tópico:  make new-topic SLUG=meu-topico TITLE="Meu tópico"
 #   - Nova página:  crie o .md dentro da pasta do tópico e inclua-o em `nav:`.
 #   - Pré-visualizar:  make serve   |   Construir: make build   |   Publicar: make deploy
 #   - Detalhes: README.md
@@ -97,7 +97,7 @@ extra_javascript:
 hooks:
   - scripts/hook_topicos.py      # monta os cartões de tópicos da página inicial
   - scripts/hook_traducao.py     # protege código/fórmulas da tradução automática
-  - scripts/hook_ia.py           # selos de autoria: "AI Generated" (`ia: true`) e "Hand-Written" (`manual: true`)
+  - scripts/hook_ia.py           # selos de autoria: "AI Generated" (`ai: true`) e "Hand-Written" (`handwritten: true`)
 
 plugins:
   - search:
@@ -153,7 +153,7 @@ extra:
 nav:
   - Início: index.md
 
-  # ── Tópico: Guia Técnico em EEG (docs/eeg/) ─────────────────────────
+  # ── Topic: Guia Técnico em EEG (docs/eeg/) ─────────────────────────
   - Da Neurociência ao EEG (Guia Técnico):
       - eeg/index.md
       - Como usar este guia: eeg/como-usar.md
@@ -262,12 +262,12 @@ nav:
           - Glossário: eeg/referencias/glossario.md
           - Como editar este guia: eeg/referencias/como-editar.md
 
-  # ── Tópico: Ferramentas online (docs/ferramentas/) ─────────────────────
+  # ── Topic: Ferramentas online (docs/ferramentas/) ─────────────────────
   - "Ferramentas Online":
       - ferramentas/index.md
       - "Visualizador de EEG": ferramentas/visualizador-de-eeg.md
 
-  # ── Tópico: EEG-FM-Analyzer (docs/eeg-fm-analyzer/) ────────────────────
+  # ── Topic: EEG-FM-Analyzer (docs/eeg-fm-analyzer/) ────────────────────
   - "EEG-FM-Analyzer":
       - eeg-fm-analyzer/index.md
       - "Conceitos essenciais": eeg-fm-analyzer/conceitos-essenciais.md
@@ -278,5 +278,5 @@ nav:
       - "Exemplo guiado: sono (ds006576)": eeg-fm-analyzer/exemplo-guiado-sono-ds006576.md
       - "Solução de problemas": eeg-fm-analyzer/solucao-de-problemas.md
 
-  # ── NOVOS TÓPICOS: adicione acima desta linha ───────────────────────
-  # Use `make novo-topico SLUG=... TITULO="..."` para criar a pasta e a entrada.
+  # ── NEW TOPICS: add new topics above this line ─────────────────────
+  # Use `make new-topic SLUG=... TITLE="..."` to create the folder and this entry.
