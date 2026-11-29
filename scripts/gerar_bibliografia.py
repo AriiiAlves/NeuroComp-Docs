@@ -25,6 +25,7 @@ SAIDA = DOCS / "referencias" / "bibliografia.md"
 IGNORAR = {SAIDA, DOCS / "referencias" / "index.md"}
 
 ITEM = re.compile(r"^\d+\.\s+(.*)$")
+SECAO = re.compile(r"^##[ \t]+Referências[ \t]*$", re.M)
 DOI = re.compile(r"doi:(10\.[^\s\]]+)", re.I)
 
 
@@ -56,10 +57,13 @@ def main() -> None:
         if md in IGNORAR or "_gerado" in md.parts:
             continue
         texto = md.read_text(encoding="utf-8")
-        if "## Referências" not in texto:
+        # Só o título de seção de verdade (linha inteira "## Referências"); menções ao texto
+        # "## Referências" no meio de um parágrafo ou de uma lista são ignoradas.
+        titulos = list(SECAO.finditer(texto))
+        if not titulos:
             continue
         n_paginas += 1
-        secao = texto.split("## Referências", 1)[1]
+        secao = texto[titulos[-1].end():]
         secao = re.split(r"^#{1,2}\s", secao, maxsplit=1, flags=re.M)[0]
         titulo = titulo_da_pagina(md, texto)
         rel = md.relative_to(DOCS).as_posix()

@@ -300,8 +300,6 @@
   <small>Citada em: [7. Busca e acesso a datasets de EEG](../07-datasets/index.md)</small>
 - Eisermann M, Kaminska A, Moutard ML, et al. Normal EEG in childhood: from neonates to adolescents. *Neurophysiol Clin*. 2013;43(1):35–65. [doi:10.1016/j.neucli.2012.09.091](https://doi.org/10.1016/j.neucli.2012.09.091)  
   <small>Citada em: [Desenvolvimento e envelhecimento](../01-neurociencia/desenvolvimento.md)</small>
-- Em `scripts/gerar_figuras.py`, crie uma função `fig_minha()` que termine com `salvar(fig, "minha_figura")`.  
-  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Engel AK, Fries P. Beta-band oscillations — signalling the status quo? *Curr Opin Neurobiol*. 2010;20(2):156–165. [doi:10.1016/j.conb.2010.02.015](https://doi.org/10.1016/j.conb.2010.02.015)  
   <small>Citada em: [Geração de oscilações](../01-neurociencia/oscilacoes.md)</small>
 - Eriksen BA, Eriksen CW. Effects of noise letters upon the identification of a target letter in a nonsearch task. *Percept Psychophys*. 1974;16(1):143–149. [doi:10.3758/BF03203267](https://doi.org/10.3758/BF03203267)  
@@ -584,14 +582,20 @@
   <small>Citada em: [Neurônio e potenciais elétricos](../01-neurociencia/neuronio-e-potenciais.md)</small>
 - Marshall PJ, Bar-Haim Y, Fox NA. Development of the EEG from 5 months to 4 years of age. *Clin Neurophysiol*. 2002;113(8):1199–1208. [doi:10.1016/S1388-2457(02)00163-3](https://doi.org/10.1016/S1388-2457(02)00163-3)  
   <small>Citada em: [Desenvolvimento e envelhecimento](../01-neurociencia/desenvolvimento.md)</small>
+- Material for MkDocs. *Reference*. [squidfunk.github.io/mkdocs-material/reference](https://squidfunk.github.io/mkdocs-material/reference/)  
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Mathewson KE, Harrison TJL, Kizuk SAD. High and dry? Comparing active dry EEG electrodes to active and passive wet electrodes. *Psychophysiology*. 2017;54(1):74–82. [doi:10.1111/psyp.12536](https://doi.org/10.1111/psyp.12536)  
   <small>Citada em: [Eletrodos e interface pele-eletrodo](../02-aquisicao/eletrodos.md), [Equipamentos](../02-aquisicao/equipamentos.md)</small>
+- MathJax. [mathjax.org](https://www.mathjax.org)  
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - McCann H, Pisano G, Beltrachini L. Variation in reported human head tissue electrical conductivity values. *Brain Topogr*. 2019;32(5):825–858. [doi:10.1007/s10548-019-00710-2](https://doi.org/10.1007/s10548-019-00710-2)  
   <small>Citada em: [A origem do sinal EEG](../01-neurociencia/origem-do-sinal.md)</small>
 - McKeith IG, Boeve BF, Dickson DW, et al. Diagnosis and management of dementia with Lewy bodies: fourth consensus report of the DLB Consortium. *Neurology*. 2017;89(1):88–100. [doi:10.1212/WNL.0000000000004058](https://doi.org/10.1212/WNL.0000000000004058)  
   <small>Citada em: [Desordens neurológicas](../01-neurociencia/desordens-neurologicas.md)</small>
 - meegkit: Denoising tools for M/EEG processing in Python. [github.com/nbara/python-meegkit](https://github.com/nbara/python-meegkit)  
   <small>Citada em: [Ruído de linha (50/60 Hz)](../06-preprocessamento/ruido-de-linha.md)</small>
+- Mermaid. *Diagramming and charting tool*. [mermaid.js.org](https://mermaid.js.org)  
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Metting van Rijn AC, Peper A, Grimbergen CA. High-quality recording of bioelectric events. Part 1: Interference reduction, theory and practice. *Med Biol Eng Comput*. 1990;28:389–397. [doi:10.1007/BF02441961](https://doi.org/10.1007/BF02441961)  
   <small>Citada em: [Amplificadores e digitalização](../02-aquisicao/amplificadores.md), [Teoria do ruído elétrico](../02-aquisicao/teoria-do-ruido.md)</small>
 - Michel CM, Brunet D. EEG source imaging: a practical review of the analysis steps. *Front Neurol*. 2019;10:325. [doi:10.3389/fneur.2019.00325](https://doi.org/10.3389/fneur.2019.00325)  
@@ -602,6 +606,8 @@
   <small>Citada em: [Ruído de linha (50/60 Hz)](../06-preprocessamento/ruido-de-linha.md)</small>
 - Miyakoshi M. *Makoto's preprocessing pipeline*. SCCN wiki. [sccn.ucsd.edu/wiki/Makoto's_preprocessing_pipeline](https://sccn.ucsd.edu/wiki/Makoto's_preprocessing_pipeline)  
   <small>Citada em: [Pipelines padronizados](../06-preprocessamento/pipelines.md)</small>
+- MkDocs. *Project documentation with Markdown*. [mkdocs.org](https://www.mkdocs.org)  
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - MNE-BIDS-Pipeline. [mne.tools/mne-bids-pipeline](https://mne.tools/mne-bids-pipeline/)  
   <small>Citada em: [BIDS: derivados (*derivatives*)](../03-dados/bids-derivados.md), [Pipelines padronizados](../06-preprocessamento/pipelines.md)</small>
 - MNE-BIDS. *Convert EEG data to BIDS* (tutorial). [mne.tools/mne-bids/stable/auto_examples/convert_eeg_to_bids.html](https://mne.tools/mne-bids/stable/auto_examples/convert_eeg_to_bids.html)  
@@ -797,6 +803,8 @@
   <small>Citada em: [Faixas de frequência](../01-neurociencia/faixas-de-frequencia.md), [Fármacos e substâncias](../01-neurociencia/farmacos.md), [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
 - Purdon PL, Sampson A, Pavone KJ, Brown EN. Clinical electroencephalography for anesthesiologists: part I: background and basic signatures. *Anesthesiology*. 2015;123(4):937–960. [doi:10.1097/ALN.0000000000000841](https://doi.org/10.1097/ALN.0000000000000841)  
   <small>Citada em: [Fármacos e substâncias](../01-neurociencia/farmacos.md), [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
+- PyMdown Extensions. *Snippets, Blocks (caption), Arithmatex, SuperFences*. [facelessuser.github.io/pymdown-extensions](https://facelessuser.github.io/pymdown-extensions/)  
+  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 
 ## R
 
@@ -806,8 +814,6 @@
   <small>Citada em: [Neurônio e potenciais elétricos](../01-neurociencia/neuronio-e-potenciais.md)</small>
 - Rechtschaffen A, Kales A. *A Manual of Standardized Terminology, Techniques and Scoring System for Sleep Stages of Human Subjects*. UCLA Brain Information Service; 1968.  
   <small>Citada em: [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
-- Registre-a em `FIGURAS = {..., "minha": fig_minha}`.  
-  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Risinger MW, Engel J Jr, Van Ness PC, Henry TR, Crandall PH. Ictal localization of temporal lobe seizures with scalp/sphenoidal recordings. *Neurology*. 1989;39(10):1288–1293. [doi:10.1212/WNL.39.10.1288](https://doi.org/10.1212/WNL.39.10.1288)  
   <small>Citada em: [Epilepsia](../01-neurociencia/epilepsia.md)</small>
 - Rivet B, Souloumiac A, Attina V, Gibert G. xDAWN algorithm to enhance evoked potentials: application to brain–computer interface. *IEEE Trans Biomed Eng*. 2009;56(8):2035–2043. [doi:10.1109/TBME.2009.2012869](https://doi.org/10.1109/TBME.2009.2012869)  
@@ -816,10 +822,6 @@
   <small>Citada em: [BIDS: eventos (`_events.tsv` e `_events.json`)](../03-dados/bids-eventos.md), [HED: Hierarchical Event Descriptors](../03-dados/hed.md)</small>
 - Robbins KA, Touryan J, Mullen T, Kothe C, Bigdely-Shamlo N. How sensitive are EEG results to preprocessing methods: a benchmarking study. *IEEE Trans Neural Syst Rehabil Eng*. 2020;28(5):1081–1090. [doi:10.1109/TNSRE.2020.2980223](https://doi.org/10.1109/TNSRE.2020.2980223)  
   <small>Citada em: [6. Pré-processamento de EEG](../06-preprocessamento/index.md)</small>
-- Rode `make bibliography` para atualizar a bibliografia consolidada.  
-  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
-- Rode `python scripts/gerar_figuras.py minha`.  
-  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Rommel C, Paillard J, Moreau T, Gramfort A. Data augmentation for learning predictive models on EEG: a systematic comparison. *J Neural Eng*. 2022;19(6):066020. [doi:10.1088/1741-2552/aca220](https://doi.org/10.1088/1741-2552/aca220)  
   <small>Citada em: [12 · Deep learning com Braindecode](../05-analise/trilha/12-deep-learning.md), [Braindecode: referência das principais funções](../05-analise/braindecode-referencia.md)</small>
 - Rosenberg RS, Van Hout S. The American Academy of Sleep Medicine inter-scorer reliability program: sleep stage scoring. *J Clin Sleep Med*. 2013;9(1):81–87. [doi:10.5664/jcsm.2350](https://doi.org/10.5664/jcsm.2350)  
@@ -981,8 +983,6 @@
   <small>Citada em: [Artefatos](../02-aquisicao/artefatos.md), [Rejeição e correção de artefatos](../06-preprocessamento/rejeicao.md)</small>
 - Usakli AB. Improvement of EEG signal acquisition: an electrical aspect for state of the art of front end. *Comput Intell Neurosci*. 2010;2010:630649. [doi:10.1155/2010/630649](https://doi.org/10.1155/2010/630649)  
   <small>Citada em: [2. Aquisição do EEG](../02-aquisicao/index.md), [Amplificadores e digitalização](../02-aquisicao/amplificadores.md), [Fundamentos de eletricidade para EEG](../02-aquisicao/fundamentos-eletricos.md), [Teoria do ruído elétrico](../02-aquisicao/teoria-do-ruido.md)</small>
-- Use na página:  
-  <small>Citada em: [Como editar este guia](../referencias/como-editar.md)</small>
 - Uusitalo MA, Ilmoniemi RJ. Signal-space projection method for separating MEG or EEG into components. *Med Biol Eng Comput*. 1997;35(2):135–140. [doi:10.1007/BF02534144](https://doi.org/10.1007/BF02534144)  
   <small>Citada em: [Rejeição e correção de artefatos](../06-preprocessamento/rejeicao.md)</small>
 
