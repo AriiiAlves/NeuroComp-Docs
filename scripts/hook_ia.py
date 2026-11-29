@@ -1,31 +1,29 @@
-"""Hook do MkDocs: selo "AI Generated" em páginas e tópicos gerados por IA.
+"""Hook do MkDocs: selos de autoria, "AI Generated" e "Hand-Written".
 
-Serve para quem consulta o site (pesquisadores, sobretudo) saber como cada
-conteúdo foi escrito. A marcação fica na front matter:
+Servem para quem consulta o site (pesquisadores, sobretudo) saber como cada
+conteúdo foi escrito. A marcação fica na front matter, em dois níveis:
 
-    # Num tópico inteiro (docs/<topico>/index.md): o cartão da página inicial
-    # ganha o selo e TODAS as páginas do tópico o herdam.
+    # Tópico (docs/<topico>/index.md): o selo aparece SÓ no cartão da página
+    # inicial (as páginas do tópico não o repetem, para não poluir).
     ---
     topico:
       descricao: ...
-      ia: true
-      ia_nota: Gerado com o Claude; revisado pela autora.   # opcional
+      ia: true                                   # selo "AI Generated"
+      ia_nota: Gerado com o Claude Opus 5.5.     # opcional (aparece na dica do cartão)
+      # ou
+      manual: true                               # selo "Hand-Written"
+      manual_nota: Escrito por mim.              # opcional
     ---
 
-    # Numa página isolada (vale só para ela; tem prioridade sobre o tópico):
+    # Página: o selo aparece logo abaixo do título, só nas páginas que o declaram.
     ---
-    ia: true                       # mostra o selo
-    ia_nota: Rascunho gerado por IA.   # opcional
-    ---
-
-    # Para tirar o selo de uma página num tópico marcado (ex.: texto escrito à mão):
-    ---
-    ia: false
+    manual: true                 # ou ia: true; as duas juntas mostram os dois selos
+    manual_nota: Escrito por mim.   # opcional, mostrada ao lado do selo
     ---
 
-O selo é inserido logo depois do título (<h1>) da página. Os cartões da página
-inicial são montados por scripts/hook_topicos.py, que lê as mesmas chaves.
-Estilos em docs/assets/css/extra.css (classes nc-ia*).
+Os cartões são montados por scripts/hook_topicos.py com as funções `selos()` e
+`selo_html()` daqui. Estilos em docs/assets/css/extra.css (classes nc-autoria e
+nc-selo*).
 """
 
 from __future__ import annotations
@@ -36,48 +34,54 @@ from functools import lru_cache
 from pathlib import Path
 
 import material
-from mkdocs.utils.meta import get_data
 
-_ICONE = (Path(material.__file__).parent / "templates" / ".icons" / "material" / "robot-outline.svg").read_text()
-_EXPLICACAO = ("Conteúdo gerado por inteligência artificial. Confira as referências originais "
-               "antes de citar ou usar estas informações.")
+_ICONES = Path(material.__file__).parent / "templates" / ".icons" / "material"
+
+# tipo: (chave da front matter, texto do selo, ícone do Material, explicação na dica)
+SELOS = {
+    "ia": ("ia", "AI Generated", "robot-outline",
+           "Conteúdo gerado por inteligência artificial. Confira as referências originais "
+           "antes de citar ou usar estas informações."),
+    "manual": ("manual", "Hand-Written", "fountain-pen-tip",
+               "Conteúdo de autoria própria, escrito sem geração por inteligência artificial."),
+}
 
 
 @lru_cache(maxsize=None)
-def _meta_topico(docs_dir: str, topico: str) -> dict:
-    """Bloco `topico:` da front matter de docs/<topico>/index.md ({} se não houver)."""
-    indice = Path(docs_dir) / topico / "index.md"
-    if not indice.is_file():
-        return {}
-    _, meta = get_data(indice.read_text(encoding="utf-8"))
-    bloco = meta.get("topico")
-    return bloco if isinstance(bloco, dict) else {}
+def icone(nome: str) -> str:
+    return (_ICONES / f"{nome}.svg").read_text()
 
 
-def estado_ia(meta_pagina: dict, meta_topico: dict) -> tuple[bool, str]:
-    """(gerado por IA?, nota). A página tem prioridade sobre o tópico."""
-    if "ia" in meta_pagina:
-        return bool(meta_pagina["ia"]), str(meta_pagina.get("ia_nota") or meta_topico.get("ia_nota") or "")
-    return bool(meta_topico.get("ia")), str(meta_topico.get("ia_nota") or "")
+def selos(meta: dict) -> list[tuple[str, str]]:
+    """(tipo, nota) de cada selo declarado em `meta` (front matter da página ou bloco `topico:`)."""
+    return [(tipo, str(meta.get(f"{chave}_nota") or ""))
+            for tipo, (chave, *_resto) in SELOS.items() if meta.get(chave)]
 
 
-def selo_html(nota: str = "", classe: str = "nc-ia") -> str:
-    dica = html.escape(_EXPLICACAO + (f" {nota}" if nota else ""), quote=True)
-    nota_html = f'<span class="nc-ia__nota">{html.escape(nota)}</span>' if nota else ""
-    return (f'<div class="{classe}" translate="no">'
-            f'<span class="nc-ia__selo" title="{dica}" aria-label="{dica}">'
-            f'<span class="nc-ia__icone" aria-hidden="true">{_ICONE}</span>AI Generated</span>'
-            f"{nota_html}</div>")
+def selo_html(tipo: str, nota: str = "", classe: str = "nc-selo") -> str:
+    """Um selo (span). `classe` base: nc-selo nas páginas, nc-cartao__selo nos cartões."""
+    _, texto, nome_icone, explicacao = SELOS[tipo]
+    dica = html.escape(explicacao + (f" {nota}" if nota else ""), quote=True)
+    return (f'<span class="{classe} nc-selo--{tipo}" title="{dica}" aria-label="{dica}">'
+            f'<span class="nc-selo__icone" aria-hidden="true">{icone(nome_icone)}</span>{texto}</span>')
+
+
+def bloco_html(lista: list[tuple[str, str]]) -> str:
+    partes = []
+    for tipo, nota in lista:
+        partes.append(selo_html(tipo, nota))
+        if nota:
+            partes.append(f'<span class="nc-selo__nota">{html.escape(nota)}</span>')
+    return f'<div class="nc-autoria" translate="no">{"".join(partes)}</div>'
 
 
 def on_page_content(conteudo, page, config, files):
-    partes = page.file.src_uri.split("/")
-    meta_topico = _meta_topico(config["docs_dir"], partes[0]) if len(partes) > 1 else {}
-    gerado, nota = estado_ia(page.meta, meta_topico)
-    if not gerado:
+    # Só o que a própria página declara; o selo do tópico fica no cartão da página inicial.
+    lista = selos(page.meta)
+    if not lista:
         return conteudo
-    selo = selo_html(nota)
+    bloco = bloco_html(lista)
     fim_h1 = re.search(r"</h1>", conteudo)
     if fim_h1:
-        return conteudo[:fim_h1.end()] + selo + conteudo[fim_h1.end():]
-    return selo + conteudo
+        return conteudo[:fim_h1.end()] + bloco + conteudo[fim_h1.end():]
+    return bloco + conteudo

@@ -10,7 +10,7 @@ Um tópico é uma seção de primeiro nível do `nav:` (mkdocs.yml) cuja página
       cor: "#3f51b5"               # opcional; cor de destaque do cartão
       status: em construção        # opcional; aparece como selo no cartão
       ia: true                     # opcional; selo "AI Generated" (ver scripts/hook_ia.py)
-      ia_nota: Gerado com IA.      # opcional; detalhe mostrado com o selo
+      manual: true                 # opcional; selo "Hand-Written" (autoria própria); só no cartão
     ---
 
 O título do cartão é o título da seção no `nav:`; o número de páginas e a
@@ -30,6 +30,8 @@ import material
 from mkdocs.exceptions import PluginError
 from mkdocs.structure.nav import Navigation, Section
 from mkdocs.structure.pages import Page
+
+import hook_ia  # selos de autoria (mesma regra das páginas)
 
 log = logging.getLogger("mkdocs.hooks.topicos")
 
@@ -91,8 +93,7 @@ def _topicos(nav: Navigation) -> list[dict]:
             "icone": icone,
             "cor": meta.get("cor"),
             "status": meta.get("status"),
-            "ia": bool(meta.get("ia")),
-            "ia_nota": str(meta.get("ia_nota") or ""),
+            "selos": [hook_ia.selo_html(tipo, nota, classe="nc-cartao__selo") for tipo, nota in hook_ia.selos(meta)],
             "url": indice.url,
             "n_paginas": len(_paginas(item)),
             "subsecoes": subsecoes,

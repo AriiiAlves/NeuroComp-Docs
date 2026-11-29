@@ -97,7 +97,7 @@ extra_javascript:
 hooks:
   - scripts/hook_topicos.py      # monta os cartões de tópicos da página inicial
   - scripts/hook_traducao.py     # protege código/fórmulas da tradução automática
-  - scripts/hook_ia.py           # selo "AI Generated" em páginas/tópicos com `ia: true`
+  - scripts/hook_ia.py           # selos de autoria: "AI Generated" (`ia: true`) e "Hand-Written" (`manual: true`)
 
 plugins:
   - search:

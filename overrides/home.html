@@ -68,7 +68,7 @@
           <div class="nc-cartao__topo">
             <span class="nc-cartao__icone">{% include ".icons/" ~ t.icone ~ ".svg" %}</span>
             {% if t.status %}<span class="nc-cartao__status">{{ t.status }}</span>{% endif %}
-            {% if t.ia %}<span class="nc-cartao__ia" translate="no" title="Conteúdo gerado por inteligência artificial.{% if t.ia_nota %} {{ t.ia_nota }}{% endif %}">{% include ".icons/material/robot-outline.svg" %}AI Generated</span>{% endif %}
+            {% if t.selos %}<span class="nc-cartao__selos" translate="no">{{ t.selos | join("") }}</span>{% endif %}
           </div>
           <h3 class="nc-cartao__titulo">{{ t.titulo }}</h3>
           <p class="nc-cartao__descricao">{{ t.descricao }}</p>

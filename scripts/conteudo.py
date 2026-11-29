@@ -81,8 +81,8 @@ topico:
   descricao: {descricao}
   icone: {icone}
 {cor}  status: em construção      # apague esta linha quando o tópico estiver pronto
-  # ia: true                  # descomente se o tópico foi gerado por IA: selo "AI Generated"
-                              # no cartão e em todas as páginas (uma página pode usar `ia: false`)
+  # ia: true                  # descomente se o tópico foi gerado por IA: selo "AI Generated" no cartão
+  # manual: true              # ou, se você o escreveu: selo "Hand-Written" no cartão
 ---
 
 # {titulo}
@@ -178,11 +178,11 @@ Dicas (este comentário não aparece no site):
 - Código:   blocos ```python ... ``` ganham botão de copiar
 - Figuras:  ![Legenda]({assets}assets/figura.svg)
 - Termine com "## Referências" (lista numerada; inclua o DOI quando houver).
-- Conteúdo gerado por IA: comece o arquivo com a front matter
+- Selo de autoria: comece o arquivo com a front matter
       ---
-      ia: true
+      ia: true          # "AI Generated"   (ou)   manual: true   # "Hand-Written"
       ---
-  para mostrar o selo "AI Generated" (se o tópico já está marcado, não precisa).
+  O selo aparece abaixo do título só nesta página (o selo do tópico fica apenas no cartão).
 -->
 """
 

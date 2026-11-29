@@ -46,7 +46,7 @@ scripts/
 ├── conteudo.py            ← creates and deletes topics and pages (make novo-topico, make excluir-pagina…)
 ├── hook_topicos.py        ← builds the home page cards from nav:
 ├── hook_traducao.py       ← keeps the automatic translator from altering code and formulas
-├── hook_ia.py             ← "AI Generated" badge on pages and topics marked with `ia: true`
+├── hook_ia.py             ← authorship badges: "AI Generated" (`ia: true`) and "Hand-Written" (`manual: true`)
 ├── figuras/               ← figure modules, one per section of the EEG guide (plus one for EEG-FM-Analyzer)
 ├── linkar_citacoes.py     ← turns in-text author-year citations into links to the cited article
 ├── copiar_exemplos_fm.py  ← copies example outputs from an EEG-FM-Analyzer clone into docs/eeg-fm-analyzer/
@@ -74,7 +74,7 @@ topico:
   icone: material/robot        # optional: any Material icon (list below)
   cor: "#26a69a"               # optional: card accent color
   status: under construction   # optional: card badge text (delete it when the topic is ready)
-  ia: true                     # optional: "AI Generated" badge (see below)
+  ia: true                     # optional: authorship badge, "AI Generated" (or manual: true for "Hand-Written"; see below)
 ---
 ```
 
@@ -98,29 +98,31 @@ Parameters: `TOPICO` (the topic slug) and `TITULO` (page title). This creates `d
 
 To show a page of one topic inside another topic's menu, do not duplicate the page: add a link to `nav:` instead, as an absolute path with the site prefix. The EEG guide does this in its Visualization section, linking to the browser viewer of the Online Tools topic (`/NeuroComp-Docs/ferramentas/visualizador-de-eeg/`).
 
-## Marking AI-generated content
+## Authorship badges: "AI Generated" and "Hand-Written"
 
-So that readers (especially researchers) know how each piece of content was written, pages and topics can show an **"AI Generated"** badge. It is set in the front matter (`scripts/hook_ia.py`):
+So that readers (especially researchers) know how each piece of content was written, topics and pages can show an authorship badge: **"AI Generated"** (`ia: true`) or **"Hand-Written"** (`manual: true`). It is set in the front matter (`scripts/hook_ia.py`):
 
 ```yaml
-# A whole topic (docs/<topic>/index.md): badge on the home card and on every page of the topic
+# A topic (docs/<topic>/index.md): the badge appears ONLY on the topic card of the home page
 ---
 topico:
   descricao: ...
-  ia: true
-  ia_nota: "Generated with Claude Opus 5.5."   # optional note, shown next to the badge and in its tooltip
+  ia: true                                      # "AI Generated"
+  ia_nota: "Generated with Claude Opus 5.5."    # optional note, shown in the card tooltip
+  # or
+  manual: true                                  # "Hand-Written"
 ---
 ```
 
 ```yaml
-# A single page (overrides the topic setting)
+# A single page: the badge appears right below the page title
 ---
-ia: true          # or `ia: false` to remove the badge from a hand-written page in a marked topic
-ia_nota: "..."    # optional note
+manual: true          # or ia: true; both together show both badges (mixed authorship)
+manual_nota: "..."    # optional note, shown next to the badge
 ---
 ```
 
-The badge appears right below the page title, with a tooltip asking readers to check the original references before citing. Currently marked: the EEG Technical Guide, Online Tools, and EEG-FM-Analyzer topics.
+To keep pages clean, a page does **not** repeat its topic's badge: it shows a badge only if its own front matter declares one. Hovering over a badge shows what it means (the "AI Generated" tooltip asks readers to check the original references before citing). Currently marked as "AI Generated": the EEG Technical Guide, Online Tools, and EEG-FM-Analyzer topics.
 
 ## Deleting a topic or a page
 
