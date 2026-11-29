@@ -7,6 +7,8 @@ topico:
     pré-processamento, análise com MNE-Python e Braindecode, e busca de datasets.
   icone: material/brain
   cor: "#5c6bc0"
+  ia: true
+  ia_nota: "Gerado com o Claude Opus 5.5."
 ---
 
 # Guia Técnico em EEG

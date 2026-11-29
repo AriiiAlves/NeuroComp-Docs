@@ -22,7 +22,7 @@ import numpy as np
 from scipy import signal
 
 from figuras.base import BANDAS, COR, RAIZ, RNG, SAIDA, ruido_rosa, salvar  # noqa: F401
-from figuras import neuro, aquisicao, dados, analise, preproc  # módulos por seção
+from figuras import neuro, aquisicao, dados, analise, preproc, fm_analyzer  # módulos por seção (fm_analyzer: tópico EEG-FM-Analyzer)
 
 # ---------------------------------------------------------------------------
 # 1. Neurofisiologia
@@ -615,7 +615,7 @@ FIGURAS = {
     "referencia": fig_pipeline_psd_referencias,
 }
 # Figuras dos módulos de scripts/figuras/ (cada um define seu próprio FIGURAS)
-for _modulo in (neuro, aquisicao, dados, analise, preproc):
+for _modulo in (neuro, aquisicao, dados, analise, preproc, fm_analyzer):
     for _nome, _func in _modulo.FIGURAS.items():
         assert _nome not in FIGURAS, f"nome de figura duplicado: {_nome}"
         FIGURAS[_nome] = _func

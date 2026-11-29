@@ -40,8 +40,11 @@ plt.rcParams.update({
 RNG = np.random.default_rng(42)
 
 
-def salvar(fig, nome: str) -> None:
-    caminho = SAIDA / f"{nome}.svg"
+def salvar(fig, nome: str, pasta: Path | None = None) -> None:
+    """Salva a figura como SVG em `pasta` (padrão: figuras do guia de EEG)."""
+    pasta = pasta or SAIDA
+    pasta.mkdir(parents=True, exist_ok=True)
+    caminho = pasta / f"{nome}.svg"
     fig.savefig(caminho, facecolor="white")
     previa = os.environ.get("EEG_FIG_PREVIA")  # opcional: também salva PNG para revisão
     if previa:

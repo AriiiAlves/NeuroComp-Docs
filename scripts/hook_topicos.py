@@ -9,6 +9,8 @@ Um tópico é uma seção de primeiro nível do `nav:` (mkdocs.yml) cuja página
       icone: material/brain        # opcional; qualquer ícone do Material
       cor: "#3f51b5"               # opcional; cor de destaque do cartão
       status: em construção        # opcional; aparece como selo no cartão
+      ia: true                     # opcional; selo "AI Generated" (ver scripts/hook_ia.py)
+      ia_nota: Gerado com IA.      # opcional; detalhe mostrado com o selo
     ---
 
 O título do cartão é o título da seção no `nav:`; o número de páginas e a
@@ -89,6 +91,8 @@ def _topicos(nav: Navigation) -> list[dict]:
             "icone": icone,
             "cor": meta.get("cor"),
             "status": meta.get("status"),
+            "ia": bool(meta.get("ia")),
+            "ia_nota": str(meta.get("ia_nota") or ""),
             "url": indice.url,
             "n_paginas": len(_paginas(item)),
             "subsecoes": subsecoes,

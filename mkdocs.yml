@@ -97,6 +97,7 @@ extra_javascript:
 hooks:
   - scripts/hook_topicos.py      # monta os cartões de tópicos da página inicial
   - scripts/hook_traducao.py     # protege código/fórmulas da tradução automática
+  - scripts/hook_ia.py           # selo "AI Generated" em páginas/tópicos com `ia: true`
 
 plugins:
   - search:
@@ -153,7 +154,7 @@ nav:
   - Início: index.md
 
   # ── Tópico: Guia Técnico em EEG (docs/eeg/) ─────────────────────────
-  - Guia Técnico em EEG (Opus 5.5 Generated):
+  - Guia Técnico em EEG:
       - eeg/index.md
       - Como usar este guia: eeg/como-usar.md
       - 1. Neurociência:
@@ -265,6 +266,17 @@ nav:
   - "Ferramentas Online":
       - ferramentas/index.md
       - "Visualizador de EEG": ferramentas/visualizador-de-eeg.md
+
+  # ── Tópico: EEG-FM-Analyzer (docs/eeg-fm-analyzer/) ────────────────────
+  - "EEG-FM-Analyzer":
+      - eeg-fm-analyzer/index.md
+      - "Conceitos essenciais": eeg-fm-analyzer/conceitos-essenciais.md
+      - "Instalação": eeg-fm-analyzer/instalacao.md
+      - "Passo 1: pré-processar": eeg-fm-analyzer/passo-1-pre-processar.md
+      - "Passo 2: modelos e UMAPs": eeg-fm-analyzer/passo-2-modelos-e-umaps.md
+      - "Passo 3: relatório e demo.py": eeg-fm-analyzer/passo-3-relatorio-e-demo-py.md
+      - "Exemplo guiado: sono (ds006576)": eeg-fm-analyzer/exemplo-guiado-sono-ds006576.md
+      - "Solução de problemas": eeg-fm-analyzer/solucao-de-problemas.md
 
   # ── NOVOS TÓPICOS: adicione acima desta linha ───────────────────────
   # Use `make novo-topico SLUG=... TITULO="..."` para criar a pasta e a entrada.

@@ -21,6 +21,7 @@
 1. Toda página nova precisa entrar no `nav:` do `mkdocs.yml`, dentro do seu tópico. Novos tópicos entram acima do marcador `# ── NOVOS TÓPICOS`.
 2. Links internos são relativos entre arquivos `.md` (o MkDocs os converte). O build estrito acusa links quebrados.
 3. Não reescreva o conteúdo autoral dos tópicos que o usuário escreve: ajuste estrutura e formatação apenas quando pedido.
+4. Conteúdo gerado por IA leva o selo "AI Generated" (`scripts/hook_ia.py`): `ia: true` no bloco `topico:` do `index.md` do tópico (vale para todas as páginas) ou na front matter de uma página; `ia_nota:` opcional. Ao criar um tópico ou uma página gerados por IA num tópico não marcado, marque-os. Uma página escrita pelo usuário num tópico marcado usa `ia: false`.
 
 ## Regras do Guia Técnico em EEG (`docs/eeg/`)
 1. **Não edite `docs/eeg/_gerado/`** nem `docs/eeg/referencias/bibliografia.md` à mão: são gerados por `scripts/`. Snippets são incluídos com `--8<-- "eeg/_gerado/arquivo.md"`.
