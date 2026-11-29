@@ -104,6 +104,11 @@ def _topicos(nav: Navigation) -> list[dict]:
 def on_env(env, config, files):
     # Neste ponto todas as páginas já foram lidas (front matter disponível).
     env.globals["topicos"] = _topicos(_nav) if _nav else []
+    # Legenda dos selos de autoria, exibida abaixo dos cartões (textos de scripts/hook_ia.py)
+    env.globals["selos_legenda"] = [
+        {"selo": hook_ia.selo_html(tipo, classe="nc-cartao__selo"), "explicacao": explicacao}
+        for tipo, (_chave, _texto, _icone, explicacao) in hook_ia.SELOS.items()
+    ]
     if not env.globals["topicos"]:
         log.warning("Nenhum tópico encontrado: a página inicial ficará sem cartões.")
     return env

@@ -122,7 +122,7 @@ manual_nota: "..."    # optional note, shown next to the badge
 ---
 ```
 
-To keep pages clean, a page does **not** repeat its topic's badge: it shows a badge only if its own front matter declares one. Hovering over a badge shows what it means (the "AI Generated" tooltip asks readers to check the original references before citing). Currently marked as "AI Generated": the EEG Technical Guide, Online Tools, and EEG-FM-Analyzer topics.
+A short legend below the topic cards on the home page explains each badge (its texts come from `SELOS` in `scripts/hook_ia.py`, the same ones used in the badge tooltips). To keep pages clean, a page does **not** repeat its topic's badge: it shows a badge only if its own front matter declares one. Hovering over a badge shows what it means (the "AI Generated" tooltip asks readers to check the original references before citing). Currently marked as "AI Generated": the EEG Technical Guide, Online Tools, and EEG-FM-Analyzer topics.
 
 ## Deleting a topic or a page
 

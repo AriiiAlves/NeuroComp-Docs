@@ -89,6 +89,14 @@
         </a>
       {% endfor %}
     </div>
+
+    {% if selos_legenda %}
+      <ul class="nc-legenda-selos" aria-label="O que significam os selos de autoria">
+        {% for item in selos_legenda %}
+          <li><span translate="no">{{ item.selo }}</span> {{ item.explicacao }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </section>
 
   {% if page.content %}
