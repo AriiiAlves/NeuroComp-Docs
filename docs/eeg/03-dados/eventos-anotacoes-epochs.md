@@ -7,19 +7,10 @@
 
 ## Relação entre os conceitos
 
-```mermaid
-flowchart LR
-    TRIG["Canal de trigger<br/>(STI, Status)"] -- "mne.find_events" --> EV["events<br/>(n, 3) amostras"]
-    FILE["Arquivo: EDF+ / .vmrk / BIDS _events.tsv"] -- "leitura" --> ANN["raw.annotations<br/>onset, duration, description"]
-    ANN -- "mne.events_from_annotations" --> EV
-    EV -- "mne.annotations_from_events" --> ANN
-    EV --> EPO["mne.Epochs<br/>(n_epochs, n_ch, n_times)"]
-    ANN -- "BAD_* → reject_by_annotation" --> EPO
-    RAW["Raw contínuo"] --> EPO
-    RAW -- "make_fixed_length_epochs" --> EPO2["Epochs de duração fixa<br/>(repouso, sono)"]
-    EPO -- ".average()" --> EVK["Evoked (ERP)"]
-    EPO -- ".get_data()" --> NP["NumPy (ML)"]
-```
+![Eventos, anotações e epochs](../assets/figuras/eventos_epochs.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** No alto, um sinal contínuo sintético: o canal de trigger marca **eventos** pontuais (padrão e desviante); um trecho com artefato muscular foi anotado como `BAD_muscle` (uma **anotação**, que tem duração); cada evento define uma janela de **epoch** de −0,2 a 0,8 s, e a que se sobrepõe ao trecho `BAD_` é rejeitada. Embaixo, as estruturas do MNE e as funções que convertem uma na outra.
+///
 
 ## Eventos
 
@@ -142,7 +133,7 @@ x^{bc}_{c}(t) = x_c(t) - \frac{1}{|B|}\sum_{\tau\in B} x_c(\tau)
 
 - Pequena demais: estimativa ruidosa. Grande demais: pode incluir eventos anteriores (SOA curto).
 - Em análises tempo-frequência, a linha de base é aplicada **à potência** (razão, dB, percentual, z-score), não ao sinal. Veja [Tempo-frequência](../05-analise/trilha/07-tempo-frequencia.md).
-- Alternativa moderna: **regressão de linha de base** (incluir a média do baseline como covariável) em vez de subtrair (Alday, 2019).
+- Alternativa moderna: **regressão de linha de base** (incluir a média do baseline como covariável) em vez de subtrair ([Alday, 2019](https://doi.org/10.1111/psyp.13451)).
 
 ## Referências
 

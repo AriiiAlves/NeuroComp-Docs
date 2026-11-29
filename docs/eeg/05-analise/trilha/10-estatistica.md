@@ -10,7 +10,7 @@
 | Bonferroni | FWER | Simples | Muito conservador (testes correlacionados) |
 | **FDR** (Benjamini-Hochberg) | Taxa de falsas descobertas | Mais poder | Permite uma fração de falsos positivos |
 | **t-máximo por permutação** | FWER | Exato, sem pressupostos paramétricos fortes | Conservador para efeitos difusos |
-| **Cluster por permutação** | FWER **sobre o conjunto** | Explora a correlação espaço-temporal; muito poder | **Não** permite afirmar onde/quando exatamente o efeito começa (Sassenhagen & Draschkow, 2019) |
+| **Cluster por permutação** | FWER **sobre o conjunto** | Explora a correlação espaço-temporal; muito poder | **Não** permite afirmar onde/quando exatamente o efeito começa ([Sassenhagen & Draschkow, 2019](https://doi.org/10.1111/psyp.13335)) |
 | **TFCE** | FWER (por ponto) | Sem limiar arbitrário de formação de clusters | Computacionalmente caro |
 | Janela/ROI *a priori* | — | Máximo poder, simples | Exige hipótese prévia (evita *double dipping*) |
 | Modelos mistos (LMM) | — | Modela sujeitos e itens; desbalanceamento | Requer cuidado na especificação |
@@ -56,7 +56,7 @@ T_obs, p_tmax, H0 = mne.stats.permutation_t_test(dif, n_permutations=5000, tail=
 print("Canais significativos (t-máximo):", np.sum(p_tmax < 0.05))
 ```
 
-No teste pareado, sob H₀ o sinal de cada diferença é intercambiável: a permutação inverte aleatoriamente os sinais por sujeito e guarda o **t máximo** entre canais, o que controla o erro familiar (Nichols & Holmes, 2002).
+No teste pareado, sob H₀ o sinal de cada diferença é intercambiável: a permutação inverte aleatoriamente os sinais por sujeito e guarda o **t máximo** entre canais, o que controla o erro familiar ([Nichols & Holmes, 2002](https://doi.org/10.1002/hbm.1058)).
 
 ### A3. Cluster espacial
 
@@ -108,7 +108,7 @@ for k in signif:
 
 !!! warning "Como relatar um resultado de cluster"
     **Correto:** "houve diferença significativa entre erro e acerto (cluster p = 0,002), sustentada por um cluster frontocentral entre ~0 e 150 ms".
-    **Incorreto:** "a diferença começa exatamente em 12 ms em FCz". O teste de cluster não controla o erro sobre a **latência de início** nem sobre **canais individuais** (Sassenhagen & Draschkow, 2019; Maris & Oostenveld, 2007).
+    **Incorreto:** "a diferença começa exatamente em 12 ms em FCz". O teste de cluster não controla o erro sobre a **latência de início** nem sobre **canais individuais** ([Sassenhagen & Draschkow, 2019](https://doi.org/10.1111/psyp.13335); [Maris & Oostenveld, 2007](https://doi.org/10.1016/j.jneumeth.2007.03.024)).
 
 ## Tamanho de efeito e poder
 
@@ -117,7 +117,7 @@ d = dif.mean(axis=0) / dif.std(axis=0, ddof=1)                    # d de Cohen p
 print("d de Cohen (Oz):", d[info.ch_names.index("Oz")].round(2))
 ```
 
-Relate **tamanhos de efeito com IC** (bootstrap: `mne.stats.bootstrap_confidence_interval`). ERPs típicos exigem dezenas de participantes para efeitos médios. Planeje o tamanho amostral com simulações ou dados piloto (Boudewyn et al., 2018).
+Relate **tamanhos de efeito com IC** (bootstrap: `mne.stats.bootstrap_confidence_interval`). ERPs típicos exigem dezenas de participantes para efeitos médios. Planeje o tamanho amostral com simulações ou dados piloto ([Boudewyn et al., 2018](https://doi.org/10.1111/psyp.13049)).
 
 ## Exercícios
 

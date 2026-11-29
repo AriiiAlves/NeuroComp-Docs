@@ -10,36 +10,10 @@
 
 ## Arquitetura do ecossistema
 
-```mermaid
-flowchart TB
-    subgraph Dados
-      F["Arquivos (EDF, BDF, BrainVision, FIF...)"]
-      B["Datasets BIDS (OpenNeuro, NEMAR)"]
-      ED["EEGDash / MOABB"]
-    end
-    subgraph Núcleo["MNE-Python"]
-      R["Raw"] --> E["Epochs"] --> V["Evoked"]
-      R --> S["Spectrum / TFR"]
-      E --> S
-      V --> SRC["SourceEstimate"]
-    end
-    subgraph Extensões
-      MB["MNE-BIDS"]; MC["mne-connectivity"]; AR["autoreject"]; PP["PyPREP"]; IL["mne-icalabel"]; SP["specparam (FOOOF)"]; YASA["YASA (sono)"]
-    end
-    subgraph ML
-      SK["scikit-learn / pyRiemann"]
-      BD["Braindecode (PyTorch)"]
-    end
-    F --> R
-    B --> MB --> R
-    ED --> BD
-    E --> SK
-    E --> BD
-    MC --- E
-    AR --- E
-    PP --- R
-    IL --- R
-```
+![Arquitetura do ecossistema Python para EEG](../assets/figuras/ecossistema.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Os dados entram no MNE-Python como `Raw` (diretamente ou via MNE-BIDS) e seguem para `Epochs`, `Evoked`, `SourceEstimate` e `Spectrum`/`TFR`. As extensões (etiquetas cinza) atuam sobre o objeto a que estão ligadas. Os `Epochs` alimentam o aprendizado de máquina; EEGDash e MOABB também entregam datasets prontos diretamente ao Braindecode.
+///
 
 ## Páginas desta seção
 

@@ -20,14 +20,29 @@ Modelo aditivo: cada ensaio \(x_k(t) = s(t) + n_k(t)\), com ruído de média zer
 | BAEP | 1.000–4.000 |
 | SEP (N20) | 300–1.000 |
 
+![Promediação de ensaios e relação sinal-ruído](../assets/figuras/promediacao_snr.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Simulação do modelo aditivo: um ERP de alvo com P3 de 8 µV em Pz somado a EEG de fundo sintético (ruído 1/f, 15 µV de desvio-padrão). (A) Em ensaios isolados o ERP é invisível. (B) A média revela o P3 à medida que N cresce; a linha pontilhada é o sinal verdadeiro. (C) A SNR medida (200 repetições independentes por N) segue \(\sqrt{N}\): dobrar a SNR exige quatro vezes mais ensaios.
+///
+
 !!! warning "Limitações do modelo aditivo"
     - **Variabilidade de latência** (*jitter*) achata e alarga componentes na média.
     - **Atividade induzida** (não fase-travada, como ERD/ERS) **some** na média. Use análise tempo-frequência por ensaio. Veja [Tempo-frequência](../05-analise/trilha/07-tempo-frequencia.md).
-    - Cada ERP é a **soma de vários componentes sobrepostos** e de fontes distintas. Picos ≠ componentes (Luck, 2014).
+    - Cada ERP é a **soma de vários componentes sobrepostos** e de fontes distintas. Picos ≠ componentes ([Luck, 2014](https://openlibrary.org/isbn/9780262525855)).
 
-![ERP](../assets/figuras/erp_componentes.svg){ .fig loading=lazy }
+![Limitações da promediação: jitter e atividade induzida](../assets/figuras/erp_limitacoes.svg){ .fig loading=lazy }
 /// caption
-**Figura 1.** ERP sintético no paradigma oddball (positivo para cima). O estímulo raro evoca P3 (P300) amplo em Pz. As faixas de latência são aproximadas.
+**Figura 2.** Duas violações do modelo aditivo, simuladas. (A) Se a latência de um componente varia entre ensaios, a média fica mais baixa e mais larga, embora cada ensaio tenha a mesma amplitude. (B) Os ensaios têm um alfa de fase aleatória que diminui após o estímulo, além de uma resposta evocada pequena; a média de 300 ensaios preserva só a parte evocada. (C) A potência alfa calculada **em cada ensaio** e depois promediada mostra a queda (ERD); a potência calculada **sobre a média** perde quase todo o alfa.
+///
+
+![Picos do ERP não são componentes](../assets/figuras/componentes_sobrepostos.svg){ .fig loading=lazy }
+/// caption
+**Figura 3.** Picos ≠ componentes ([Luck, 2014](https://openlibrary.org/isbn/9780262525855)). O ERP registrado (linha cheia) é a soma de três componentes latentes (tracejados). Na condição 2 só o componente 3 aumenta, mas o pico negativo muda de latência (de 286 para 278 ms) e de amplitude, como se o componente 2 tivesse mudado. Medir amplitude média numa janela definida *a priori* e comparar topografias reduz esse problema, mas não o elimina.
+///
+
+![ERP no paradigma oddball](../assets/figuras/erp_componentes.svg){ .fig loading=lazy }
+/// caption
+**Figura 4.** ERP sintético no paradigma oddball (positivo para cima). O estímulo raro evoca P3 (P300) amplo em Pz. As faixas de latência são aproximadas.
 ///
 
 ## Componentes cognitivos e sensoriais (escalpo)
@@ -45,11 +60,11 @@ Modelo aditivo: cada ensaio \(x_k(t) = s(t) + n_k(t)\), com ruído de média zer
 | **N2pc** | 180–300 ms | Occipito-temporal contralateral | Busca visual | Seleção atencional de alvos |
 | **P3a** | 250–300 ms | Frontocentral | Distratores novos | Orientação involuntária (atenção ventral) |
 | **P3b (P300)** | 300–600 ms | **Parietal (Pz)** | Oddball ativo | Atualização de contexto, alocação de recursos; amplitude ∝ raridade e relevância; latência ∝ tempo de avaliação |
-| **N400** | 300–500 ms | Centroparietal | Incongruência semântica | Acesso ao significado (Kutas & Federmeier, 2011) |
+| **N400** | 300–500 ms | Centroparietal | Incongruência semântica | Acesso ao significado ([Kutas & Federmeier, 2011](https://doi.org/10.1146/annurev.psych.093008.131123)) |
 | **P600 / LPC** | 500–900 ms | Parietal | Anomalias sintáticas; reconhecimento | Reanálise; recordação |
 | **ERN / Ne** | 0–100 ms **após a resposta** errada | Frontocentral (FCz) | Flanker, Stroop | Monitoramento de erros (cíngulo anterior) |
 | **Pe** | 200–400 ms após o erro | Centroparietal | — | Consciência do erro |
-| **CNV** | lenta, entre aviso e alvo | Frontocentral | S1-S2 | Expectativa e preparação (Walter et al., 1964) |
+| **CNV** | lenta, entre aviso e alvo | Frontocentral | S1-S2 | Expectativa e preparação ([Walter et al., 1964](https://doi.org/10.1038/203380a0)) |
 | **Bereitschaftspotential (BP)** | −2 a 0 s antes do movimento | Central (Cz, C3/C4) | Movimentos voluntários | Preparação motora (área motora suplementar → M1) |
 | **LRP** | antes da resposta | C3 vs C4 (diferença) | Escolha manual | Seleção da mão |
 
@@ -60,11 +75,11 @@ Modelo aditivo: cada ensaio \(x_k(t) = s(t) + n_k(t)\), com ruído de média zer
 | **MMN** | ↓ amplitude (d ≈ 1 na esquizofrenia crônica) | Esquizofrenia; preditor de conversão em alto risco; prognóstico de **despertar do coma** (MMN presente = melhor prognóstico) |
 | **P300** | ↓ amplitude, ↑ latência | Esquizofrenia, demência, TDAH, alcoolismo (e familiares de alto risco) |
 | **N400** | Reduzido/atrasado | Afasia, avaliação de compreensão em pacientes não responsivos |
-| **ERN** | ↑ amplitude | TOC, ansiedade (Weinberg et al., 2015) |
+| **ERN** | ↑ amplitude | TOC, ansiedade ([Weinberg et al., 2015](https://doi.org/10.1016/j.ijpsycho.2015.02.029)) |
 | **ERN** | ↓ amplitude | Esquizofrenia, TDAH (heterogêneo) |
-| **ASSR 40 Hz** | ↓ potência e sincronia de fase | Esquizofrenia (Thuné et al., 2016) |
+| **ASSR 40 Hz** | ↓ potência e sincronia de fase | Esquizofrenia ([Thuné et al., 2016](https://doi.org/10.1001/jamapsychiatry.2016.2619)) |
 
-Diretrizes de registro e quantificação: Duncan et al. (2009). Recurso aberto de paradigmas padronizados: **ERP CORE**, com 6 paradigmas e 7 componentes, dados e scripts (Kappenman et al., 2021).
+Diretrizes de registro e quantificação: [Duncan et al. (2009)](https://doi.org/10.1016/j.clinph.2009.07.045). Recurso aberto de paradigmas padronizados: **ERP CORE**, com 6 paradigmas e 7 componentes, dados e scripts ([Kappenman et al., 2021](https://doi.org/10.1016/j.neuroimage.2020.117465)).
 
 ## Potenciais evocados sensoriais (clínicos)
 
@@ -77,25 +92,35 @@ Diretrizes de registro e quantificação: Duncan et al. (2009). Recurso aberto d
 | **MEP** (motor, via TMS) | Estímulo transcraniano | Latência e amplitude no músculo | Via corticoespinhal | Monitoramento, EM, ELA |
 | **ERG** | Flash (ISCEV) | Ondas a e b | Retina | Distrofias retinianas (não é EEG) |
 
-Padrões técnicos: ISCEV para VEP (Odom et al., 2016) e diretrizes da ACNS para potenciais evocados.
+Padrões técnicos: ISCEV para VEP ([Odom et al., 2016](https://doi.org/10.1007/s10633-016-9553-y)) e diretrizes da ACNS para potenciais evocados.
+
+![Formas esquemáticas dos potenciais evocados sensoriais](../assets/figuras/pe_sensoriais.svg){ .fig loading=lazy }
+/// caption
+**Figura 5.** Formas esquemáticas construídas com as latências da tabela (não são registros). (A) VEP de reversão de padrão em Oz: N75, P100 e N135. Na neurite óptica a P100 atrasa (aqui para ~128 ms, acima do limite de ~115–118 ms) e costuma perder amplitude. (B) BAEP: as ondas I, III e V são as mais usadas; o intervalo I–V (~4 ms) mede a condução no tronco. (C) SEP do mediano registrado em quatro pontos da via, do plexo braquial (N9) ao córtex somatossensorial (N20). Por convenção, PE somatossensoriais são plotados com negativo para cima.
+///
 
 ## Respostas em estado estacionário (SSEP/SSVEP/ASSR)
 
-A estimulação **periódica** (por exemplo, *flicker* visual a 15 Hz) gera resposta na **frequência de estimulação e seus harmônicos**. Vantagens: SNR alta, medida no domínio da frequência. Usos: BCIs SSVEP (alta taxa de comunicação), *frequency tagging* da atenção, ASSR de 40 Hz e ASSR para audiometria objetiva (Norcia et al., 2015).
+A estimulação **periódica** (por exemplo, *flicker* visual a 15 Hz) gera resposta na **frequência de estimulação e seus harmônicos**. Vantagens: SNR alta, medida no domínio da frequência. Usos: BCIs SSVEP (alta taxa de comunicação), *frequency tagging* da atenção, ASSR de 40 Hz e ASSR para audiometria objetiva ([Norcia et al., 2015](https://doi.org/10.1167/15.6.4)).
+
+![SSVEP a 15 Hz no tempo e na frequência](../assets/figuras/ssvep_espectro.svg){ .fig loading=lazy }
+/// caption
+**Figura 6.** SSVEP sintético: resposta a um *flicker* de 15 Hz (com harmônicos de 30 e 45 Hz) somada a EEG de fundo com alfa espontâneo. (A) No tempo, a resposta não se destaca. (B) No espectro de 40 s, ela aparece como linhas estreitas exatamente nas frequências de estimulação, enquanto o alfa ocupa uma banda larga. (C) A SNR de cada frequência, dividindo a amplitude pela média dos bins vizinhos, isola a resposta: é a medida usual em BCIs SSVEP e em *frequency tagging*.
+///
 
 ## Boas práticas para ERP
 
 - **Taxa de amostragem**: ≥ 250 Hz (500–1000 Hz para componentes precoces).
-- **Filtros**: passa-alta ≤ **0,1 Hz** para componentes lentos (P3, N400). Passa-altas mais agressivos (> 0,3–0,5 Hz) **distorcem** e **criam** componentes (Acunzo et al., 2012; Tanner et al., 2015). Veja [Filtragem](../06-preprocessamento/filtragem.md).
+- **Filtros**: passa-alta ≤ **0,1 Hz** para componentes lentos (P3, N400). Passa-altas mais agressivos (> 0,3–0,5 Hz) **distorcem** e **criam** componentes ([Acunzo et al., 2012](https://doi.org/10.1016/j.jneumeth.2012.06.011); [Tanner et al., 2015](https://doi.org/10.1111/psyp.12437)). Veja [Filtragem](../06-preprocessamento/filtragem.md).
 - **Baseline**: 100–200 ms pré-estímulo, sem atividade antecipatória (ou modele-a).
 - **Referência**: declare e justifique (mastoides, média). A forma do ERP muda com a referência.
 - **Quantificação**: amplitude média numa janela definida **a priori** (mais robusta que pico) ou latência de área fracionária (50 %).
 - **Diferenças entre condições** com estatística corrigida para múltiplas comparações (*cluster-based permutation*). Veja [Estatística](../05-analise/trilha/10-estatistica.md).
-- **Relate** o número de ensaios aceitos por condição e por participante (Keil et al., 2014).
+- **Relate** o número de ensaios aceitos por condição e por participante ([Keil et al., 2014](https://doi.org/10.1111/psyp.12147)).
 
 ## Referências
 
-1. Luck SJ. *An Introduction to the Event-Related Potential Technique*. 2nd ed. MIT Press; 2014. ISBN 978-0-262-52585-5.
+1. Luck SJ. *An Introduction to the Event-Related Potential Technique*. 2nd ed. MIT Press; 2014. ISBN [978-0-262-52585-5](https://openlibrary.org/isbn/9780262525855).
 2. Duncan CC, Barry RJ, Connolly JF, et al. Event-related potentials in clinical research: guidelines for eliciting, recording, and quantifying mismatch negativity, P300, and N400. *Clin Neurophysiol*. 2009;120(11):1883–1908. [doi:10.1016/j.clinph.2009.07.045](https://doi.org/10.1016/j.clinph.2009.07.045)
 3. Kappenman ES, Farrens JL, Zhang W, Stewart AX, Luck SJ. ERP CORE: An open resource for human event-related potential research. *NeuroImage*. 2021;225:117465. [doi:10.1016/j.neuroimage.2020.117465](https://doi.org/10.1016/j.neuroimage.2020.117465)
 4. Polich J. Updating P300: an integrative theory of P3a and P3b. *Clin Neurophysiol*. 2007;118(10):2128–2148. [doi:10.1016/j.clinph.2007.04.019](https://doi.org/10.1016/j.clinph.2007.04.019)

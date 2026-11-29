@@ -211,13 +211,13 @@ clf = EEGClassifier(model, iterator_train=AugmentedDataLoader,
 | `Mixup`, `CutMix`, `SegmentationReconstruction`, `LabelSmoothing` | Mistura de exemplos / regularização |
 | `Compose`, `IdentityTransform`, `TrivialAugment` | Composição e políticas |
 
-Comparação sistemática das transformações: Rommel et al. (2022).
+Comparação sistemática das transformações: [Rommel et al. (2022)](https://doi.org/10.1088/1741-2552/aca220).
 
 ## `braindecode.samplers`
 
 | Sampler | Uso |
 |---|---|
-| `RelativePositioningSampler` | Pares de janelas para auto-supervisionado (posicionamento relativo) (Banville et al., 2021) |
+| `RelativePositioningSampler` | Pares de janelas para auto-supervisionado (posicionamento relativo) ([Banville et al., 2021](https://doi.org/10.1088/1741-2552/abca18)) |
 | `SequenceSampler`, `BalancedSequenceSampler` | Sequências de janelas consecutivas (sono, modelos seq2seq) |
 | `RecordingSampler` | Base: amostragem por registro |
 | `Distributed*` | Versões para treino distribuído |

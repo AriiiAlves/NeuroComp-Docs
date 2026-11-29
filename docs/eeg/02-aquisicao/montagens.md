@@ -34,9 +34,9 @@ V_i^{(avg)} = V_i^{reg} - \frac{1}{M}\sum_{j=1}^{M} V_j^{reg}
 | **Orelhas ligadas / mastoides ligadas (A1+A2, M1+M2)** | Média de A1 e A2 (matemática, não física) | Tradição em ERP; simétrica | Mastoides captam temporal e ECG; ligar fisicamente cria curto que distorce | ERP (P300, N400), sono |
 | **Orelha ipsilateral / contralateral** | Cada hemisfério contra sua orelha (ou a oposta) | Clássica em clínica | Contaminação temporal e por ECG | Clínica (montagem referencial) |
 | **Nariz / ponta do nariz** | — | Útil para MMN (inversão nas mastoides) | Artefatos musculares | ERP auditivo |
-| **Média comum (CAR)** | Subtrai a média de todos os canais | Aproxima referência "neutra" se houver **muitos canais bem distribuídos** (≥ 64) cobrindo a cabeça (Dien, 1998) | Com poucos canais ou cobertura parcial, é enviesada; espalha artefatos de um canal para todos | Padrão em pesquisa e fontes; **exigida para localização de fontes** (como projetor) |
-| **REST** (*Reference Electrode Standardization Technique*) | Reconstrói a referência no "infinito" com um modelo direto | Teoricamente mais neutra (Yao, 2001) | Depende do modelo de cabeça | Pesquisa (`mne.set_eeg_reference('REST')`) |
-| **Laplaciano de superfície / CSD** | 2ª derivada espacial (densidade de corrente) | **Independente de referência**; ↑ resolução espacial; ↓ condução de volume | Sensível a ruído e às bordas; exige boa densidade | Conectividade, localização de fonte radial (Kayser & Tenke, 2015) |
+| **Média comum (CAR)** | Subtrai a média de todos os canais | Aproxima referência "neutra" se houver **muitos canais bem distribuídos** (≥ 64) cobrindo a cabeça ([Dien, 1998](https://doi.org/10.3758/BF03209414)) | Com poucos canais ou cobertura parcial, é enviesada; espalha artefatos de um canal para todos | Padrão em pesquisa e fontes; **exigida para localização de fontes** (como projetor) |
+| **REST** (*Reference Electrode Standardization Technique*) | Reconstrói a referência no "infinito" com um modelo direto | Teoricamente mais neutra ([Yao, 2001](https://doi.org/10.1088/0967-3334/22/4/305)) | Depende do modelo de cabeça | Pesquisa (`mne.set_eeg_reference('REST')`) |
+| **Laplaciano de superfície / CSD** | 2ª derivada espacial (densidade de corrente) | **Independente de referência**; ↑ resolução espacial; ↓ condução de volume | Sensível a ruído e às bordas; exige boa densidade | Conectividade, localização de fonte radial ([Kayser & Tenke, 2015](https://doi.org/10.1016/j.ijpsycho.2015.04.012)) |
 | **Bipolar** | Diferença entre vizinhos | Rejeita atividade comum ampla; destaca gradientes locais | Cancela campos amplos; atividade fica "entre" eletrodos | **Clínica**, epilepsia |
 
 ### Implementação no MNE
@@ -82,7 +82,7 @@ A maior deflexão indica o eletrodo mais próximo da fonte, **desde que a refer�
 
 ## Montagens clínicas padrão (ACNS Guideline 3)
 
-A ACNS recomenda um conjunto mínimo de montagens: **bipolar longitudinal**, **bipolar transversal** e **referencial** (Acharya et al., 2016). Ordem de exibição: **anterior antes de posterior**, **esquerda antes de direita**.
+A ACNS recomenda um conjunto mínimo de montagens: **bipolar longitudinal**, **bipolar transversal** e **referencial** ([Acharya et al., 2016](https://doi.org/10.1097/WNP.0000000000000317)). Ordem de exibição: **anterior antes de posterior**, **esquerda antes de direita**.
 
 === "Bipolar longitudinal (LB, "dupla banana")"
 

@@ -32,25 +32,25 @@ flowchart LR
 | Grave | Delta contínuo, **GPDs trifásicos**, reatividade reduzida | Encefalopatia hepática, urêmica, séptica |
 | Muito grave | **Surto-supressão**, supressão, não reativo | Pós-anóxia, intoxicação grave |
 
-**Ondas trifásicas**: complexos de 1,5–2,5 Hz com fase positiva proeminente, frequentemente com **atraso anteroposterior**. São clássicas da **encefalopatia hepática**, mas também ocorrem em uremia, sepse, hiponatremia, toxicidade por lítio, cefepima, baclofeno, e podem fazer parte do NCSE. Hoje são descritas como "GPDs com morfologia trifásica" (Hirsch et al., 2021; Kaplan & Rossetti, 2011).
+**Ondas trifásicas**: complexos de 1,5–2,5 Hz com fase positiva proeminente, frequentemente com **atraso anteroposterior**. São clássicas da **encefalopatia hepática**, mas também ocorrem em uremia, sepse, hiponatremia, toxicidade por lítio, cefepima, baclofeno, e podem fazer parte do NCSE. Hoje são descritas como "GPDs com morfologia trifásica" ([Hirsch et al., 2021](https://doi.org/10.1097/WNP.0000000000000806); [Kaplan & Rossetti, 2011](https://doi.org/10.1097/WNP.0b013e31821c33a0)).
 
-**Delirium**: lentificação difusa é a assinatura mais consistente. A potência relativa de delta e teta em poucos canais pode auxiliar a detecção (van der Kooi et al., 2015).
+**Delirium**: lentificação difusa é a assinatura mais consistente. A potência relativa de delta e teta em poucos canais pode auxiliar a detecção ([van der Kooi et al., 2015](https://doi.org/10.1378/chest.13-3050)).
 
 ## Demências
 
 | Condição | Achados EEG | Nível de evidência |
 |---|---|---|
-| **Doença de Alzheimer** | Lentificação progressiva: ↓ IAF, ↑ teta/delta, ↓ alfa/beta posterior; ↓ coerência alfa; ↓ complexidade. Normal ou quase normal na fase leve | <span class="badge ev-b">PROMISSOR</span> (Babiloni et al., 2020; Jeong, 2004) |
-| **Demência com corpos de Lewy (DLB)** | Lentificação posterior mais **precoce e acentuada** (ritmo dominante pré-alfa, 5,6–7,9 Hz); flutuação de frequência; atividade lenta temporal transitória | <span class="badge ev-a">ESTABELECIDO</span>: **biomarcador de suporte** nos critérios de consenso (McKeith et al., 2017; Bonanni et al., 2008) |
+| **Doença de Alzheimer** | Lentificação progressiva: ↓ IAF, ↑ teta/delta, ↓ alfa/beta posterior; ↓ coerência alfa; ↓ complexidade. Normal ou quase normal na fase leve | <span class="badge ev-b">PROMISSOR</span> ([Babiloni et al., 2020](https://doi.org/10.1016/j.neurobiolaging.2019.09.008); [Jeong, 2004](https://doi.org/10.1016/j.clinph.2004.01.001)) |
+| **Demência com corpos de Lewy (DLB)** | Lentificação posterior mais **precoce e acentuada** (ritmo dominante pré-alfa, 5,6–7,9 Hz); flutuação de frequência; atividade lenta temporal transitória | <span class="badge ev-a">ESTABELECIDO</span>: **biomarcador de suporte** nos critérios de consenso ([McKeith et al., 2017](https://doi.org/10.1212/WNL.0000000000004058); [Bonanni et al., 2008](https://doi.org/10.1093/brain/awm322)) |
 | **Demência frontotemporal** | EEG frequentemente **normal** apesar de déficits significativos (ajuda a diferenciar de DA) | <span class="badge ev-b">PROMISSOR</span> |
-| **Doença de Creutzfeldt-Jakob esporádica** | **Complexos periódicos de ondas agudas (PSWC)** generalizados de 0,5–2 Hz (60–70 % na doença avançada); FIRDA precoce | <span class="badge ev-a">ESTABELECIDO</span> (critério diagnóstico; Wieser et al., 2006) |
+| **Doença de Creutzfeldt-Jakob esporádica** | **Complexos periódicos de ondas agudas (PSWC)** generalizados de 0,5–2 Hz (60–70 % na doença avançada); FIRDA precoce | <span class="badge ev-a">ESTABELECIDO</span> (critério diagnóstico; [Wieser et al., 2006](https://doi.org/10.1016/j.clinph.2005.12.007)) |
 | Demência vascular | Lentificação focal/multifocal, assimetrias | — |
 | Encefalopatia de Hashimoto / autoimunes | Lentificação, descargas; **extreme delta brush** na encefalite anti-NMDAR | <span class="badge ev-a">ESTABELECIDO</span> para o *extreme delta brush* como padrão característico |
 
 ## Doença cerebrovascular
 
 - **AVC isquêmico agudo**: em minutos, perda de rápidos e surgimento de delta polimórfico na área de penumbra. EEG/qEEG detecta isquemia antes da TC (monitoramento intraoperatório de endarterectomia carotídea e vasoespasmo após HSA).
-- **Índices quantitativos**: razão delta/alfa (DAR), **índice de simetria cerebral (BSI)** e potência relativa correlacionam-se com NIHSS e desfecho (Finnigan & van Putten, 2013; van Putten & Tavy, 2004).
+- **Índices quantitativos**: razão delta/alfa (DAR), **índice de simetria cerebral (BSI)** e potência relativa correlacionam-se com NIHSS e desfecho ([Finnigan & van Putten, 2013](https://doi.org/10.1016/j.clinph.2012.07.003); [van Putten & Tavy, 2004](https://doi.org/10.1161/01.STR.0000144649.49861.1d)).
 - **Infartos lacunares/subcorticais** podem ter EEG normal; **talâmicos** podem causar lentificação ipsilateral difusa e perda de fusos.
 - **Crises pós-AVC** e **LPDs**: risco aumentado em infartos corticais e hemorrágicos.
 - **Vasoespasmo após HSA**: queda da variabilidade alfa e da razão alfa/delta no cEEG precede o déficit clínico.
@@ -58,7 +58,7 @@ flowchart LR
 ## Traumatismo cranioencefálico (TCE)
 
 - **Grave**: lentificação, perda de reatividade, crises não convulsivas (até ~20–30 % em cEEG de UTI), padrões periódicos. **Reatividade e variabilidade** predizem melhor desfecho.
-- **Leve / concussão**: EEG de rotina geralmente normal. Achados de qEEG (↑ teta, ↓ alfa, alterações de coerência) são **inespecíficos**, e o uso clínico do qEEG no TCE leve **não é recomendado** como prova diagnóstica isolada (Nuwer et al., 2005). <span class="badge ev-c">EXPERIMENTAL</span>
+- **Leve / concussão**: EEG de rotina geralmente normal. Achados de qEEG (↑ teta, ↓ alfa, alterações de coerência) são **inespecíficos**, e o uso clínico do qEEG no TCE leve **não é recomendado** como prova diagnóstica isolada ([Nuwer et al., 2005](https://doi.org/10.1016/j.clinph.2005.05.008)). <span class="badge ev-c">EXPERIMENTAL</span>
 
 ## Tumores e lesões expansivas
 
@@ -79,13 +79,13 @@ Delta polimórfico focal (envolvimento de substância branca), atenuação de r�
 
 Veja também [Sono, vigília e consciência](sono-e-vigilia.md#consciencia-e-coma).
 
-**Classificação de Westhall (pós-parada cardíaca)**: *altamente maligno* (supressão com ou sem descargas periódicas; surto-supressão), *maligno* (descargas periódicas/rítmicas, crises, fundo descontínuo ou de baixa voltagem, não reativo) ou *benigno* (contínuo, reativo, voltagem normal). Padrões altamente malignos após 24 h predizem mau desfecho com especificidade próxima de 100 % (Westhall et al., 2016). A ausência bilateral do **N20** do SEP é preditor complementar de mau prognóstico.
+**Classificação de Westhall (pós-parada cardíaca)**: *altamente maligno* (supressão com ou sem descargas periódicas; surto-supressão), *maligno* (descargas periódicas/rítmicas, crises, fundo descontínuo ou de baixa voltagem, não reativo) ou *benigno* (contínuo, reativo, voltagem normal). Padrões altamente malignos após 24 h predizem mau desfecho com especificidade próxima de 100 % ([Westhall et al., 2016](https://doi.org/10.1212/WNL.0000000000002462)). A ausência bilateral do **N20** do SEP é preditor complementar de mau prognóstico.
 
 ## Doenças do movimento e neurodegenerativas
 
 | Condição | Achados |
 |---|---|
-| **Parkinson** | EEG de escalpo geralmente normal na fase inicial; lentificação com demência (PDD); **beta exagerado nos núcleos da base** (LFP no NST) usado em DBS adaptativa; acoplamento fase-amplitude beta-gama cortical aumentado (Swann et al., 2015) |
+| **Parkinson** | EEG de escalpo geralmente normal na fase inicial; lentificação com demência (PDD); **beta exagerado nos núcleos da base** (LFP no NST) usado em DBS adaptativa; acoplamento fase-amplitude beta-gama cortical aumentado ([Swann et al., 2015](https://doi.org/10.1002/ana.24507)) |
 | Doença de Huntington | Baixa voltagem difusa (↓ alfa) |
 | Mioclonias corticais | Espícula cortical que precede o mioclono (*back-averaging* EEG-EMG); SEP gigante |
 | Tremor essencial | EEG normal; coerência córtico-muscular no tremor |

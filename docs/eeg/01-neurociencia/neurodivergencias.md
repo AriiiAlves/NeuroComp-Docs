@@ -30,7 +30,7 @@ flowchart TB
 
 | Medida | Achado de grupo | Robustez |
 |---|---|---|
-| **Razão teta/beta (TBR)** em Cz | Historicamente ↑ | <span class="badge ev-c">INCONSISTENTE</span>: meta-análise mostrou efeito que **diminuiu ao longo dos anos** e alta heterogeneidade (Arns et al., 2013). O aumento populacional de teta pode refletir mudanças em sono e alerta |
+| **Razão teta/beta (TBR)** em Cz | Historicamente ↑ | <span class="badge ev-c">INCONSISTENTE</span>: meta-análise mostrou efeito que **diminuiu ao longo dos anos** e alta heterogeneidade ([Arns et al., 2013](https://doi.org/10.1177/1087054712460087)). O aumento populacional de teta pode refletir mudanças em sono e alerta |
 | Teta absoluto | ↑ (frontocentral) | Moderada, heterogênea |
 | Subgrupos | ~20–30 % com **ritmo alfa lento**, padrão de **sonolência** ("hipoarousal"), ou excesso de beta | Sugere heterogeneidade fisiopatológica |
 | **P300** | ↓ amplitude, ↑ latência (tarefas de atenção) | Moderada |
@@ -41,8 +41,8 @@ flowchart TB
 ### Contexto regulatório e clínico
 
 - Em **2013 a FDA autorizou o NEBA** (*Neuropsychiatric EEG-Based Assessment Aid*), baseado em TBR, **apenas como auxiliar** a uma avaliação clínica completa e não como teste diagnóstico.
-- Estudos posteriores questionaram o valor do TBR para diagnóstico (Saad et al., 2018).
-- **Neurofeedback** para TDAH: evidência mista. Ensaios duplo-cegos com *sham* mostram efeitos semelhantes ao placebo em vários desfechos (Cortese et al., 2016). <span class="badge ev-c">CONTROVERSO</span>
+- Estudos posteriores questionaram o valor do TBR para diagnóstico ([Saad et al., 2018](https://doi.org/10.1177/1087054715578270)).
+- **Neurofeedback** para TDAH: evidência mista. Ensaios duplo-cegos com *sham* mostram efeitos semelhantes ao placebo em vários desfechos ([Cortese et al., 2016](https://doi.org/10.1016/j.jaac.2016.03.007)). <span class="badge ev-c">CONTROVERSO</span>
 - **Uso clínico real do EEG no TDAH**: excluir **crises de ausência** (que imitam desatenção; a hiperventilação as provoca) e investigar **epilepsia comórbida** (TDAH ocorre em ~30 % das crianças com epilepsia).
 
 ## Transtorno do espectro autista (TEA)
@@ -50,18 +50,18 @@ flowchart TB
 ### Epilepsia e EEG epileptiforme
 
 - **Prevalência de epilepsia no TEA: ~5–30 %** (versus ~1 % na população geral). É maior com deficiência intelectual, em meninas e em síndromes genéticas, com picos na primeira infância e na adolescência.
-- **Descargas epileptiformes sem crises** em ~6–30 % (frequentemente centrotemporais ou frontais, ativadas pelo sono). O significado e a indicação de tratamento são **incertos** (Spence & Schneider, 2009).
+- **Descargas epileptiformes sem crises** em ~6–30 % (frequentemente centrotemporais ou frontais, ativadas pelo sono). O significado e a indicação de tratamento são **incertos** ([Spence & Schneider, 2009](https://doi.org/10.1203/PDR.0b013e31819e7168)).
 - **Indicações de EEG no TEA**: suspeita de crises (inclusive episódios de "desligamento"), **regressão** de linguagem ou habilidades (afastar Landau-Kleffner / CSWS), comportamentos paroxísticos.
 
 ### Achados de pesquisa
 
 | Medida | Achado (média de grupo) | Robustez |
 |---|---|---|
-| Potência espectral de repouso | Padrão em "U": ↑ baixas (delta/teta) e altas frequências (beta/gama), ↓ alfa relativo (Wang et al., 2013) | Moderada, heterogênea |
+| Potência espectral de repouso | Padrão em "U": ↑ baixas (delta/teta) e altas frequências (beta/gama), ↓ alfa relativo ([Wang et al., 2013](https://doi.org/10.1186/1866-1955-5-24)) | Moderada, heterogênea |
 | **Pico alfa** | IAF mais baixo em parte das amostras; correlação com QI não verbal | Moderada |
 | **Gama** | ↑ gama de repouso e ↓ sincronia gama evocada (consistente com alteração E/I) | <span class="badge ev-c">EXPERIMENTAL</span> |
 | Conectividade | Hipótese de ↓ conectividade de longa distância e ↑ local; resultados **contraditórios** dependentes de método e de condução de volume | <span class="badge ev-c">EXPERIMENTAL</span> |
-| **N170 a faces** | **Latência ↑** (atraso de ~10 ms), achado mais replicado | <span class="badge ev-b">PROMISSOR</span>: o **ABC-CT** propôs a latência do N170 como biomarcador de estratificação, aceito no programa de qualificação de biomarcadores da FDA (Webb et al., 2023) |
+| **N170 a faces** | **Latência ↑** (atraso de ~10 ms), achado mais replicado | <span class="badge ev-b">PROMISSOR</span>: o **ABC-CT** propôs a latência do N170 como biomarcador de estratificação, aceito no programa de qualificação de biomarcadores da FDA ([Webb et al., 2023](https://doi.org/10.1176/appi.ajp.21050485)) |
 | MMN / P3a | Alterações variáveis; hipersensibilidade sensorial | Variável |
 | Habituação | ↓ habituação a estímulos repetidos | Moderada (especialmente em X frágil) |
 | Expoente aperiódico | Alterado (direção depende da idade) | <span class="badge ev-c">EXPERIMENTAL</span> |
@@ -71,8 +71,8 @@ flowchart TB
 
 | Síndrome | Achado EEG | Mecanismo |
 |---|---|---|
-| **X frágil** (FMR1) | ↑ **gama** de repouso, ↓ alfa, ↓ sincronização evocada a *chirps*, ↑ amplitude de N1 e ↓ habituação | ↓ inibição GABAérgica, hiperexcitabilidade (Ethridge et al., 2017; Wang et al., 2017) |
-| **Dup15q** | **↑ beta (15–30 Hz)**, marcador forte | ↑ dosagem de GABRB3 (GABA-A β3) (Frohlich et al., 2019) |
+| **X frágil** (FMR1) | ↑ **gama** de repouso, ↓ alfa, ↓ sincronização evocada a *chirps*, ↑ amplitude de N1 e ↓ habituação | ↓ inibição GABAérgica, hiperexcitabilidade ([Ethridge et al., 2017](https://doi.org/10.1186/s13229-017-0140-1); [Wang et al., 2017](https://doi.org/10.1186/s11689-017-9191-z)) |
+| **Dup15q** | **↑ beta (15–30 Hz)**, marcador forte | ↑ dosagem de GABRB3 (GABA-A β3) ([Frohlich et al., 2019](https://doi.org/10.1186/s13229-019-0280-6)) |
 | **Angelman** (UBE3A materno) | **Delta rítmico de alta amplitude** (2–3 Hz), teta posterior, espículas; ↑ delta é biomarcador em ensaios clínicos | — |
 | **Rett** (MECP2) | Lentificação progressiva, espículas centrotemporais, padrões periódicos | — |
 | **Síndrome de Down** | ↓ IAF; lentificação precoce associada a Alzheimer | — |
@@ -80,15 +80,15 @@ flowchart TB
 
 ## Dislexia e transtornos de aprendizagem
 
-- **Hipótese da amostragem temporal** (*temporal sampling framework*; Goswami, 2011): o córtex auditivo oscila em fase com a envoltória da fala (delta ~2 Hz: prosódia; teta ~4–7 Hz: sílabas; gama baixo ~30 Hz: fonemas). Na dislexia haveria menor sincronização (*entrainment*) a delta e teta e alteração da amostragem gama (~30 Hz) (Lehongre et al., 2011).
-- **MMN** a contrastes fonêmicos ↓ em crianças com risco familiar; preditiva de desenvolvimento de leitura em estudos longitudinais (Leppänen et al., 2010). <span class="badge ev-b">PROMISSOR</span>
+- **Hipótese da amostragem temporal** (*temporal sampling framework*; [Goswami, 2011](https://doi.org/10.1016/j.tics.2010.10.001)): o córtex auditivo oscila em fase com a envoltória da fala (delta ~2 Hz: prosódia; teta ~4–7 Hz: sílabas; gama baixo ~30 Hz: fonemas). Na dislexia haveria menor sincronização (*entrainment*) a delta e teta e alteração da amostragem gama (~30 Hz) ([Lehongre et al., 2011](https://doi.org/10.1016/j.neuron.2011.11.002)).
+- **MMN** a contrastes fonêmicos ↓ em crianças com risco familiar; preditiva de desenvolvimento de leitura em estudos longitudinais ([Leppänen et al., 2010](https://pubmed.ncbi.nlm.nih.gov/?term=Leppanen+2010+Newborn+brain+event-related+potentials+familial+dyslexia+Cortex)). <span class="badge ev-b">PROMISSOR</span>
 - **N170 a palavras** (especialização visual da escrita): menor lateralização esquerda em leitores com dificuldade.
 
 ## Síndrome de Tourette e transtornos de tique
 
 - EEG de rotina normal (exceto comorbidades).
 - **Bereitschaftspotential** reduzido ou ausente antes dos tiques (diferente do movimento voluntário).
-- Alterações de beta/mu sensório-motor e de controle inibitório (N2/P3 em Go/No-Go). Estimulação rítmica a 10 Hz para *entrainment* de oscilações sensório-motoras reduziu tiques em estudo inicial (Morera Maiquez et al., 2020). <span class="badge ev-c">EXPERIMENTAL</span>
+- Alterações de beta/mu sensório-motor e de controle inibitório (N2/P3 em Go/No-Go). Estimulação rítmica a 10 Hz para *entrainment* de oscilações sensório-motoras reduziu tiques em estudo inicial (Morera [Maiquez et al., 2020](https://doi.org/10.1016/j.cub.2020.04.044)). <span class="badge ev-c">EXPERIMENTAL</span>
 
 ## Deficiência intelectual e transtorno do desenvolvimento da coordenação
 
@@ -101,7 +101,7 @@ flowchart TB
 2. **Ambiente**: luz reduzida, sem ruídos, horário adaptado, presença de cuidador.
 3. **Equipamento**: toucas com eletrodos de esponja/salina ou redes geodésicas (aplicação rápida), menos abrasão, eletrodos ativos (tolerância a impedância maior).
 4. **Sono**: EEG de sono natural (privação parcial) frequentemente produz dados de melhor qualidade que vigília forçada. Sedação (melatonina, hidrato de cloral, dexmedetomidina) altera o EEG: documente.
-5. **Análise**: pipelines robustos para dados ruidosos e curtos, como **HAPPE** e **MADE** (Gabard-Durnam et al., 2018; Debnath et al., 2020). Relate a qualidade dos dados (canais interpolados, % de dados retidos) por grupo, porque diferenças de qualidade podem gerar falsos efeitos de grupo.
+5. **Análise**: pipelines robustos para dados ruidosos e curtos, como **HAPPE** e **MADE** ([Gabard-Durnam et al., 2018](https://doi.org/10.3389/fnins.2018.00097); [Debnath et al., 2020](https://doi.org/10.1111/psyp.13580)). Relate a qualidade dos dados (canais interpolados, % de dados retidos) por grupo, porque diferenças de qualidade podem gerar falsos efeitos de grupo.
 
 ## Referências
 

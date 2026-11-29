@@ -46,7 +46,7 @@
     - **Taxas de amostragem baixas** (128–256 Hz) e filtros embutidos não documentados.
     - Métricas proprietárias ("foco", "calma") **sem validação científica independente** na maioria dos casos.
 
-    Mesmo assim, em contextos controlados, alguns permitem medir alfa posterior, ERPs grandes (P300) e sono com validade razoável (Krigolson et al., 2017).
+    Mesmo assim, em contextos controlados, alguns permitem medir alfa posterior, ERPs grandes (P300) e sono com validade razoável ([Krigolson et al., 2017](https://doi.org/10.3389/fnins.2017.00109)).
 
 ## Sistemas para contextos clínicos específicos
 

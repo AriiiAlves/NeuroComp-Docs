@@ -14,19 +14,25 @@
 | Transferência entre sujeitos, datasets e tarefas | **Foundation models** pré-treinados + *fine-tuning* |
 | Interpretabilidade clínica é crítica | Modelos simples + mapas de saliência / padrões espaciais; valide com especialistas |
 
-Revisões: Roy et al. (2019) mostram ganhos médios modestos do DL sobre métodos tradicionais e muitos problemas metodológicos (vazamento de dados, falta de baselines). Avalie sempre com **divisão por sujeito**.
+Revisões: [Roy et al. (2019)](https://doi.org/10.1088/1741-2552/ab260c) mostram ganhos médios modestos do DL sobre métodos tradicionais e muitos problemas metodológicos (vazamento de dados, falta de baselines). Avalie sempre com **divisão por sujeito**.
 
 ## Fluxo de trabalho
 
 ```mermaid
-flowchart LR
-    A["Dataset<br/>MOABBDataset / TUH / SleepPhysionet /<br/>BIDSDataset / EEGDashDataset / create_from_X_y"] --> B["preprocess(ds, [Preprocessor...])<br/>Pick, Filter, Resample, escala,<br/>exponential_moving_standardize"]
-    B --> C["Janelamento<br/>create_windows_from_events /<br/>create_fixed_length_windows"]
-    C --> D["Divisão<br/>ds.split('subject' / 'session' / ids)"]
-    D --> E["Modelo<br/>braindecode.models.*"]
-    E --> F["Treino<br/>EEGClassifier / EEGRegressor (skorch)<br/>+ augmentation, callbacks"]
-    F --> G["Avaliação<br/>acurácia balanceada, kappa, AUC;<br/>por sujeito; IC"]
-    G --> H["Interpretação<br/>saliência, Grad-CAM, padrões"]
+flowchart TB
+    subgraph DADOS["Dados"]
+      direction LR
+      A["Dataset<br/>MOABBDataset / TUH / SleepPhysionet /<br/>BIDSDataset / EEGDashDataset / create_from_X_y"] --> B["preprocess(ds, [Preprocessor...])<br/>Pick, Filter, Resample, escala,<br/>exponential_moving_standardize"]
+      B --> C["Janelamento<br/>create_windows_from_events /<br/>create_fixed_length_windows"]
+      C --> D["Divisão<br/>ds.split('subject' / 'session' / ids)"]
+    end
+    subgraph MODELO["Modelo"]
+      direction LR
+      E["Modelo<br/>braindecode.models.*"] --> F["Treino<br/>EEGClassifier / EEGRegressor (skorch)<br/>+ augmentation, callbacks"]
+      F --> G["Avaliação<br/>acurácia balanceada, kappa, AUC;<br/>por sujeito; IC"]
+      G --> H["Interpretação<br/>saliência, Grad-CAM, padrões"]
+    end
+    DADOS --> MODELO
 ```
 
 ## Exemplo mínimo (imagética motora, BCI IV 2a)
@@ -103,7 +109,12 @@ Lista completa e parâmetros: [Braindecode: referência](braindecode-referencia.
     - Janelas sobrepostas do mesmo trecho em treino e teste inflacionam o desempenho.
     - Relate **acurácia balanceada** ou **kappa** (classes desbalanceadas), com **intervalo de confiança** e comparação com **baselines** simples.
 
-    Brookshire et al. (2024) mostram que a divisão por segmento em vez de por sujeito infla métricas de forma dramática em EEG translacional.
+    [Brookshire et al. (2024)](https://doi.org/10.3389/fnins.2024.1373515) mostram que a divisão por segmento em vez de por sujeito infla métricas de forma dramática em EEG translacional.
+
+![Vazamento de dados na validação cruzada](../assets/figuras/vazamento_validacao.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Simulação de 40 sujeitos (metade de cada grupo), 50 janelas cada, com uma "impressão digital" própria de cada sujeito e um efeito de grupo pequeno. À esquerda, dividir por **janela** põe janelas do mesmo sujeito no treino e no teste (vermelho); dividir por **sujeito** deixa sujeitos inteiros de fora. À direita, o mesmo classificador (regressão logística) acerta 77 % com a divisão por janela, porque reconhece o sujeito e não o grupo, e 49 % com a divisão por sujeito, no nível do acaso: o efeito de grupo é pequeno demais para ser detectado.
+///
 
 ## Referências
 

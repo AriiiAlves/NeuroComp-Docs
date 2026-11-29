@@ -7,20 +7,20 @@
 
 | Documento | Conteúdo-chave |
 |---|---|
-| **ACNS Guideline 1** (Sinha et al., 2016) | Requisitos técnicos mínimos: ≥ 16 canais (recomendado ≥ 21 + ECG), 10-20 completo, impedâncias 100 Ω–5 kΩ, amostragem ≥ 200 Hz (recomendado ≥ 256), resolução ≥ 0,5 µV, ruído < 1,5 µV p-p, calibração, ≥ 20 min de registro, ativações |
-| **ACNS Guideline 2** (Acharya et al., 2016) | Nomenclatura 10-10 (T7/T8/P7/P8) |
-| **ACNS Guideline 3** (Acharya et al., 2016) | Montagens padrão (LB, TB, referencial) |
-| **ACNS Guideline 4** (Halford et al., 2016) | Gravação e revisão de EEG digital |
-| **ACNS Guideline 5** (Kuratani et al., 2016) | Requisitos técnicos mínimos para **EEG pediátrico** (inclui neonatos) |
-| **ACNS Guideline 6** (Stecker et al., 2016) | Morte encefálica: requisitos técnicos |
-| **ACNS Guideline 7** (Tatum et al., 2016) | **Laudo de EEG**: dados clínicos, técnica, descrição, impressão, correlação clínica |
-| **ACNS Critical Care EEG Terminology 2021** (Hirsch et al., 2021) | Terminologia de UTI (LPDs, GPDs, LRDA, IIC, crises eletrográficas) |
-| **ACNS neonatal** (Tsuchida et al., 2013; Shellhaas et al., 2011) | Terminologia e indicações de cEEG neonatal |
-| **IFCN array** (Seeck et al., 2017) | 25 eletrodos (cadeia temporal inferior) |
-| **IFCN glossário 2017** (Kane et al., 2017) | Glossário de termos e formato do laudo (SCORE) |
-| **IFCN/ILAE 2023** (Peltola et al., 2023) | Padrões mínimos de EEG de rotina e de sono |
+| **ACNS Guideline 1** ([Sinha et al., 2016](https://doi.org/10.1097/WNP.0000000000000308)) | Requisitos técnicos mínimos: ≥ 16 canais (recomendado ≥ 21 + ECG), 10-20 completo, impedâncias 100 Ω–5 kΩ, amostragem ≥ 200 Hz (recomendado ≥ 256), resolução ≥ 0,5 µV, ruído < 1,5 µV p-p, calibração, ≥ 20 min de registro, ativações |
+| **ACNS Guideline 2** ([Acharya et al., 2016](https://doi.org/10.1097/WNP.0000000000000316)) | Nomenclatura 10-10 (T7/T8/P7/P8) |
+| **ACNS Guideline 3** ([Acharya et al., 2016](https://doi.org/10.1097/WNP.0000000000000317)) | Montagens padrão (LB, TB, referencial) |
+| **ACNS Guideline 4** ([Halford et al., 2016](https://doi.org/10.1097/WNP.0000000000000318)) | Gravação e revisão de EEG digital |
+| **ACNS Guideline 5** ([Kuratani et al., 2016](https://doi.org/10.1097/WNP.0000000000000321)) | Requisitos técnicos mínimos para **EEG pediátrico** (inclui neonatos) |
+| **ACNS Guideline 6** ([Stecker et al., 2016](https://doi.org/10.1097/WNP.0000000000000322)) | Morte encefálica: requisitos técnicos |
+| **ACNS Guideline 7** ([Tatum et al., 2016](https://doi.org/10.1097/WNP.0000000000000319)) | **Laudo de EEG**: dados clínicos, técnica, descrição, impressão, correlação clínica |
+| **ACNS Critical Care EEG Terminology 2021** ([Hirsch et al., 2021](https://doi.org/10.1097/WNP.0000000000000806)) | Terminologia de UTI (LPDs, GPDs, LRDA, IIC, crises eletrográficas) |
+| **ACNS neonatal** ([Tsuchida et al., 2013](https://doi.org/10.1097/WNP.0b013e3182872b24); Shellhaas et al., 2011) | Terminologia e indicações de cEEG neonatal |
+| **IFCN array** ([Seeck et al., 2017](https://doi.org/10.1016/j.clinph.2017.06.254)) | 25 eletrodos (cadeia temporal inferior) |
+| **IFCN glossário 2017** ([Kane et al., 2017](https://doi.org/10.1016/j.cnp.2017.07.002)) | Glossário de termos e formato do laudo (SCORE) |
+| **IFCN/ILAE 2023** ([Peltola et al., 2023](https://doi.org/10.1111/epi.17448)) | Padrões mínimos de EEG de rotina e de sono |
 | **AASM Scoring Manual v3** (2023) | Estagiamento do sono, eventos respiratórios, movimentos |
-| **cEEG em UTI** (Herman et al., 2015) | Indicações de EEG contínuo em adultos e crianças criticamente enfermos |
+| **cEEG em UTI** ([Herman et al., 2015](https://doi.org/10.1097/WNP.0000000000000166)) | Indicações de EEG contínuo em adultos e crianças criticamente enfermos |
 | **Resolução CFM 2.173/2017** | Critérios de morte encefálica no Brasil (EEG como exame complementar) |
 
 !!! note "Versões vigentes"
@@ -36,7 +36,7 @@ flowchart TD
     D --> E["5. Correlação clínica<br/>significado em relação à pergunta clínica"]
 ```
 
-**SCORE** (*Standardized Computer-based Organized Reporting of EEG*): sistema de laudo estruturado endossado pela IFCN e ILAE, que gera dados codificados para pesquisa e auditoria (Beniczky et al., 2017).
+**SCORE** (*Standardized Computer-based Organized Reporting of EEG*): sistema de laudo estruturado endossado pela IFCN e ILAE, que gera dados codificados para pesquisa e auditoria ([Beniczky et al., 2017](https://doi.org/10.1016/j.clinph.2017.07.418)).
 
 ### Exemplo de laudo (vigília, normal)
 

@@ -17,19 +17,18 @@ Os números mudam com o tempo. Obtenha os atuais com `EEGDash().count({})` e `EE
 ## Arquitetura
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Fontes["Repositórios BIDS"]
+      direction LR
       ON["OpenNeuro<br/>(S3: openneuro.org)"]
       NE["NEMAR<br/>(data.nemar.org / S3)"]
     end
-    ING["Ingestão<br/>lê sidecars BIDS, participants.tsv,<br/>calcula metadados"] --> DB["Banco de metadados<br/>(API REST: data.eegdash.org)"]
-    ON --> ING
-    NE --> ING
+    Fontes --> ING["Ingestão<br/>lê sidecars BIDS, participants.tsv,<br/>calcula metadados"]
+    ING --> DB["Banco de metadados<br/>(API REST: data.eegdash.org)"]
     U["Usuário: EEGDash().find(...)"] --> DB
     DB --> REC["Registros (dicts)<br/>dataset, subject, task, sfreq,<br/>nchans, ntimes, bids_relpath, storage..."]
     REC --> DS["EEGDashDataset<br/>(braindecode.BaseConcatDataset)"]
-    DS -- "download sob demanda (cache_dir)" --> ON
-    DS -- "" --> NE
+    DS -. "download sob demanda (cache_dir)" .-> Fontes
     DS --> BD["Braindecode: preprocess,<br/>create_windows_*, modelos"]
     DS --> MNE["MNE: raw = ds.datasets[i].raw"]
 ```

@@ -66,9 +66,9 @@ print(confusion_matrix(y_te, y_pred))
 ```
 
 ??? example "Resultado obtido (treino em 1 paciente, teste em outro)"
-    Acurácia balanceada **0,59**, kappa **0,50**. Desempenho por estágio (F1): W 0,64 · N1 0,16 · N2 0,81 · N3 0,85 · REM 0,27. Com **um único paciente** de treino e só 2 canais, o modelo acerta N2/N3, mas confunde **N1 e REM** (ambos de baixa voltagem e frequência mista; o REM é definido sobretudo por EOG e EMG, que não usamos). Com mais pacientes, mais canais (EOG, EMG) e contexto temporal (épocas vizinhas), o desempenho sobe bastante (Vallat & Walker, 2021).
+    Acurácia balanceada **0,59**, kappa **0,50**. Desempenho por estágio (F1): W 0,64 · N1 0,16 · N2 0,81 · N3 0,85 · REM 0,27. Com **um único paciente** de treino e só 2 canais, o modelo acerta N2/N3, mas confunde **N1 e REM** (ambos de baixa voltagem e frequência mista; o REM é definido sobretudo por EOG e EMG, que não usamos). Com mais pacientes, mais canais (EOG, EMG) e contexto temporal (épocas vizinhas), o desempenho sobe bastante ([Vallat & Walker, 2021](https://doi.org/10.7554/eLife.70092)).
 
-O **kappa** entre especialistas humanos no estagiamento é ~0,76 (Rosenberg & Van Hout, 2013). O **N1** é o estágio com pior concordância (humana e automática).
+O **kappa** entre especialistas humanos no estagiamento é ~0,76 ([Rosenberg & Van Hout, 2013](https://doi.org/10.5664/jcsm.2350)). O **N1** é o estágio com pior concordância (humana e automática).
 
 ### A3. Hipnograma verdadeiro × previsto
 
@@ -99,7 +99,7 @@ splits = win.split("subject")      # divida por sujeito (ex.: 15 treino, 5 teste
 model = SleepStagerChambon2018(n_chans=2, sfreq=100, n_outputs=5)
 ```
 
-Modelos sequenciais (USleep, AttnSleep, DeepSleepNet) que olham várias épocas vizinhas chegam a kappa ~0,75–0,80 em bases grandes (Perslev et al., 2021).
+Modelos sequenciais (USleep, AttnSleep, DeepSleepNet) que olham várias épocas vizinhas chegam a kappa ~0,75–0,80 em bases grandes ([Perslev et al., 2021](https://doi.org/10.1038/s41746-021-00440-5)).
 
 ## B. Tendências de EEG contínuo (estilo UTI)
 

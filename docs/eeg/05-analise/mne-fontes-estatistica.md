@@ -77,7 +77,7 @@ coh = con[0].get_data(output="dense")[:, :, 0]      # matriz (n_ch, n_ch)
 | Correlação de envelope (`envelope_correlation`, `orthogonalize="pairwise"`) | Correlação dos envelopes ortogonalizados | Não (com ortogonalização) | Redes de repouso |
 
 !!! warning "Condução de volume"
-    No escalpo, medidas sensíveis a lag zero (coerência, PLV) refletem em grande parte **fontes comuns** vistas por vários eletrodos. Prefira wPLI/imCoh/envelopes ortogonalizados, conectividade em **espaço de fontes** ou CSD, e compare com dados substitutos (*surrogates*). Veja Bastos & Schoffelen (2016).
+    No escalpo, medidas sensíveis a lag zero (coerência, PLV) refletem em grande parte **fontes comuns** vistas por vários eletrodos. Prefira wPLI/imCoh/envelopes ortogonalizados, conectividade em **espaço de fontes** ou CSD, e compare com dados substitutos (*surrogates*). Veja [Bastos & Schoffelen (2016)](https://doi.org/10.3389/fnsys.2015.00175).
 
 ## Estatística (`mne.stats`)
 
@@ -97,7 +97,12 @@ coh = con[0].get_data(output="dense")[:, :, 0]      # matriz (n_ch, n_ch)
 | `linear_regression_raw(raw, events, ...)` | rERP: deconvolução de respostas sobrepostas |
 | `bootstrap_confidence_interval(arr)` | IC por bootstrap |
 
-`threshold=dict(start=0, step=0.2)` ativa o **TFCE**. Interpretação correta: o teste de cluster controla o erro do tipo I para a hipótese "**há** diferença", mas **não** localiza com precisão o início ou a extensão do efeito (Sassenhagen & Draschkow, 2019). Veja [Trilha 10](trilha/10-estatistica.md).
+`threshold=dict(start=0, step=0.2)` ativa o **TFCE**. Interpretação correta: o teste de cluster controla o erro do tipo I para a hipótese "**há** diferença", mas **não** localiza com precisão o início ou a extensão do efeito ([Sassenhagen & Draschkow, 2019](https://doi.org/10.1111/psyp.13335)). Veja [Trilha 10](trilha/10-estatistica.md).
+
+![Teste de permutação por clusters](../assets/figuras/cluster_permutacao.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Dados simulados de 20 sujeitos com um efeito real centrado em 400 ms, testados com `mne.stats.permutation_cluster_1samp_test`. (A) Calcula-se t em cada ponto; pontos vizinhos acima do limiar de formação (|t| > 2,09) formam clusters, e a soma dos t de cada um é a sua massa. (B) Trocando aleatoriamente o sinal da diferença de cada sujeito 2000 vezes, obtém-se a distribuição nula da maior massa. O cluster real (massa 127) excede todas as permutações (p = 0,0005); os outros, pequenos, não são significativos. O teste diz que **há** efeito, não onde exatamente ele começa ou termina.
+///
 
 ## Decodificação (`mne.decoding`)
 
@@ -109,9 +114,9 @@ coh = con[0].get_data(output="dense")[:, :, 0]      # matriz (n_ch, n_ch)
 | `Vectorizer()` | Achata (canais × tempo) para o scikit-learn |
 | `Scaler(info, scalings="mean")` | Padroniza por canal |
 | `SlidingEstimator(clf, scoring="roc_auc")` | Decodificação ponto a ponto no tempo |
-| `GeneralizingEstimator(clf)` | Generalização temporal (treina em t, testa em t′) (King & Dehaene, 2014) |
+| `GeneralizingEstimator(clf)` | Generalização temporal (treina em t, testa em t′) ([King & Dehaene, 2014](https://doi.org/10.1016/j.tics.2014.01.002)) |
 | `cross_val_multiscore(est, X, y, cv)` | Validação cruzada para estimadores com saída multidimensional |
-| `LinearModel` + `get_coef(..., "patterns_", inverse_transform=True)` | **Padrões** interpretáveis (Haufe et al., 2014) |
+| `LinearModel` + `get_coef(..., "patterns_", inverse_transform=True)` | **Padrões** interpretáveis ([Haufe et al., 2014](https://doi.org/10.1016/j.neuroimage.2013.10.067)) |
 | `PSDEstimator`, `FilterEstimator`, `TemporalFilter`, `TimeFrequency` | Transformadores de pré-processamento em pipelines |
 | `ReceptiveField`, `TimeDelayingRidge` | Funções de resposta temporal (TRF) |
 

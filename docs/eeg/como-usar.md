@@ -9,7 +9,7 @@ O guia foi escrito para ser **consultado**, não necessariamente lido de ponta a
     1. [A origem do sinal EEG](01-neurociencia/origem-do-sinal.md): o que o EEG realmente mede, e o que ele **não** mede.
     2. [Faixas de frequência](01-neurociencia/faixas-de-frequencia.md) e [Variantes normais](01-neurociencia/variantes-normais.md).
     3. [Montagens e referências](02-aquisicao/montagens.md) e [Artefatos](02-aquisicao/artefatos.md).
-    4. [Leitura visual clínica](04-visualizacao/leitura-clinica.md) e [Visualizador no navegador](04-visualizacao/visualizador-web.md).
+    4. [Leitura visual clínica](04-visualizacao/leitura-clinica.md) e [Visualizador no navegador](../ferramentas/visualizador-de-eeg.md).
     5. [Trilha de aprendizado](05-analise/trilha/index.md), etapas 01 → 06 e depois a [13 · Casos clínicos](05-analise/trilha/13-casos-clinicos.md).
     6. Temas clínicos específicos: [Epilepsia](01-neurociencia/epilepsia.md), [Desordens neurológicas](01-neurociencia/desordens-neurologicas.md), [Neurodivergências](01-neurociencia/neurodivergencias.md), [Transtornos psiquiátricos](01-neurociencia/transtornos-psiquiatricos.md), [Fármacos](01-neurociencia/farmacos.md).
 

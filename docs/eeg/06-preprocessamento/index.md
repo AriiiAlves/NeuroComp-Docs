@@ -4,7 +4,7 @@
     Pré-processar é transformar o registro bruto em dados **adequados à pergunta**, removendo ou atenuando o que não é cerebral **sem distorcer** o que é. Etapas típicas: **(1)** importar e organizar (BIDS, montagem, tipos de canal); **(2)** **filtrar** (passa-alta para deriva, passa-baixa e ruído de linha); **(3)** detectar e marcar **canais ruins**; **(4)** **re-referenciar**; **(5)** **ICA** para artefatos oculares, cardíacos e musculares; **(6)** **interpolar** canais ruins; **(7)** **epocar** e **rejeitar/reparar** epochs; **(8)** controle de qualidade e documentação. A biblioteca principal é o **MNE-Python**, complementado por **PyPREP** (canais ruins, PREP), **MNE-ICALabel** (classificação de componentes), **autoreject** (rejeição/reparo de epochs), **meegkit** (ZapLine) e o **MNE-BIDS-Pipeline** (pipeline completo configurável).
 
 !!! tip "Princípio geral"
-    *"EEG is better left alone"* (Delorme, 2023): em grandes bases de ERP, pipelines **mínimos** (filtro passa-alta + referência + rejeição grosseira) frequentemente igualam ou superam pipelines agressivos. Cada etapa deve ter **justificativa** e ser **verificada visualmente**. Pré-processamento excessivo remove sinal e pode criar efeitos espúrios.
+    *"EEG is better left alone"* ([Delorme, 2023](https://doi.org/10.1038/s41598-023-27528-0)): em grandes bases de ERP, pipelines **mínimos** (filtro passa-alta + referência + rejeição grosseira) frequentemente igualam ou superam pipelines agressivos. Cada etapa deve ter **justificativa** e ser **verificada visualmente**. Pré-processamento excessivo remove sinal e pode criar efeitos espúrios.
 
 ## Pipeline recomendado
 
@@ -24,7 +24,7 @@ flowchart TD
     L --> M["Derivados BIDS"]
 ```
 
-A ordem de algumas etapas é debatida (por exemplo, interpolar antes ou depois da ICA, e o momento da referência média). O essencial é **ser consistente, documentar e relatar** (Pernet et al., 2020).
+A ordem de algumas etapas é debatida (por exemplo, interpolar antes ou depois da ICA, e o momento da referência média). O essencial é **ser consistente, documentar e relatar** ([Pernet et al., 2020](https://doi.org/10.1038/s41593-020-00709-0)).
 
 ## Páginas desta seção
 

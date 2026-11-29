@@ -15,7 +15,7 @@ A idade relevante é a **idade pós-menstrual (IPM)** = idade gestacional + idad
 | 36–40 semanas (termo) | **Contínuo** no sono ativo e na vigília; **traçado alternante** (TA) no sono quieto | *Encoches frontales*, delta frontal rítmico, ondas agudas temporais esparsas (normais) |
 | 40–46 semanas | TA dá lugar a delta contínuo no sono quieto | *Delta brushes* desaparecem |
 
-**Anormalidades neonatais importantes:** padrão **surto-supressão** (encefalopatia hipóxico-isquêmica grave, encefalopatias epilépticas precoces), **baixa voltagem difusa** (< 5–10 µV), excesso de ondas agudas para a IPM, assimetrias persistentes, ausência de ciclos de sono e **crises eletrográficas**, que são frequentemente **sem manifestação clínica** e exigem monitoramento contínuo (cEEG ou aEEG) (Shellhaas et al., 2011; Tsuchida et al., 2013).
+**Anormalidades neonatais importantes:** padrão **surto-supressão** (encefalopatia hipóxico-isquêmica grave, encefalopatias epilépticas precoces), **baixa voltagem difusa** (< 5–10 µV), excesso de ondas agudas para a IPM, assimetrias persistentes, ausência de ciclos de sono e **crises eletrográficas**, que são frequentemente **sem manifestação clínica** e exigem monitoramento contínuo (cEEG ou aEEG) ([Shellhaas et al., 2011](https://doi.org/10.1097/WNP.0b013e31823e96d7); [Tsuchida et al., 2013](https://doi.org/10.1097/WNP.0b013e3182872b24)).
 
 ### aEEG (EEG de amplitude integrada)
 
@@ -31,16 +31,21 @@ Registro de 1–2 canais, **comprimido no tempo** (6 cm/h), retificado e filtrad
 | 5–8 anos | 8–9 Hz | Ondas lentas posteriores da juventude; resposta exuberante à hiperventilação |
 | 10–15 anos | ~10 Hz (níveis adultos) | Redução progressiva de teta e delta |
 
-Valores de referência e glossário pediátrico: Eisermann et al. (2013); Marshall et al. (2002).
+Valores de referência e glossário pediátrico: [Eisermann et al. (2013)](https://doi.org/10.1016/j.neucli.2012.09.091); [Marshall et al. (2002)](https://doi.org/10.1016/S1388-2457(02)00163-3).
+
+![Maturação do ritmo posterior dominante](../assets/figuras/maturacao_pdr.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** (A) Frequência do ritmo posterior dominante (PDR, vigília, olhos fechados) por idade, com as faixas da tabela acima e a queda de ~0,5–1 Hz entre 20 e 80 anos. A faixa vermelha marca o que é anormal depois dos 3 anos: PDR abaixo de 8 Hz, que no idoso sugere demência, encefalopatia ou efeito de fármacos, e não envelhecimento normal. (B) Traçados sintéticos com as frequências típicas de cada idade.
+///
 
 **Particularidades pediátricas que NÃO são patológicas:** amplitudes altas (até 100–150 µV); ondas do vértex agudas e amplas no sono (confundem-se com espículas); **hipersincronia hipnagógica**; ondas lentas posteriores da juventude; *build-up* intenso na hiperventilação; POSTS.
 
 ## Adolescência
 
-- **Queda de ~60 % na potência delta do sono (SWA) entre 11 e 17 anos**, paralela ao afinamento cortical e à poda sináptica (Feinberg & Campbell, 2010).
+- **Queda de ~60 % na potência delta do sono (SWA) entre 11 e 17 anos**, paralela ao afinamento cortical e à poda sináptica ([Feinberg & Campbell, 2010](https://doi.org/10.1016/j.bandc.2009.09.008)).
 - Aumento da IAF até ~20 anos.
 - Ganho de coerência de longa distância e de componentes de ERP associados ao controle executivo (P3, ERN).
-- O expoente aperiódico diminui (espectro mais plano) do nascimento à idade adulta (Schaworonkow & Voytek, 2021).
+- O expoente aperiódico diminui (espectro mais plano) do nascimento à idade adulta ([Schaworonkow & Voytek, 2021](https://doi.org/10.1016/j.dcn.2020.100895)).
 
 ## Adulto
 
@@ -54,7 +59,7 @@ Veja [Faixas de frequência](faixas-de-frequencia.md) para os valores normais do
 | Amplitude do alfa | ↓ |
 | Potência beta | ↑ discreto |
 | Teta temporal intermitente | Pode aparecer (esquerda > direita), sem significado patológico se escasso |
-| Expoente aperiódico | ↓ (espectro mais plano, "mais ruído neural") (Voytek et al., 2015) |
+| Expoente aperiódico | ↓ (espectro mais plano, "mais ruído neural") ([Voytek et al., 2015](https://doi.org/10.1523/JNEUROSCI.2332-14.2015)) |
 | Sono | ↓ N3 e SWA, ↓ fusos, ↑ despertares, fragmentação, avanço de fase |
 | ERPs | ↑ latência de P300 (~1–2 ms/ano), ↓ amplitude; componentes mais frontais |
 

@@ -62,7 +62,7 @@ print("Limiares por canal (µV), 5 primeiros:", {k: round(v * 1e6) for k, v in l
 log.plot("horizontal")            # mapa: canais interpolados (azul) e epochs rejeitadas (vermelho)
 ```
 
-Como funciona (Jas et al., 2017): **(a)** para cada canal, escolhe o limiar pico a pico que minimiza o erro entre dados de validação e a mediana do treino (validação cruzada); **(b)** em cada epoch, canais acima do limiar são marcados; **(c)** se poucos canais estão ruins (≤ `n_interpolate`), eles são **interpolados** naquela epoch; se muitos (≥ `consensus`), a epoch é **rejeitada**. Os hiperparâmetros são escolhidos por validação cruzada.
+Como funciona ([Jas et al., 2017](https://doi.org/10.1016/j.neuroimage.2017.06.030)): **(a)** para cada canal, escolhe o limiar pico a pico que minimiza o erro entre dados de validação e a mediana do treino (validação cruzada); **(b)** em cada epoch, canais acima do limiar são marcados; **(c)** se poucos canais estão ruins (≤ `n_interpolate`), eles são **interpolados** naquela epoch; se muitos (≥ `consensus`), a epoch é **rejeitada**. Os hiperparâmetros são escolhidos por validação cruzada.
 
 ## 4. ASR (*Artifact Subspace Reconstruction*)
 
@@ -82,7 +82,7 @@ print(f"ASR alterou > 5 µV em {mudou.mean() * 100:.1f} % das amostras; "
 !!! warning "Posto dos dados"
     ASR (assim como ICA e covariâncias) exige dados de **posto completo**. Aplicado depois da referência média, o algoritmo pode falhar numericamente (no teste deste guia, a saída "explodiu"). Rode-o **antes** de re-referenciar ou remova um canal.
 
-ASR (Kothe & Makeig; Mullen et al., 2015): **(1)** encontra trechos "limpos" para calibração; **(2)** em janelas deslizantes, faz PCA e identifica componentes cuja variância excede `cutoff` × a da calibração; **(3)** reconstrói esses componentes a partir do resto. Cortes baixos (≤ 10) são agressivos. Chang et al. (2020) recomendam **20–30**.
+ASR (Kothe & Makeig; [Mullen et al., 2015](https://doi.org/10.1109/TBME.2015.2481482)): **(1)** encontra trechos "limpos" para calibração; **(2)** em janelas deslizantes, faz PCA e identifica componentes cuja variância excede `cutoff` × a da calibração; **(3)** reconstrói esses componentes a partir do resto. Cortes baixos (≤ 10) são agressivos. [Chang et al. (2020)](https://doi.org/10.1109/TBME.2019.2930186) recomendam **20–30**.
 
 ## 5. Correção por projeção (SSP) e regressão
 

@@ -81,7 +81,7 @@ plt.ylim(0, 30); plt.xlabel("min"); plt.ylabel("Hz"); plt.colorbar(label="dB")
 
 ## Erros mais comuns de interpretação
 
-1. **Superinterpretar** variantes benignas e transientes da sonolência como epileptiformes (Benbadis & Lin, 2008).
+1. **Superinterpretar** variantes benignas e transientes da sonolência como epileptiformes ([Benbadis & Lin, 2008](https://doi.org/10.1159/000115641)).
 2. Interpretar **artefatos** (ECG, EMG filtrado, eletrodo) como atividade cerebral.
 3. Ignorar o **estado** (sonolência × vigília) e a **idade**.
 4. Ignorar **fármacos** (beta difuso por benzodiazepínicos).

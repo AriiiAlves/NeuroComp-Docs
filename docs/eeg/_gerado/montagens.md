@@ -4,9 +4,9 @@
 *Gerado com MNE-Python 1.13.2. 34 montagens embutidas disponíveis.*
 
 
-### Sistemas internacionais (10-20 / 10-10 / 10-05) — posições padrão
+<p class="nc-grupo">Sistemas internacionais (10-20 / 10-10 / 10-05) — posições padrão</p>
 
-#### `standard_1020` {#mont-standard-1020}
+### standard_1020 {#mont-standard-1020}
 
 **94 eletrodos** — alias/legado aceito por `make_standard_montage`
 
@@ -16,7 +16,7 @@
 montage = mne.channels.make_standard_montage("standard_1020")
 ```
 
-#### `standard_1005` {#mont-standard-1005}
+### standard_1005 {#mont-standard-1005}
 
 **343 eletrodos** — alias/legado aceito por `make_standard_montage`
 
@@ -26,7 +26,7 @@ montage = mne.channels.make_standard_montage("standard_1020")
 montage = mne.channels.make_standard_montage("standard_1005")
 ```
 
-#### `fsaverage_1020` {#mont-fsaverage-1020}
+### fsaverage_1020 {#mont-fsaverage-1020}
 
 **21 eletrodos** — Electrodes are named according to the international 10-20 system and positioned on the fsaverage head model (21+3 locations)
 
@@ -39,7 +39,7 @@ montage = mne.channels.make_standard_montage("standard_1005")
 montage = mne.channels.make_standard_montage("fsaverage_1020")
 ```
 
-#### `fsaverage_1010` {#mont-fsaverage-1010}
+### fsaverage_1010 {#mont-fsaverage-1010}
 
 **70 eletrodos** — Electrodes are named according to the international 10-10 system and positioned on the fsaverage head model (70+3 locations)
 
@@ -52,7 +52,7 @@ montage = mne.channels.make_standard_montage("fsaverage_1020")
 montage = mne.channels.make_standard_montage("fsaverage_1010")
 ```
 
-#### `fsaverage_1005` {#mont-fsaverage-1005}
+### fsaverage_1005 {#mont-fsaverage-1005}
 
 **335 eletrodos** — Electrodes are named according to the international 10-05 system and positioned on the fsaverage head model (335+3 locations)
 
@@ -65,7 +65,7 @@ montage = mne.channels.make_standard_montage("fsaverage_1010")
 montage = mne.channels.make_standard_montage("fsaverage_1005")
 ```
 
-#### `spherical_1020` {#mont-spherical-1020}
+### spherical_1020 {#mont-spherical-1020}
 
 **21 eletrodos** — 10–20 electrode names and locations using a spherical head model (21+3 locations)
 
@@ -78,7 +78,7 @@ montage = mne.channels.make_standard_montage("fsaverage_1005")
 montage = mne.channels.make_standard_montage("spherical_1020")
 ```
 
-#### `spherical_1010` {#mont-spherical-1010}
+### spherical_1010 {#mont-spherical-1010}
 
 **70 eletrodos** — 10–10 electrode names and locations using a spherical head model (70+3 locations)
 
@@ -91,7 +91,7 @@ montage = mne.channels.make_standard_montage("spherical_1020")
 montage = mne.channels.make_standard_montage("spherical_1010")
 ```
 
-#### `spherical_1005` {#mont-spherical-1005}
+### spherical_1005 {#mont-spherical-1005}
 
 **344 eletrodos** — 10–05 electrode names and locations using a spherical head model (344+3 locations)
 
@@ -105,9 +105,9 @@ montage = mne.channels.make_standard_montage("spherical_1005")
 ```
 
 
-### Variantes de nomenclatura no modelo Colin27
+<p class="nc-grupo">Variantes de nomenclatura no modelo Colin27</p>
 
-#### `colin27_1020` {#mont-colin27-1020}
+### colin27_1020 {#mont-colin27-1020}
 
 **94 eletrodos** — Electrodes are named according to the international extended 10-20 system and positioned on the Colin27 head model (94+3 locations)
 
@@ -120,7 +120,7 @@ montage = mne.channels.make_standard_montage("spherical_1005")
 montage = mne.channels.make_standard_montage("colin27_1020")
 ```
 
-#### `colin27_1005` {#mont-colin27-1005}
+### colin27_1005 {#mont-colin27-1005}
 
 **343 eletrodos** — Electrodes are named according to the international 10-05 system and positioned on the Colin27 head model (343+3 locations)
 
@@ -133,7 +133,7 @@ montage = mne.channels.make_standard_montage("colin27_1020")
 montage = mne.channels.make_standard_montage("colin27_1005")
 ```
 
-#### `colin27_alphabetic` {#mont-colin27-alphabetic}
+### colin27_alphabetic {#mont-colin27-alphabetic}
 
 **65 eletrodos** — Electrodes are named with LETTER-NUMBER combinations (A1, B2, F4, …) and positioned on the Colin27 head model (65+3 locations)
 
@@ -146,7 +146,7 @@ montage = mne.channels.make_standard_montage("colin27_1005")
 montage = mne.channels.make_standard_montage("colin27_alphabetic")
 ```
 
-#### `colin27_postfixed` {#mont-colin27-postfixed}
+### colin27_postfixed {#mont-colin27-postfixed}
 
 **100 eletrodos** — Electrodes are named according to the international extended 10-20 system using postfixes for intermediate positions and positioned on the Colin27 head model (100+3 locations)
 
@@ -159,7 +159,7 @@ montage = mne.channels.make_standard_montage("colin27_alphabetic")
 montage = mne.channels.make_standard_montage("colin27_postfixed")
 ```
 
-#### `colin27_prefixed` {#mont-colin27-prefixed}
+### colin27_prefixed {#mont-colin27-prefixed}
 
 **74 eletrodos** — Electrodes are named according to the international extended 10-20 system using prefixes for intermediate positions and positioned on the Colin27 head model (74+3 locations)
 
@@ -172,7 +172,7 @@ montage = mne.channels.make_standard_montage("colin27_postfixed")
 montage = mne.channels.make_standard_montage("colin27_prefixed")
 ```
 
-#### `colin27_primed` {#mont-colin27-primed}
+### colin27_primed {#mont-colin27-primed}
 
 **100 eletrodos** — Electrodes are named according to the international extended 10-20 system using prime marks (' and '') for intermediate positions and positioned on the Colin27 head model (100+3 locations)
 
@@ -185,7 +185,7 @@ montage = mne.channels.make_standard_montage("colin27_prefixed")
 montage = mne.channels.make_standard_montage("colin27_primed")
 ```
 
-#### `standard_alphabetic` {#mont-standard-alphabetic}
+### standard_alphabetic {#mont-standard-alphabetic}
 
 **65 eletrodos** — alias/legado aceito por `make_standard_montage`
 
@@ -195,7 +195,7 @@ montage = mne.channels.make_standard_montage("colin27_primed")
 montage = mne.channels.make_standard_montage("standard_alphabetic")
 ```
 
-#### `standard_postfixed` {#mont-standard-postfixed}
+### standard_postfixed {#mont-standard-postfixed}
 
 **100 eletrodos** — alias/legado aceito por `make_standard_montage`
 
@@ -205,7 +205,7 @@ montage = mne.channels.make_standard_montage("standard_alphabetic")
 montage = mne.channels.make_standard_montage("standard_postfixed")
 ```
 
-#### `standard_prefixed` {#mont-standard-prefixed}
+### standard_prefixed {#mont-standard-prefixed}
 
 **74 eletrodos** — alias/legado aceito por `make_standard_montage`
 
@@ -215,7 +215,7 @@ montage = mne.channels.make_standard_montage("standard_postfixed")
 montage = mne.channels.make_standard_montage("standard_prefixed")
 ```
 
-#### `standard_primed` {#mont-standard-primed}
+### standard_primed {#mont-standard-primed}
 
 **100 eletrodos** — alias/legado aceito por `make_standard_montage`
 
@@ -226,9 +226,9 @@ montage = mne.channels.make_standard_montage("standard_primed")
 ```
 
 
-### BioSemi (ActiveTwo) — nomenclatura alfanumérica A1…H32
+<p class="nc-grupo">BioSemi (ActiveTwo) — nomenclatura alfanumérica A1…H32</p>
 
-#### `biosemi16` {#mont-biosemi16}
+### biosemi16 {#mont-biosemi16}
 
 **16 eletrodos** — BioSemi cap with 16 electrodes (16+3 locations)
 
@@ -241,7 +241,7 @@ montage = mne.channels.make_standard_montage("standard_primed")
 montage = mne.channels.make_standard_montage("biosemi16")
 ```
 
-#### `biosemi32` {#mont-biosemi32}
+### biosemi32 {#mont-biosemi32}
 
 **32 eletrodos** — BioSemi cap with 32 electrodes (32+3 locations)
 
@@ -254,7 +254,7 @@ montage = mne.channels.make_standard_montage("biosemi16")
 montage = mne.channels.make_standard_montage("biosemi32")
 ```
 
-#### `biosemi64` {#mont-biosemi64}
+### biosemi64 {#mont-biosemi64}
 
 **64 eletrodos** — BioSemi cap with 64 electrodes (64+3 locations)
 
@@ -267,7 +267,7 @@ montage = mne.channels.make_standard_montage("biosemi32")
 montage = mne.channels.make_standard_montage("biosemi64")
 ```
 
-#### `biosemi128` {#mont-biosemi128}
+### biosemi128 {#mont-biosemi128}
 
 **128 eletrodos** — BioSemi cap with 128 electrodes (128+3 locations)
 
@@ -280,7 +280,7 @@ montage = mne.channels.make_standard_montage("biosemi64")
 montage = mne.channels.make_standard_montage("biosemi128")
 ```
 
-#### `biosemi160` {#mont-biosemi160}
+### biosemi160 {#mont-biosemi160}
 
 **160 eletrodos** — BioSemi cap with 160 electrodes (160+3 locations)
 
@@ -293,7 +293,7 @@ montage = mne.channels.make_standard_montage("biosemi128")
 montage = mne.channels.make_standard_montage("biosemi160")
 ```
 
-#### `biosemi256` {#mont-biosemi256}
+### biosemi256 {#mont-biosemi256}
 
 **256 eletrodos** — BioSemi cap with 256 electrodes (256+3 locations)
 
@@ -307,9 +307,9 @@ montage = mne.channels.make_standard_montage("biosemi256")
 ```
 
 
-### EGI / Magstim — Geodesic Sensor Net (HydroCel)
+<p class="nc-grupo">EGI / Magstim — Geodesic Sensor Net (HydroCel)</p>
 
-#### `GSN-HydroCel-32` {#mont-gsn-hydrocel-32}
+### GSN-HydroCel-32 {#mont-gsn-hydrocel-32}
 
 **33 eletrodos** — HydroCel Geodesic Sensor Net and Cz (33+3 locations)
 
@@ -322,7 +322,7 @@ montage = mne.channels.make_standard_montage("biosemi256")
 montage = mne.channels.make_standard_montage("GSN-HydroCel-32")
 ```
 
-#### `GSN-HydroCel-64_1.0` {#mont-gsn-hydrocel-64-1-0}
+### GSN-HydroCel-64_1.0 {#mont-gsn-hydrocel-64-1-0}
 
 **64 eletrodos** — HydroCel Geodesic Sensor Net (64+3 locations)
 
@@ -335,7 +335,7 @@ montage = mne.channels.make_standard_montage("GSN-HydroCel-32")
 montage = mne.channels.make_standard_montage("GSN-HydroCel-64_1.0")
 ```
 
-#### `GSN-HydroCel-65_1.0` {#mont-gsn-hydrocel-65-1-0}
+### GSN-HydroCel-65_1.0 {#mont-gsn-hydrocel-65-1-0}
 
 **65 eletrodos** — HydroCel Geodesic Sensor Net and Cz (65+3 locations)
 
@@ -348,7 +348,7 @@ montage = mne.channels.make_standard_montage("GSN-HydroCel-64_1.0")
 montage = mne.channels.make_standard_montage("GSN-HydroCel-65_1.0")
 ```
 
-#### `GSN-HydroCel-128` {#mont-gsn-hydrocel-128}
+### GSN-HydroCel-128 {#mont-gsn-hydrocel-128}
 
 **128 eletrodos** — HydroCel Geodesic Sensor Net (128+3 locations)
 
@@ -361,7 +361,7 @@ montage = mne.channels.make_standard_montage("GSN-HydroCel-65_1.0")
 montage = mne.channels.make_standard_montage("GSN-HydroCel-128")
 ```
 
-#### `GSN-HydroCel-129` {#mont-gsn-hydrocel-129}
+### GSN-HydroCel-129 {#mont-gsn-hydrocel-129}
 
 **129 eletrodos** — HydroCel Geodesic Sensor Net and Cz (129+3 locations)
 
@@ -374,7 +374,7 @@ montage = mne.channels.make_standard_montage("GSN-HydroCel-128")
 montage = mne.channels.make_standard_montage("GSN-HydroCel-129")
 ```
 
-#### `GSN-HydroCel-256` {#mont-gsn-hydrocel-256}
+### GSN-HydroCel-256 {#mont-gsn-hydrocel-256}
 
 **256 eletrodos** — HydroCel Geodesic Sensor Net (256+3 locations)
 
@@ -387,7 +387,7 @@ montage = mne.channels.make_standard_montage("GSN-HydroCel-129")
 montage = mne.channels.make_standard_montage("GSN-HydroCel-256")
 ```
 
-#### `GSN-HydroCel-257` {#mont-gsn-hydrocel-257}
+### GSN-HydroCel-257 {#mont-gsn-hydrocel-257}
 
 **257 eletrodos** — HydroCel Geodesic Sensor Net and Cz (257+3 locations)
 
@@ -400,7 +400,7 @@ montage = mne.channels.make_standard_montage("GSN-HydroCel-256")
 montage = mne.channels.make_standard_montage("GSN-HydroCel-257")
 ```
 
-#### `EGI_256` {#mont-egi-256}
+### EGI_256 {#mont-egi-256}
 
 **256 eletrodos** — Geodesic Sensor Net (256+3 locations)
 
@@ -414,9 +414,9 @@ montage = mne.channels.make_standard_montage("EGI_256")
 ```
 
 
-### EasyCap
+<p class="nc-grupo">EasyCap</p>
 
-#### `easycap-M1` {#mont-easycap-m1}
+### easycap-M1 {#mont-easycap-m1}
 
 **74 eletrodos** — EasyCap with 10-05 electrode names (74+3 locations)
 
@@ -429,7 +429,7 @@ montage = mne.channels.make_standard_montage("EGI_256")
 montage = mne.channels.make_standard_montage("easycap-M1")
 ```
 
-#### `easycap-M10` {#mont-easycap-m10}
+### easycap-M10 {#mont-easycap-m10}
 
 **61 eletrodos** — EasyCap with numbered electrodes (61+3 locations)
 
@@ -442,7 +442,7 @@ montage = mne.channels.make_standard_montage("easycap-M1")
 montage = mne.channels.make_standard_montage("easycap-M10")
 ```
 
-#### `easycap-M43` {#mont-easycap-m43}
+### easycap-M43 {#mont-easycap-m43}
 
 **64 eletrodos** — EasyCap with numbered electrodes (64+3 locations)
 
@@ -456,9 +456,9 @@ montage = mne.channels.make_standard_montage("easycap-M43")
 ```
 
 
-### Brain Products
+<p class="nc-grupo">Brain Products</p>
 
-#### `brainproducts-RNP-BA-128` {#mont-brainproducts-rnp-ba-128}
+### brainproducts-RNP-BA-128 {#mont-brainproducts-rnp-ba-128}
 
 **130 eletrodos** — Brain Products with 10-10 electrode names (130+3 locations)
 
@@ -472,9 +472,9 @@ montage = mne.channels.make_standard_montage("brainproducts-RNP-BA-128")
 ```
 
 
-### Toucas institucionais (MGH)
+<p class="nc-grupo">Toucas institucionais (MGH)</p>
 
-#### `mgh60` {#mont-mgh60}
+### mgh60 {#mont-mgh60}
 
 **60 eletrodos** — The (older) 60-channel cap used at MGH (60+3 locations)
 
@@ -487,7 +487,7 @@ montage = mne.channels.make_standard_montage("brainproducts-RNP-BA-128")
 montage = mne.channels.make_standard_montage("mgh60")
 ```
 
-#### `mgh70` {#mont-mgh70}
+### mgh70 {#mont-mgh70}
 
 **70 eletrodos** — The (newer) 70-channel BrainVision cap used at MGH (70+3 locations)
 

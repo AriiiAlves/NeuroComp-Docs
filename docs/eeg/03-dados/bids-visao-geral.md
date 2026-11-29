@@ -1,14 +1,14 @@
 # BIDS: visão geral
 
 !!! abstract "Resumo"
-    O **BIDS** (*Brain Imaging Data Structure*) é um padrão comunitário que especifica **como organizar e descrever dados de neuroimagem e eletrofisiologia**: uma árvore de pastas previsível (`sub-<id>/ses-<id>/eeg/`), nomes de arquivo formados por **entidades chave-valor** (`sub-01_ses-1_task-rest_run-1_eeg.edf`) e **metadados legíveis** em JSON (dicionários) e TSV (tabelas). Criado para MRI (Gorgolewski et al., 2016), foi estendido para **EEG** (Pernet et al., 2019), MEG, iEEG, PET, NIRS, movimento e outros. Datasets BIDS podem ser validados automaticamente, lidos por qualquer ferramenta compatível (MNE-BIDS, EEGLAB, FieldTrip, Brainstorm) e compartilhados em repositórios como **OpenNeuro** e **NEMAR**.
+    O **BIDS** (*Brain Imaging Data Structure*) é um padrão comunitário que especifica **como organizar e descrever dados de neuroimagem e eletrofisiologia**: uma árvore de pastas previsível (`sub-<id>/ses-<id>/eeg/`), nomes de arquivo formados por **entidades chave-valor** (`sub-01_ses-1_task-rest_run-1_eeg.edf`) e **metadados legíveis** em JSON (dicionários) e TSV (tabelas). Criado para MRI ([Gorgolewski et al., 2016](https://doi.org/10.1038/sdata.2016.44)), foi estendido para **EEG** ([Pernet et al., 2019](https://doi.org/10.1038/s41597-019-0104-8)), MEG, iEEG, PET, NIRS, movimento e outros. Datasets BIDS podem ser validados automaticamente, lidos por qualquer ferramenta compatível (MNE-BIDS, EEGLAB, FieldTrip, Brainstorm) e compartilhados em repositórios como **OpenNeuro** e **NEMAR**.
 
 ## Por que usar BIDS
 
 - **Interoperabilidade**: o mesmo dataset funciona em MNE-Python, EEGLAB, FieldTrip, Brainstorm, pipelines automatizados (MNE-BIDS-Pipeline) e APIs de busca ([EEGDash](../07-datasets/eegdash.md)).
 - **Reprodutibilidade**: metadados completos (referência, filtros, equipamento, linha elétrica) ficam junto aos dados.
 - **Validação automática**: o `bids-validator` detecta erros de nomenclatura e metadados ausentes.
-- **FAIR**: *Findable, Accessible, Interoperable, Reusable* (Wilkinson et al., 2016).
+- **FAIR**: *Findable, Accessible, Interoperable, Reusable* ([Wilkinson et al., 2016](https://doi.org/10.1038/sdata.2016.18)).
 - **Exigência de repositórios** (OpenNeuro, NEMAR) e cada vez mais de agências de fomento e periódicos.
 
 ## Princípios fundamentais
@@ -49,6 +49,11 @@ sub-01/
 
 Regras (BIDS ≥ 1.10): para cada arquivo de dados, os metadados aplicáveis são os arquivos com as **mesmas entidades ou um subconjunto delas**, em pastas no caminho até a raiz. No máximo um arquivo aplicável por nível de diretório. JSONs se **combinam** (as chaves do nível mais baixo prevalecem); TSVs **não** se combinam (vale o mais próximo).
 
+![Princípio de herança do BIDS](../assets/figuras/heranca_bids.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Três sidecars JSON aplicáveis ao mesmo arquivo de dados, do mais geral (raiz) ao mais específico (sessão). As chaves se combinam e, quando se repetem, vale a do nível mais baixo: aqui, `SamplingFrequency` definido em `sub-01` sobrescreve o valor da raiz.
+///
+
 !!! tip "Use com moderação"
     A herança economiza duplicação, mas dificulta a leitura humana e algumas ferramentas. O MNE-BIDS grava um sidecar **por arquivo** (sem herança), o que é mais simples e seguro.
 
@@ -72,7 +77,7 @@ Regras (BIDS ≥ 1.10): para cada arquivo de dados, os metadados aplicáveis sã
 ## Versões e evolução
 
 - **BIDS 1.0** (2016): MRI.
-- **BEP006 → BIDS 1.2.0** (2019): **EEG** (Pernet et al., 2019); iEEG (Holdgraf et al., 2019).
+- **BEP006 → BIDS 1.2.0** (2019): **EEG** ([Pernet et al., 2019](https://doi.org/10.1038/s41597-019-0104-8)); iEEG ([Holdgraf et al., 2019](https://doi.org/10.1038/s41597-019-0105-7)).
 - **1.4–1.9**: HED integrado, BIDS URIs, NIRS, movimento, microscopia, PET.
 - **1.10–1.11** (2024–2025): herança reformulada, EMG, fisiologia e *eye tracking*.
 - **BEPs em andamento** relevantes a EEG: **BEP021** (derivados de eletrofisiologia: dados pré-processados, epochs, anotações), BEP032 (microeletrodos), modelos de análise.

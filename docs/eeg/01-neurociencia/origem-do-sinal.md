@@ -20,7 +20,7 @@ Quando uma sinapse excitatória no dendrito apical abre canais, cátions **entra
 
 ### Equações fundamentais (aproximação quasi-estática)
 
-Nas frequências do EEG (< 1 kHz), os efeitos indutivos, capacitivos e de propagação de onda são desprezíveis no tecido. Vale a **aproximação quasi-estática** das equações de Maxwell (Plonsey & Heppner, 1967; Hämäläinen et al., 1993):
+Nas frequências do EEG (< 1 kHz), os efeitos indutivos, capacitivos e de propagação de onda são desprezíveis no tecido. Vale a **aproximação quasi-estática** das equações de Maxwell ([Plonsey & Heppner, 1967](https://doi.org/10.1007/BF02476917); [Hämäläinen et al., 1993](https://doi.org/10.1103/RevModPhys.65.413)):
 
 \[
 \mathbf{J} = \mathbf{J}^p + \sigma\mathbf{E} = \mathbf{J}^p - \sigma\nabla V
@@ -44,7 +44,7 @@ O potencial decai com \(1/r^2\) (dipolo), mais devagar que o quadrupolo (\(1/r^3
 
 | Elemento | Momento de dipolo típico |
 |---|---|
-| Um neurônio piramidal (camada V) durante um EPSP | ~0,2–0,8 pA·m (Murakami & Okada, 2006) |
+| Um neurônio piramidal (camada V) durante um EPSP | ~0,2–0,8 pA·m ([Murakami & Okada, 2006](https://doi.org/10.1113/jphysiol.2006.105379)) |
 | Fonte de um ERP sensorial (ex.: N20 do SEP) | ~10–20 nA·m |
 | Espícula epileptiforme interictal | ~50–500 nA·m |
 | Densidade de momento cortical (atividade evocada) | ~0,1–1 nA·m/mm² |
@@ -64,9 +64,14 @@ flowchart LR
     E -- "Não" --> H["Invisível: estruturas profundas,<br/>assincronia, campo fechado"]
 ```
 
-- **Cooper et al. (1965)** compararam eletrodos corticais e de escalpo e estimaram que é preciso ~**6 cm²** de córtex síncrono para atividade rítmica visível.
-- **Tao et al. (2005)**, com registros simultâneos intracranianos e de escalpo, mostraram que **≥ 10 cm²** de córtex envolvido era necessário para a maioria das espículas interictais aparecer no escalpo. Espículas restritas a < 10 cm² raramente eram vistas.
+- **[Cooper et al. (1965)](https://doi.org/10.1016/0013-4694(65)90088-X)** compararam eletrodos corticais e de escalpo e estimaram que é preciso ~**6 cm²** de córtex síncrono para atividade rítmica visível.
+- **[Tao et al. (2005)](https://doi.org/10.1111/j.1528-1167.2005.11404.x)**, com registros simultâneos intracranianos e de escalpo, mostraram que **≥ 10 cm²** de córtex envolvido era necessário para a maioria das espículas interictais aparecer no escalpo. Espículas restritas a < 10 cm² raramente eram vistas.
 - Consequência clínica: **um EEG de escalpo normal não exclui epilepsia**. A sensibilidade de um EEG de rotina isolado para descargas epileptiformes é de ~30–50 % e sobe com EEG repetidos, privação de sono e registro prolongado.
+
+![Amplitude no escalpo em função da área de córtex síncrono](../assets/figuras/area_sincronia.svg){ .fig loading=lazy }
+/// caption
+**Figura 2.** Por que é preciso uma área grande de córtex síncrono. Modelo simplificado: uma lâmina circular de dipolos radiais num meio homogêneo, vista por um eletrodo de ECoG (~1 mm) e por um de escalpo (~15 mm). (A) O ECoG atinge quase o máximo com menos de 1 cm²; o escalpo cresce devagar e só passa de ~1/3 do máximo perto de 10 cm². (B) Para fontes pequenas, a atenuação entre ECoG e escalpo passa de 10×. O crânio, ausente deste modelo, espalha ainda mais o potencial e piora o quadro, o que é coerente com os limiares de 6–10 cm² medidos por [Cooper et al. (1965)](https://doi.org/10.1016/0013-4694(65)90088-X) e [Tao et al. (2005)](https://doi.org/10.1111/j.1528-1167.2005.11404.x).
+///
 
 ## Condução de volume: o papel da cabeça
 
@@ -80,13 +85,18 @@ flowchart LR
 | Substância cinzenta | 0,22–0,47 | 0,33 |
 | Substância branca | 0,08–0,22 (anisotrópica) | 0,14 |
 
-Razão cérebro/crânio entre **1:25 e 1:80** na literatura (Oostendorp et al., 2000; McCann et al., 2019). A incerteza nesse valor é uma das maiores fontes de erro na localização de fontes.
+Razão cérebro/crânio entre **1:25 e 1:80** na literatura ([Oostendorp et al., 2000](https://doi.org/10.1109/TBME.2000.880100); [McCann et al., 2019](https://doi.org/10.1007/s10548-019-00710-2)). A incerteza nesse valor é uma das maiores fontes de erro na localização de fontes.
+
+![Camadas da cabeça e espalhamento do potencial](../assets/figuras/conducao_volume.svg){ .fig loading=lazy }
+/// caption
+**Figura 3.** (A) Camadas da cabeça com as condutividades da tabela (espessuras ilustrativas). (B) Potencial no escalpo de um dipolo radial em meio homogêneo, para três profundidades: a 5 cm, o pico é 11 vezes menor que a 1,5 cm e a largura à meia altura sobe de 2,3 para 7,7 cm. É por isso que fontes profundas aparecem fracas e difusas, e eletrodos vizinhos registram sinais tão correlacionados.
+///
 
 ### Efeitos práticos
 
 1. **Atenuação** de ~10–20× entre ECoG e escalpo.
 2. **Espalhamento espacial** (*spatial smearing*): uma fonte pontual vira uma "mancha" de vários cm. Eletrodos adjacentes (2–3 cm) registram sinais **altamente correlacionados**.
-3. **Filtro espacial passa-baixa**: o EEG de escalpo raramente tem informação espacial independente além de ~64–128 canais (Srinivasan et al., 1998). Mesmo assim, a alta densidade melhora localização de fontes e interpolação.
+3. **Filtro espacial passa-baixa**: o EEG de escalpo raramente tem informação espacial independente além de ~64–128 canais ([Srinivasan et al., 1998](https://doi.org/10.3758/BF03209412)). Mesmo assim, a alta densidade melhora localização de fontes e interpolação.
 4. **Condução de volume ≠ conectividade**: dois eletrodos podem ter coerência alta apenas por "verem" a mesma fonte. Veja [Conectividade](../05-analise/trilha/08-conectividade.md).
 5. **Defeitos ósseos** (craniotomia, fraturas, fontanelas) produzem o **ritmo de brecha** (*breach rhythm*): atividade mais rápida e ampla sobre o defeito, que não deve ser confundida com patologia.
 
@@ -118,6 +128,11 @@ Estimar \(\mathbf{q}\) a partir de \(\mathbf{v}\). É **mal posto** (Helmholtz, 
 - **Beamformers** (LCMV, DICS): filtros espaciais adaptativos.
 - **Métodos esparsos / bayesianos** (MxNE, gamma-MAP, Champagne).
 
+![Dimensões do problema direto e inverso](../assets/figuras/problema_inverso.svg){ .fig loading=lazy }
+/// caption
+**Figura 4.** O problema em números típicos: 64 eletrodos medem a combinação linear de 5000 fontes corticais, cada uma com 3 orientações. O problema direto (das fontes para os eletrodos) tem solução única; o inverso tem 64 equações para 15 000 incógnitas e, portanto, infinitas soluções. Cada método inverso é uma forma diferente de escolher uma delas.
+///
+
 Veja a implementação prática em [Localização de fontes](../05-analise/trilha/09-fontes.md).
 
 ## O que o EEG capta e o que não capta
@@ -144,13 +159,23 @@ Veja a implementação prática em [Localização de fontes](../05-analise/trilh
 | fNIRS | Hemodinâmica cortical | ~0,1–1 s | ~1–3 cm | Não invasivo |
 | PET | Metabolismo / receptores | minutos | 4–5 mm | Radiação ionizante |
 
+![Resolução espacial e temporal das técnicas de neuroimagem](../assets/figuras/modalidades.svg){ .fig loading=lazy }
+/// caption
+**Figura 5.** As técnicas da tabela no plano resolução espacial × temporal. EEG e MEG têm a melhor resolução temporal entre as não invasivas, mas resolução espacial de centímetros; fMRI e PET invertem essa relação. ECoG e SEEG combinam as duas, ao custo de serem invasivas.
+///
+
 ## O que significa "sincronia" no EEG
 
 A amplitude do EEG reflete muito mais o **grau de sincronia** do que o **número** de neurônios ativos. Se \(N\) fontes de amplitude \(a\) estão em fase, o sinal soma \(N\cdot a\). Se as fases são aleatórias, soma \(\sqrt{N}\cdot a\). Para \(N = 10^6\), a diferença é de **1000×**. Isso explica:
 
 - **Alfa de olhos fechados** (alta sincronia, alta amplitude) × **olhos abertos** (dessincronização, baixa amplitude, mesmo com mais processamento).
-- **Ondas lentas do sono N3**: alternância síncrona de estados *up/down* em grandes áreas corticais (Steriade et al., 1993).
+- **Ondas lentas do sono N3**: alternância síncrona de estados *up/down* em grandes áreas corticais ([Steriade et al., 1993](https://doi.org/10.1126/science.8235588)).
 - **Supressão de amplitude** em anestesia profunda, hipotermia, pós-anóxia e morte encefálica.
+
+![Soma coerente e incoerente de fontes](../assets/figuras/sincronia_soma.svg){ .fig loading=lazy }
+/// caption
+**Figura 6.** (A) A amplitude de \(N\) fontes somadas cresce com \(N\) se estão em fase e com \(\sqrt{N}\) se as fases são aleatórias; com um milhão de fontes, a diferença é de 1000×. Basta uma fração em fase (tracejado) para dominar a soma. (B) Mil osciladores de 10 Hz: com fases agrupadas (desvio de 20°), a soma mantém ~94 % da amplitude; com fases aleatórias, quase desaparece. É o que acontece com o alfa ao abrir os olhos.
+///
 
 ## Referências
 

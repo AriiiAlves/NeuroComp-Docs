@@ -24,8 +24,8 @@
 
 ## Regras do Guia Técnico em EEG (`docs/eeg/`)
 1. **Não edite `docs/eeg/_gerado/`** nem `docs/eeg/referencias/bibliografia.md` à mão: são gerados por `scripts/`. Snippets são incluídos com `--8<-- "eeg/_gerado/arquivo.md"`.
-2. Toda página termina com `## Referências` (lista numerada; DOI quando houver). Depois de mudar referências, rode `make bibliografia`.
+2. Toda página termina com `## Referências` (lista numerada; DOI quando houver). Citações no texto ("Autor et al., 2010", "Autor (2010)") viram links para o artigo: rode `make citacoes` depois de escrever texto ou mudar referências (o script casa cada citação com a lista da própria página e relata as que não casou). Depois, `make bibliografia`.
 3. Código nas páginas da trilha (`docs/eeg/05-analise/trilha`), do pré-processamento (`docs/eeg/06-preprocessamento`) e dos datasets (`docs/eeg/07-datasets`) deve ser **autocontido e executável**. Blocos que não devem rodar começam com `# nao-executar`. Após alterar código, rode o teste da página.
-4. Figuras: crie funções em `scripts/gerar_figuras.py` (registre em `FIGURAS`; saída em `docs/eeg/assets/figuras/`) e referencie `../assets/figuras/<nome>.svg` com a classe `{ .fig }`.
+4. Figuras: crie funções no módulo da seção em `scripts/figuras/` (`neuro.py`, `aquisicao.py`, `dados.py`, `analise.py`, `preproc.py`; registre no `FIGURAS` do módulo, que `scripts/gerar_figuras.py` agrega; primitivas de desenho em `figuras/desenho.py`). Saída em `docs/eeg/assets/figuras/`; referencie `../assets/figuras/<nome>.svg` com `{ .fig loading=lazy }` e uma legenda `/// caption` com **Figura N.** Prévia em PNG: `EEG_FIG_PREVIA=<pasta> .venv/bin/python scripts/gerar_figuras.py <nome>`.
 5. Confira as APIs contra as versões instaladas (`inspect.signature`) antes de documentar funções.
 6. Ao relatar resultados numéricos nas páginas, use os valores obtidos nos testes (logs em `.testes/*.log`).

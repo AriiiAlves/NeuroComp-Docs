@@ -3,6 +3,11 @@
 !!! abstract "Objetivo"
     Estimar a **conectividade funcional** (dependência estatística entre sinais de diferentes regiões) no EEG de repouso: **coerência**, **coerência imaginária**, **PLV**, **wPLI** e **correlação de envelope ortogonalizada**. Vamos mostrar na prática como a **condução de volume** infla medidas sensíveis a lag zero e como medidas robustas (wPLI, imCoh) e o **Laplaciano (CSD)** a reduzem. Também calcularemos métricas simples de rede e um teste com **dados substitutos**.
 
+![Condução de volume e medidas de conectividade](../../assets/figuras/conducao_conectividade.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Simulação com 120 épocas de 2 s, banda alfa. Com **condução de volume** (uma única fonte vista pelos dois eletrodos, sem interação), coerência (0,66) e PLV (0,56) ficam altas, mas a coerência imaginária (0,03) e o wPLI (0,09) ficam no nível do controle com fontes independentes (~0,1). Com uma **interação real** em que a segunda fonte repete a primeira 12 ms depois, todas as medidas sobem, inclusive imCoh (0,49) e wPLI (0,85). Medidas que ignoram a defasagem zero são cegas à mistura instantânea, mas também a interações reais de atraso zero.
+///
+
 ## 1. Dados: repouso de olhos fechados, 19 canais 10-20
 
 ```python
@@ -58,7 +63,7 @@ for m in metodos:
     | plv | 0,76 | +0,11 |
     | wpli | 0,39 | +0,13 |
 
-**Interpretação.** Coerência e PLV são **altas em quase todos os pares**, inclusive entre eletrodos distantes. Neste registro, o alfa de olhos fechados é amplo e síncrono e, somado à **referência média** (que espalha a atividade de todos os canais), produz dependência de lag zero em toda a cabeça. Por isso a relação com a distância some. Medidas que descartam a parte instantânea (**imCoh**, **wPLI**) têm valores muito menores e capturam apenas interações **com atraso de fase**, menos contaminadas por fontes comuns (Nolte et al., 2004; Vinck et al., 2011). A comparação mostra por que coh/PLV no escalpo **não devem** ser interpretadas diretamente como comunicação entre regiões.
+**Interpretação.** Coerência e PLV são **altas em quase todos os pares**, inclusive entre eletrodos distantes. Neste registro, o alfa de olhos fechados é amplo e síncrono e, somado à **referência média** (que espalha a atividade de todos os canais), produz dependência de lag zero em toda a cabeça. Por isso a relação com a distância some. Medidas que descartam a parte instantânea (**imCoh**, **wPLI**) têm valores muito menores e capturam apenas interações **com atraso de fase**, menos contaminadas por fontes comuns ([Nolte et al., 2004](https://doi.org/10.1016/j.clinph.2004.04.029); [Vinck et al., 2011](https://doi.org/10.1016/j.neuroimage.2011.01.055)). A comparação mostra por que coh/PLV no escalpo **não devem** ser interpretadas diretamente como comunicação entre regiões.
 
 ## 4. O efeito do Laplaciano (CSD)
 

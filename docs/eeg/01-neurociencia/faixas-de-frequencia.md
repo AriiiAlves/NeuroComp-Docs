@@ -24,10 +24,10 @@
 | **HFO: ripples** | 80–250 | intracraniano | hipocampo/neocórtex | Consolidação de memória (fisiológico) | Biomarcador de tecido epileptogênico |
 | **HFO: fast ripples** | 250–500 | intracraniano | zona epileptogênica | — | **Patológico** (epileptogenicidade) |
 
-¹ Limites conforme o glossário da IFCN (Kane et al., 2017). Há variações: delta 1–4 / 0,5–3,5, teta 4–7,5, alfa 8–12 / 7,5–13, beta 13–25 / 14–30, gama ≥ 30.
+¹ Limites conforme o glossário da IFCN ([Kane et al., 2017](https://doi.org/10.1016/j.cnp.2017.07.002)). Há variações: delta 1–4 / 0,5–3,5, teta 4–7,5, alfa 8–12 / 7,5–13, beta 13–25 / 14–30, gama ≥ 30.
 
 !!! tip "Use limites individualizados"
-    A **frequência do pico alfa individual (IAF)** varia de ~8 a 12 Hz entre adultos e diminui com a idade e com encefalopatias. Klimesch (1999) propôs bandas relativas ao IAF: teta = IAF−6 a IAF−4; alfa baixo 1 = IAF−4 a IAF−2; alfa baixo 2 = IAF−2 a IAF; alfa alto = IAF a IAF+2. Para comparar grupos com IAF diferente (idosos × jovens), isso evita "vazamento" de alfa para a banda teta.
+    A **frequência do pico alfa individual (IAF)** varia de ~8 a 12 Hz entre adultos e diminui com a idade e com encefalopatias. [Klimesch (1999)](https://doi.org/10.1016/S0165-0173(98)00056-3) propôs bandas relativas ao IAF: teta = IAF−6 a IAF−4; alfa baixo 1 = IAF−4 a IAF−2; alfa baixo 2 = IAF−2 a IAF; alfa alto = IAF a IAF+2. Para comparar grupos com IAF diferente (idosos × jovens), isso evita "vazamento" de alfa para a banda teta.
 
 ---
 
@@ -51,7 +51,7 @@
 | **OIRDA** (occipital) | Igual ao FIRDA, posterior | Crianças; associação com **epilepsia de ausência** |
 | **TIRDA** (temporal) | Delta rítmico temporal intermitente | Forte associação com **epilepsia do lobo temporal** (valor quase epileptiforme) |
 | **Delta difuso contínuo** | Fundo dominado por delta | Encefalopatia moderada/grave, coma |
-| **Delta rítmico lateralizado (LRDA)** | Terminologia ACNS de UTI | Risco de crises comparável a LPDs (Hirsch et al., 2021) |
+| **Delta rítmico lateralizado (LRDA)** | Terminologia ACNS de UTI | Risco de crises comparável a LPDs ([Hirsch et al., 2021](https://doi.org/10.1097/WNP.0000000000000806)) |
 
 ## Teta (θ, 4–8 Hz)
 
@@ -61,7 +61,7 @@
 
 - **Sonolência (N1)**: lentificação do fundo, desaparecimento do alfa, teta difuso, às vezes ondas agudas do vértex.
 - **Crianças**: teta posterior e central é normal até ~10–12 anos, com redução progressiva.
-- **Teta frontal da linha média (Fmθ)**: aumenta com memória de trabalho, cálculo mental, controle cognitivo e detecção de erros (Cavanagh & Frank, 2014).
+- **Teta frontal da linha média (Fmθ)**: aumenta com memória de trabalho, cálculo mental, controle cognitivo e detecção de erros ([Cavanagh & Frank, 2014](https://doi.org/10.1016/j.tics.2014.04.012)).
 - **Teta temporal do idoso**: pequenas quantidades de teta temporal (esquerdo mais que direito), intermitentes, na sonolência, podem ser normais após ~60 anos.
 
 **Patológico:**
@@ -85,16 +85,21 @@
 | Simetria | Diferença ≤ 50 % (direita costuma ser ~ maior) | Assimetria > 50 % ou frequência > 1 Hz diferente sugere lesão do lado menor/mais lento |
 | *Squeak* alfa | ↑ frequência por 0,5–1 s logo após fechar os olhos | Normal |
 
+![Reatividade do alfa posterior à abertura ocular](../assets/figuras/alfa_reatividade.svg){ .fig loading=lazy }
+/// caption
+**Figura 2.** Reatividade do ritmo alfa posterior (sinal sintético em O1). (A) De olhos fechados, o alfa domina o traçado com amplitude que cresce e decresce; ao abrir os olhos, atenua em menos de um segundo. (B) No espectro, o pico em 10 Hz cai mais de uma ordem de grandeza, enquanto o restante do espectro quase não muda. A ausência dessa reatividade é anormal.
+///
+
 **Variantes de alfa:** *slow alpha variant* (sub-harmônico de 4–5 Hz), *fast alpha variant* (16–20 Hz, harmônico) e alfa de baixa voltagem (~10 % dos adultos normais têm pouco ou nenhum alfa visível). Veja [Variantes normais](variantes-normais.md).
 
-**Funções:** inibição ativa de regiões irrelevantes à tarefa (*gating by inhibition*), atenção espacial (lateralização alfa contralateral ao hemicampo ignorado), memória de trabalho (alfa ↑ em regiões a proteger) (Jensen & Mazaheri, 2010).
+**Funções:** inibição ativa de regiões irrelevantes à tarefa (*gating by inhibition*), atenção espacial (lateralização alfa contralateral ao hemicampo ignorado), memória de trabalho (alfa ↑ em regiões a proteger) ([Jensen & Mazaheri, 2010](https://doi.org/10.3389/fnhum.2010.00186)).
 
 **Patologia:**
 
 - **Lentificação do PDR**: encefalopatia metabólica ou tóxica, demência (Alzheimer, Lewy), hipotireoidismo, fármacos (anticonvulsivantes).
 - **Alfa-coma**: atividade alfa difusa, **frontal predominante e não reativa**. Ocorre após anóxia (mau prognóstico em geral), lesões do tronco ou intoxicações (prognóstico melhor).
-- **Alfa frontal anteriorizado com propofol** (8–12 Hz): assinatura de anestesia (Purdon et al., 2013).
-- **Assimetria alfa frontal** como marcador de depressão: evidência fraca em meta-análises (van der Vinne et al., 2017).
+- **Alfa frontal anteriorizado com propofol** (8–12 Hz): assinatura de anestesia ([Purdon et al., 2013](https://doi.org/10.1073/pnas.1221180110)).
+- **Assimetria alfa frontal** como marcador de depressão: evidência fraca em meta-análises ([van der Vinne et al., 2017](https://doi.org/10.1016/j.nicl.2017.07.006)).
 
 ## Mu (μ, ~7–11 Hz)
 
@@ -102,6 +107,11 @@
 - **Não** é bloqueado por abertura ocular; **é bloqueado** por movimento contralateral, imagética motora, observação de movimento e estímulo tátil.
 - Presente em ~17–20 % dos EEG de rotina, com amplitude assimétrica variável.
 - Tem componente harmônico em beta (~20 Hz). Base das **BCIs de imagética motora**.
+
+![Ritmo mu: morfologia, bloqueio e espectro](../assets/figuras/mu_ritmo.svg){ .fig loading=lazy }
+/// caption
+**Figura 3.** Ritmo μ (sintético). (A) Morfologia em arco, com picos agudos de um lado e fase arredondada do outro, diferente do alfa senoidal. (B) Em C3, o μ é bloqueado enquanto a mão direita (contralateral) se move, e não pela abertura dos olhos. (C) Por não ser senoidal, o μ tem um **harmônico** em 21 Hz que pode ser confundido com beta independente, e gerar falso acoplamento fase-amplitude.
+///
 
 ## Beta (β, 13–30 Hz)
 
@@ -118,19 +128,19 @@
 **Patologia:**
 
 - **Assimetria de beta**: redução focal (lesão cortical, coleção subdural) ou aumento focal (defeito ósseo, ritmo de brecha).
-- **Beta exagerado nos núcleos da base** (13–30 Hz) no **Parkinson**, medido no LFP do NST e reduzido por levodopa e DBS. É usado em **DBS adaptativa** (Brown, 2003; Little et al., 2013). No EEG de escalpo o efeito é sutil.
-- **Dup15q**: beta (15–30 Hz) marcadamente aumentado, biomarcador robusto (Frohlich et al., 2019).
+- **Beta exagerado nos núcleos da base** (13–30 Hz) no **Parkinson**, medido no LFP do NST e reduzido por levodopa e DBS. É usado em **DBS adaptativa** ([Brown, 2003](https://doi.org/10.1002/mds.10358); [Little et al., 2013](https://doi.org/10.1002/ana.23951)). No EEG de escalpo o efeito é sutil.
+- **Dup15q**: beta (15–30 Hz) marcadamente aumentado, biomarcador robusto ([Frohlich et al., 2019](https://doi.org/10.1186/s13229-019-0280-6)).
 
 ## Gama (γ, > 30 Hz)
 
 - **Baixa amplitude no escalpo** (< 5 µV), muito vulnerável a artefatos.
-- Funções: processamento sensorial, ligação perceptual, atenção, memória de trabalho (Tallon-Baudry & Bertrand, 1999; Fries, 2015).
-- **ASSR de 40 Hz** (*auditory steady-state response*): estimulação auditiva a 40 Hz evoca uma resposta gama robusta, **reduzida na esquizofrenia** (Thuné et al., 2016).
+- Funções: processamento sensorial, ligação perceptual, atenção, memória de trabalho ([Tallon-Baudry & Bertrand, 1999](https://doi.org/10.1016/S1364-6613(99)01299-1); [Fries, 2015](https://doi.org/10.1016/j.neuron.2015.09.034)).
+- **ASSR de 40 Hz** (*auditory steady-state response*): estimulação auditiva a 40 Hz evoca uma resposta gama robusta, **reduzida na esquizofrenia** ([Thuné et al., 2016](https://doi.org/10.1001/jamapsychiatry.2016.2619)).
 - **Estimulação sensorial gama (GENUS)**: estimulação audiovisual a 40 Hz está em investigação para Alzheimer. É **experimental**.
 
 !!! danger "O problema do gama no EEG de escalpo"
-    1. **EMG** (músculos temporais, frontais, occipitais, do pescoço) tem energia de 20 a > 300 Hz e domina o espectro acima de ~20–30 Hz em regiões periféricas (Goncharova et al., 2003; Muthukumaraswamy, 2013).
-    2. **Microssacadas** produzem potenciais de pico sacádico (*saccadic spike potential*) que imitam o "gama induzido" transitório ~200–300 ms após estímulos visuais (Yuval-Greenberg et al., 2008).
+    1. **EMG** (músculos temporais, frontais, occipitais, do pescoço) tem energia de 20 a > 300 Hz e domina o espectro acima de ~20–30 Hz em regiões periféricas ([Goncharova et al., 2003](https://doi.org/10.1016/S1388-2457(03)00093-2); [Muthukumaraswamy, 2013](https://doi.org/10.3389/fnhum.2013.00138)).
+    2. **Microssacadas** produzem potenciais de pico sacádico (*saccadic spike potential*) que imitam o "gama induzido" transitório ~200–300 ms após estímulos visuais ([Yuval-Greenberg et al., 2008](https://doi.org/10.1016/j.neuron.2008.03.027)).
     3. **Ruído de linha** em 50/60 Hz.
 
     Antes de interpretar gama no escalpo: controle de EMG (ICA, inspeção espectral por canal), rastreamento ocular ou EOG de alta taxa, e preferência por regiões centrais (menos EMG).
@@ -139,13 +149,18 @@
 
 - **Ripples** (80–250 Hz) e **fast ripples** (250–500 Hz) são registrados principalmente com eletrodos **intracranianos** (SEEG, ECoG) e taxa de amostragem ≥ 2 kHz.
 - Ripples fisiológicos participam da consolidação de memória (acoplados a fusos e ondas lentas). **Fast ripples** são marcadores mais específicos de tecido epileptogênico.
-- No escalpo, HFOs (principalmente ripples em crianças com epilepsia focal ou ESES) são detectáveis com sinal limpo e cuidado extremo com artefatos (Frauscher et al., 2017).
+- No escalpo, HFOs (principalmente ripples em crianças com epilepsia focal ou ESES) são detectáveis com sinal limpo e cuidado extremo com artefatos ([Frauscher et al., 2017](https://doi.org/10.1111/epi.13829)).
+
+![Ripple e fast ripple brutos e filtrados](../assets/figuras/hfo.svg){ .fig loading=lazy }
+/// caption
+**Figura 4.** Oscilações de alta frequência (sintéticas, amostradas a 2 kHz). No sinal bruto, dominado por atividade lenta, o evento é praticamente invisível; após filtrar na banda (80–250 Hz para ripples, 250–500 Hz para fast ripples), surge um surto breve de algumas dezenas de milissegundos. É por isso que a detecção de HFOs exige taxa de amostragem alta e filtragem específica.
+///
 
 ## Atividade infra-lenta e DC
 
 - Exige **amplificador acoplado em DC** (sem filtro passa-alta) e eletrodos não polarizáveis (Ag/AgCl). Veja [Eletrodos](../02-aquisicao/eletrodos.md).
 - **Desvios DC ictais** (*ictal DC shifts*) precedem crises focais e localizam a zona de início.
-- A fase das flutuações infra-lentas (0,01–0,1 Hz) modula a amplitude de oscilações mais rápidas e o desempenho comportamental (Vanhatalo et al., 2004).
+- A fase das flutuações infra-lentas (0,01–0,1 Hz) modula a amplitude de oscilações mais rápidas e o desempenho comportamental ([Vanhatalo et al., 2004](https://doi.org/10.1073/pnas.0305375101)).
 
 ## Como as faixas mudam com o estado
 

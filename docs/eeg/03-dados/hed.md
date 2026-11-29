@@ -6,28 +6,13 @@
 ## Estrutura do vocabulário (HED 8.x)
 
 ```mermaid
-mindmap
-  root((HED-8 standard))
-    Event
-      Sensory-event
-      Agent-action
-      Data-feature
-      Experiment-control
-      Experiment-structure
-      Measurement-event
-    Agent
-      Human-agent
-      Experiment-participant
-    Action
-      Move / Blink / Press
-      Imagine / Attend-to
-    Item
-      Object / Face / Tone / Image
-    Property
-      Sensory-property: Visual-presentation, Auditory-presentation
-      Data-property / Task-property: Expected, Unexpected, Target
-      Spatial: Left, Center-of
-      Informational: Description, Label, Def
+flowchart LR
+    R(("HED-8<br/>standard"))
+    R --> EV[Event] --> EV1["Sensory-event · Agent-action · Data-feature<br/>Experiment-control · Experiment-structure<br/>Measurement-event"]
+    R --> AG[Agent] --> AG1["Human-agent · Experiment-participant"]
+    R --> AC[Action] --> AC1["Move / Blink / Press<br/>Imagine / Attend-to"]
+    R --> IT[Item] --> IT1["Object / Face / Tone / Image"]
+    R --> PR[Property] --> PR1["Sensory-property: Visual-presentation, Auditory-presentation<br/>Data-property / Task-property: Expected, Unexpected, Target<br/>Spatial: Left, Center-of<br/>Informational: Description, Label, Def"]
 ```
 
 - **Tags curtas**: escreve-se apenas o nó final (`Face`); a ferramenta expande para o caminho completo (`Item/Biological-item/Anatomical-item/Body-part/Head/Face`).

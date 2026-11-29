@@ -65,8 +65,8 @@ flowchart TB
 ## Breve história
 
 - **1875**: Richard Caton registra correntes elétricas no córtex exposto de coelhos e macacos.
-- **1924–1929**: Hans Berger registra o primeiro EEG humano e descreve o **ritmo alfa** e sua atenuação ao abrir os olhos ("bloqueio alfa") (Berger, 1929).
-- **1934**: Adrian e Matthews confirmam a origem cortical do ritmo de Berger (Adrian & Matthews, 1934).
+- **1924–1929**: Hans Berger registra o primeiro EEG humano e descreve o **ritmo alfa** e sua atenuação ao abrir os olhos ("bloqueio alfa") ([Berger, 1929](https://doi.org/10.1007/BF01797193)).
+- **1934**: Adrian e Matthews confirmam a origem cortical do ritmo de Berger ([Adrian & Matthews, 1934](https://doi.org/10.1093/brain/57.4.355)).
 - **1935–1936**: Gibbs, Davis e Lennox descrevem o complexo espícula-onda de 3 Hz das crises de ausência; Loomis descreve estágios do sono no EEG.
 - **1949**: Moruzzi e Magoun descrevem o sistema reticular ativador ascendente.
 - **1952**: Hodgkin e Huxley publicam o modelo do potencial de ação.

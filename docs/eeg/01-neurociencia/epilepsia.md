@@ -1,7 +1,7 @@
 # Epilepsia
 
 !!! abstract "Resumo"
-    **Epilepsia** é uma doença cerebral caracterizada por predisposição duradoura a crises epilépticas: ≥ 2 crises não provocadas com > 24 h de intervalo, **ou** 1 crise com risco de recorrência ≥ 60 %, **ou** diagnóstico de síndrome epiléptica (Fisher et al., 2014). O EEG é o exame complementar central: **(1)** confirma o tipo (focal × generalizada), **(2)** identifica síndromes, **(3)** localiza a zona epileptogênica e **(4)** guia tratamento e prognóstico. Sensibilidade de um EEG de rotina único: **~30–55 %**, que sobe para **80–90 %** com registros repetidos, privação de sono e vídeo-EEG prolongado. Especificidade das descargas epileptiformes bem definidas: **> 95 %** (~0,5–2 % dos adultos saudáveis têm IEDs).
+    **Epilepsia** é uma doença cerebral caracterizada por predisposição duradoura a crises epilépticas: ≥ 2 crises não provocadas com > 24 h de intervalo, **ou** 1 crise com risco de recorrência ≥ 60 %, **ou** diagnóstico de síndrome epiléptica ([Fisher et al., 2014](https://doi.org/10.1111/epi.12550)). O EEG é o exame complementar central: **(1)** confirma o tipo (focal × generalizada), **(2)** identifica síndromes, **(3)** localiza a zona epileptogênica e **(4)** guia tratamento e prognóstico. Sensibilidade de um EEG de rotina único: **~30–55 %**, que sobe para **80–90 %** com registros repetidos, privação de sono e vídeo-EEG prolongado. Especificidade das descargas epileptiformes bem definidas: **> 95 %** (~0,5–2 % dos adultos saudáveis têm IEDs).
 
 ## Fisiopatologia
 
@@ -20,17 +20,22 @@ flowchart LR
 - **Epilepsias generalizadas**: rede tálamo-cortical. **Ausências**: oscilação de 3 Hz por correntes T (Ca_v3.x) em neurônios TC e realimentação TRN–TC (ver [Oscilações](oscilacoes.md)).
 - **Epilepsias focais**: zona epileptogênica cortical (esclerose hipocampal, displasia cortical focal, tumores, gliose).
 
+![Despolarização paroxística e espícula-onda](../assets/figuras/pds_espicula.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Esquema sintético da relação entre célula e escalpo. (A) Na zona epileptogênica, o neurônio sofre uma despolarização paroxística (PDS) de 20–40 mV, com uma salva de potenciais de ação, seguida de hiperpolarização. (B) Quando milhares de neurônios fazem isso ao mesmo tempo, o EEG de escalpo mostra a espícula (correspondente aos PDS) seguida da onda lenta (correspondente à hiperpolarização). Convenção clínica: negativo para cima.
+///
+
 ## Classificação ILAE
 
-**Crises (ILAE 2017; atualizada em 2025):** início **focal** (com ou sem comprometimento da consciência; motor/não motor; focal evoluindo para bilateral tônico-clônica), **generalizado** (motor: tônico-clônica, mioclônica, atônica, tônica, espasmos; não motor: ausência típica, atípica, mioclônica, mioclonia palpebral), **desconhecido** e **não classificado** (Fisher et al., 2017; Beniczky et al., 2025).
+**Crises (ILAE 2017; atualizada em 2025):** início **focal** (com ou sem comprometimento da consciência; motor/não motor; focal evoluindo para bilateral tônico-clônica), **generalizado** (motor: tônico-clônica, mioclônica, atônica, tônica, espasmos; não motor: ausência típica, atípica, mioclônica, mioclonia palpebral), **desconhecido** e **não classificado** ([Fisher et al., 2017](https://doi.org/10.1111/epi.13670); [Beniczky et al., 2025](https://www.ilae.org/guidelines/definition-and-classification)).
 
-**Epilepsias:** focal, generalizada, combinada (generalizada + focal) e desconhecida. **Etiologias:** genética, estrutural, metabólica, imune, infecciosa e desconhecida (Scheffer et al., 2017).
+**Epilepsias:** focal, generalizada, combinada (generalizada + focal) e desconhecida. **Etiologias:** genética, estrutural, metabólica, imune, infecciosa e desconhecida ([Scheffer et al., 2017](https://doi.org/10.1111/epi.13709)).
 
 ## Grafoelementos epileptiformes
 
 ![Padrões epileptiformes](../assets/figuras/epilepsia_padroes.svg){ .fig loading=lazy }
 /// caption
-**Figura 1.** Padrões epileptiformes sintéticos (convenção clínica: negativo para cima). (1) Espícula e onda aguda seguidas de onda lenta; (2) espícula-onda generalizada a 3 Hz; (3) poliespícula-onda; (4) evolução ictal focal.
+**Figura 2.** Padrões epileptiformes sintéticos (convenção clínica: negativo para cima). (1) Espícula e onda aguda seguidas de onda lenta; (2) espícula-onda generalizada a 3 Hz; (3) poliespícula-onda; (4) evolução ictal focal.
 ///
 
 | Grafoelemento | Duração / frequência | Associação típica |
@@ -51,14 +56,14 @@ flowchart LR
 
 Uma crise eletrográfica é caracterizada por **evolução** em frequência, morfologia, amplitude e/ou localização:
 
-- **Focal temporal mesial**: atividade rítmica teta (5–9 Hz) temporal anterior nos primeiros 30 s (alto valor localizatório; Risinger et al., 1989).
+- **Focal temporal mesial**: atividade rítmica teta (5–9 Hz) temporal anterior nos primeiros 30 s (alto valor localizatório; [Risinger et al., 1989](https://doi.org/10.1212/WNL.39.10.1288)).
 - **Neocortical**: atividade rápida de baixa voltagem (*low-voltage fast activity*, LVFA, beta/gama) ou supressão eletrodecremental, seguida de ritmo recrutante.
 - **Generalizada tônico-clônica**: atividade rápida (> 10 Hz) com recrutamento (fase tônica), espícula-onda (clônica) e supressão pós-ictal.
 - **Ausência típica**: espícula-onda generalizada 3 Hz (2,5–4), início e fim abruptos, 5–20 s, frequentemente **provocada por hiperventilação**.
 
-**Critérios de crise eletrográfica (ACNS 2021):** descargas epileptiformes > 2,5 Hz por ≥ 10 s, **ou** qualquer padrão com evolução definida por ≥ 10 s. **Estado de mal eletrográfico**: crise eletrográfica por ≥ 10 min contínuos ou ≥ 20 % de qualquer período de 60 min (Hirsch et al., 2021).
+**Critérios de crise eletrográfica (ACNS 2021):** descargas epileptiformes > 2,5 Hz por ≥ 10 s, **ou** qualquer padrão com evolução definida por ≥ 10 s. **Estado de mal eletrográfico**: crise eletrográfica por ≥ 10 min contínuos ou ≥ 20 % de qualquer período de 60 min ([Hirsch et al., 2021](https://doi.org/10.1097/WNP.0000000000000806)).
 
-**Estado de mal não convulsivo (NCSE):** critérios de Salzburgo (Leitinger et al., 2015), com papel essencial do teste terapêutico com benzodiazepínico IV (melhora clínica + EEG).
+**Estado de mal não convulsivo (NCSE):** critérios de Salzburgo ([Leitinger et al., 2015](https://doi.org/10.1016/j.yebeh.2015.05.007)), com papel essencial do teste terapêutico com benzodiazepínico IV (melhora clínica + EEG).
 
 ## Continuum ictal-interictal e EEG crítico (terminologia ACNS 2021)
 
@@ -68,7 +73,7 @@ Nomenclatura padronizada para UTI = **localização principal** + **tipo** + **m
 |---|---|
 | **G** (generalizado), **L** (lateralizado), **BI** (bilateral independente), **UI** (unilateral independente), **Mf** (multifocal) | **PD** (descargas periódicas), **RDA** (delta rítmico), **SW** (espícula-onda / onda aguda-onda lenta) |
 
-Exemplos: **LPDs** (antigos PLEDs, de alto risco de crises: ~50–60 %), **GPDs** (com morfologia trifásica, típicos de encefalopatia metabólica, mas também de NCSE), **LRDA**. Modificadores **"+F"** (atividade rápida superposta), **"+R"** (rítmica) e **"+S"** (espículas) aumentam o risco de crises. A frequência ≥ 1,5–2 Hz também aumenta o risco. O **IIC** (*ictal-interictal continuum*) inclui padrões que não preenchem critérios de crise, mas podem causar lesão (Hirsch et al., 2021).
+Exemplos: **LPDs** (antigos PLEDs, de alto risco de crises: ~50–60 %), **GPDs** (com morfologia trifásica, típicos de encefalopatia metabólica, mas também de NCSE), **LRDA**. Modificadores **"+F"** (atividade rápida superposta), **"+R"** (rítmica) e **"+S"** (espículas) aumentam o risco de crises. A frequência ≥ 1,5–2 Hz também aumenta o risco. O **IIC** (*ictal-interictal continuum*) inclui padrões que não preenchem critérios de crise, mas podem causar lesão ([Hirsch et al., 2021](https://doi.org/10.1097/WNP.0000000000000806)).
 
 ## Protocolo de EEG para investigação de epilepsia
 
@@ -85,7 +90,7 @@ flowchart TD
     I -- Sim --> J["VEEG de longa duração<br/>avaliação pré-cirúrgica<br/>(RM 3T, PET, SPECT ictal, MEG, ESI, SEEG)"]
 ```
 
-Requisitos mínimos de registro de rotina e de sono (IFCN/ILAE): ≥ 20 min de registro de boa qualidade, **25 eletrodos (array IFCN** com cadeia temporal inferior F9/F10, T9/T10, P9/P10), ECG, ativação com hiperventilação (3 min, salvo contraindicações) e estimulação luminosa intermitente (Peltola et al., 2023; Seeck et al., 2017).
+Requisitos mínimos de registro de rotina e de sono (IFCN/ILAE): ≥ 20 min de registro de boa qualidade, **25 eletrodos (array IFCN** com cadeia temporal inferior F9/F10, T9/T10, P9/P10), ECG, ativação com hiperventilação (3 min, salvo contraindicações) e estimulação luminosa intermitente ([Peltola et al., 2023](https://doi.org/10.1111/epi.17448); [Seeck et al., 2017](https://doi.org/10.1016/j.clinph.2017.06.254)).
 
 ### Contraindicações à hiperventilação
 

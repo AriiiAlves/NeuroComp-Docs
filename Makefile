@@ -5,7 +5,7 @@ PY := .venv/bin/python
 MKDOCS := .venv/bin/mkdocs
 export NO_MKDOCS_2_WARNING := 1
 
-.PHONY: help serve build novo-topico nova-pagina excluir-topico excluir-pagina figuras figuras-mne tabelas bibliografia testar testar-trilha tudo deploy limpar
+.PHONY: help serve build novo-topico nova-pagina excluir-topico excluir-pagina figuras figuras-mne tabelas bibliografia citacoes testar testar-trilha tudo deploy limpar
 
 help:            ## Mostra esta ajuda
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -55,6 +55,9 @@ tabelas:         ## Regenera tabelas de montagens, BIDS e modelos (docs/eeg/_ger
 bibliografia:    ## Regenera a bibliografia consolidada
 	$(PY) scripts/gerar_bibliografia.py
 
+citacoes:        ## Transforma citações autor-ano do texto em links para o artigo (DOI)
+	$(PY) scripts/linkar_citacoes.py
+
 testar-trilha:   ## Executa o código das páginas da trilha de análise
 	$(PY) scripts/testar_codigo.py
 
@@ -63,7 +66,7 @@ testar:          ## Executa o código de todas as seções com código (trilha, 
 	$(PY) scripts/testar_codigo.py --pasta docs/eeg/06-preprocessamento
 	$(PY) scripts/testar_codigo.py --pasta docs/eeg/07-datasets
 
-tudo: figuras figuras-mne tabelas bibliografia build  ## Regenera tudo e constrói o site
+tudo: figuras figuras-mne tabelas citacoes bibliografia build  ## Regenera tudo e constrói o site
 
 deploy:          ## Publica o site no GitHub Pages (build estrito + push para o ramo gh-pages)
 	@test -x $(MKDOCS) || { echo "Erro: $(MKDOCS) não encontrado. Crie o ambiente: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"; exit 1; }

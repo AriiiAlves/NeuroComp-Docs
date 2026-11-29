@@ -15,7 +15,7 @@
 | **Declaração de Helsinque** | Princípios éticos gerais |
 
 !!! warning "Consentimento para compartilhamento"
-    Inclua no TCLE, **desde o início**, a permissão para compartilhamento público de dados desidentificados (modelos de linguagem: *Open Brain Consent*; Bannier et al., 2021). Sem isso, compartilhar depois pode ser impossível.
+    Inclua no TCLE, **desde o início**, a permissão para compartilhamento público de dados desidentificados (modelos de linguagem: *Open Brain Consent*; [Bannier et al., 2021](https://doi.org/10.1002/hbm.25351)). Sem isso, compartilhar depois pode ser impossível.
 
 ## Desidentificação: o que remover ou alterar
 
@@ -73,7 +73,7 @@ Busca unificada em centenas desses datasets: [EEGDash](../07-datasets/eegdash.md
 
 ## Relatando a análise (reprodutibilidade)
 
-Use as recomendações **COBIDAS MEEG** (Pernet et al., 2020) e as diretrizes da SPR (Keil et al., 2014) para relatar: aquisição, pré-processamento (parâmetros e ordem), estatística e disponibilidade de dados e código.
+Use as recomendações **COBIDAS MEEG** ([Pernet et al., 2020](https://doi.org/10.1038/s41593-020-00709-0)) e as diretrizes da SPR ([Keil et al., 2014](https://doi.org/10.1111/psyp.12147)) para relatar: aquisição, pré-processamento (parâmetros e ordem), estatística e disponibilidade de dados e código.
 
 ## Referências
 

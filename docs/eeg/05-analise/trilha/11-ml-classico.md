@@ -1,7 +1,7 @@
 # 11 · Machine learning clássico
 
 !!! abstract "Objetivo"
-    Construir e **avaliar corretamente** classificadores de EEG com scikit-learn, MNE e pyRiemann: **(1)** features de potência de banda + regressão logística; **(2)** **CSP + LDA** (padrão para imagética motora); **(3)** **geometria Riemanniana** (covariâncias → espaço tangente); **(4)** validação **intra** e **entre sujeitos** (leave-one-subject-out); **(5)** **decodificação temporal** de ERPs com `SlidingEstimator` e interpretação por **padrões** (Haufe et al., 2014).
+    Construir e **avaliar corretamente** classificadores de EEG com scikit-learn, MNE e pyRiemann: **(1)** features de potência de banda + regressão logística; **(2)** **CSP + LDA** (padrão para imagética motora); **(3)** **geometria Riemanniana** (covariâncias → espaço tangente); **(4)** validação **intra** e **entre sujeitos** (leave-one-subject-out); **(5)** **decodificação temporal** de ERPs com `SlidingEstimator` e interpretação por **padrões** ([Haufe et al., 2014](https://doi.org/10.1016/j.neuroimage.2013.10.067)).
 
 ## 1. Dados: imagética das mãos esquerda × direita (5 sujeitos)
 
@@ -74,7 +74,7 @@ O **CSP** encontra filtros espaciais \(w\) que maximizam a razão de variâncias
 w^* = \arg\max_w \frac{w^\top C_1 w}{w^\top C_2 w}
 \]
 
-(problema de autovalores generalizado). Os **padrões** (`plot_patterns`), e não os filtros, devem ser interpretados fisiologicamente (Blankertz et al., 2008; Haufe et al., 2014).
+(problema de autovalores generalizado). Os **padrões** (`plot_patterns`), e não os filtros, devem ser interpretados fisiologicamente ([Blankertz et al., 2008](https://doi.org/10.1109/MSP.2008.4408441); [Haufe et al., 2014](https://doi.org/10.1016/j.neuroimage.2013.10.067)).
 
 ## 4. Geometria Riemanniana
 
@@ -91,7 +91,7 @@ for nome, p in [("Espaço tangente + LogReg", pipe_ts), ("MDM", pipe_mdm)]:
     print(f"{nome}: {acc:.3f}")
 ```
 
-Matrizes de covariância vivem numa variedade de matrizes simétricas positivas definidas. Métodos Riemannianos respeitam essa geometria e estão entre os mais robustos para BCI (Barachant et al., 2012; Congedo et al., 2017).
+Matrizes de covariância vivem numa variedade de matrizes simétricas positivas definidas. Métodos Riemannianos respeitam essa geometria e estão entre os mais robustos para BCI ([Barachant et al., 2012](https://doi.org/10.1109/TBME.2011.2172210); [Congedo et al., 2017](https://doi.org/10.1080/2326263X.2017.1297192)).
 
 ## 5. Entre sujeitos (leave-one-subject-out)
 
@@ -115,7 +115,7 @@ score, perm_scores, pvalor = permutation_test_score(pipe_csp, X1, y1, cv=cv, n_p
 print(f"Acurácia = {score:.3f}; acaso (média das permutações) = {perm_scores.mean():.3f}; p = {pvalor:.3f}")
 ```
 
-Com poucos ensaios, o acaso empírico pode ficar bem acima de 50 % (Combrisson & Jerbi, 2015). Teste por permutação.
+Com poucos ensaios, o acaso empírico pode ficar bem acima de 50 % ([Combrisson & Jerbi, 2015](https://doi.org/10.1016/j.jneumeth.2015.01.010)). Teste por permutação.
 
 ## 7. Decodificação temporal de ERPs (ERN)
 

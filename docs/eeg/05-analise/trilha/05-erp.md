@@ -37,7 +37,7 @@ print("Coeficientes de propagação (Fp2, Fz, Cz, Pz) a partir do VEOG:",
       np.round(modelo_eog.coef_[[raw_limpo.ch_names.index(c) for c in ["FP2", "Fz", "Cz", "Pz"]], 0], 3))
 ```
 
-A regressão estima quanto do sinal ocular "vaza" para cada eletrodo (coeficiente maior nos frontais) e o subtrai (Gratton et al., 1983; Croft & Barry, 2000). A alternativa mais usada hoje é a **ICA** (ver [ICA](../../06-preprocessamento/ica.md)).
+A regressão estima quanto do sinal ocular "vaza" para cada eletrodo (coeficiente maior nos frontais) e o subtrai ([Gratton et al., 1983](https://doi.org/10.1016/0013-4694(83)90135-9); [Croft & Barry, 2000](https://doi.org/10.1016/S0987-7053(00)00055-1)). A alternativa mais usada hoje é a **ICA** (ver [ICA](../../06-preprocessamento/ica.md)).
 
 ## 3. Eventos e metadata (acerto e tempo de reação)
 

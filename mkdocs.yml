@@ -33,10 +33,17 @@ exclude_docs: |
   _gerado/
 
 validation:
-  omitted_files: warn
-  absolute_links: warn
-  unrecognized_links: warn
-  anchors: warn
+  nav:
+    omitted_files: warn
+    not_found: warn
+    # O menu de 4. Visualização tem um link absoluto (/NeuroComp-Docs/ferramentas/...) para
+    # a página de outro tópico; é intencional, por isso não vira aviso no build estrito.
+    absolute_links: info
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
 
 theme:
   name: material
@@ -85,6 +92,7 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - assets/js/eeg-viewer.js
   - assets/js/traducao.js
+  - assets/js/abas.js            # barra de abas rolável quando há muitos tópicos
 
 hooks:
   - scripts/hook_topicos.py      # monta os cartões de tópicos da página inicial
@@ -145,7 +153,7 @@ nav:
   - Início: index.md
 
   # ── Tópico: Guia Técnico em EEG (docs/eeg/) ─────────────────────────
-  - Guia Técnico em EEG:
+  - Guia Técnico em EEG (Opus 5.5 Generated):
       - eeg/index.md
       - Como usar este guia: eeg/como-usar.md
       - 1. Neurociência:
@@ -199,7 +207,8 @@ nav:
           - Navegador de sinais do MNE: eeg/04-visualizacao/mne-browser.md
           - Galeria de gráficos MNE: eeg/04-visualizacao/graficos-mne.md
           - Leitura visual clínica: eeg/04-visualizacao/leitura-clinica.md
-          - Visualizador no navegador: eeg/04-visualizacao/visualizador-web.md
+          # Link para a ferramenta do tópico Ferramentas online (não duplica a página)
+          - Visualizador no navegador: /NeuroComp-Docs/ferramentas/visualizador-de-eeg/
           - Outras ferramentas: eeg/04-visualizacao/outras-ferramentas.md
       - 5. Análise:
           - eeg/05-analise/index.md
@@ -251,6 +260,11 @@ nav:
           - Bibliografia completa: eeg/referencias/bibliografia.md
           - Glossário: eeg/referencias/glossario.md
           - Como editar este guia: eeg/referencias/como-editar.md
+
+  # ── Tópico: Ferramentas online (docs/ferramentas/) ─────────────────────
+  - "Ferramentas Online":
+      - ferramentas/index.md
+      - "Visualizador de EEG": ferramentas/visualizador-de-eeg.md
 
   # ── NOVOS TÓPICOS: adicione acima desta linha ───────────────────────
   # Use `make novo-topico SLUG=... TITULO="..."` para criar a pasta e a entrada.

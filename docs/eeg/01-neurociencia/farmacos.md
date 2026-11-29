@@ -14,7 +14,7 @@
 | **Dexmedetomidina** | Padrão de sono N2/N3 (fusos, ondas lentas) | — | — |
 | **Opioides** | Lentificação, ↑ delta em dose alta | Meperidina/tramadol ↑ | Normeperidina pró-convulsivante |
 | **Antipsicóticos típicos** | Lentificação leve, ↑ teta | Baixo a moderado (clorpromazina) | — |
-| **Clozapina** | Lentificação dose-dependente, **descargas epileptiformes** (até ~50–60 % em doses altas) | **Alto** (dose-dependente; ~1 % < 300 mg/d a ~4–5 % ≥ 600 mg/d) | Monitorar EEG em dose alta (Varma et al., 2011) |
+| **Clozapina** | Lentificação dose-dependente, **descargas epileptiformes** (até ~50–60 % em doses altas) | **Alto** (dose-dependente; ~1 % < 300 mg/d a ~4–5 % ≥ 600 mg/d) | Monitorar EEG em dose alta ([Varma et al., 2011](https://doi.org/10.1177/2045125311405566)) |
 | **Olanzapina, quetiapina** | Lentificação leve | Baixo/moderado | — |
 | **Antidepressivos tricíclicos** | ↑ teta/beta, lentificação | Moderado (dose-dependente) | Intoxicação: crises, arritmia |
 | **ISRS / IRSN** | Efeito mínimo; ↓ alfa leve | Baixo | — |
@@ -31,16 +31,16 @@
 | **Álcool** (agudo) | ↑ teta/alfa lento; ↓ amplitude | Abstinência: alto | — |
 | **Cafeína** | ↓ teta/alfa, ↑ beta leve (antagonismo de adenosina) | Baixo | Confundidor em estudos de repouso |
 | **Nicotina** | ↑ frequência alfa, ↓ teta | — | Abstinência: o oposto |
-| **Psicodélicos** (psilocibina, LSD, DMT) | ↓ **alfa** de banda larga, ↑ complexidade/entropia (*Lempel-Ziv*) | Baixo | Agonismo 5-HT2A (Muthukumaraswamy et al., 2013) |
+| **Psicodélicos** (psilocibina, LSD, DMT) | ↓ **alfa** de banda larga, ↑ complexidade/entropia (*Lempel-Ziv*) | Baixo | Agonismo 5-HT2A ([Muthukumaraswamy et al., 2013](https://doi.org/10.1523/JNEUROSCI.2063-13.2013)) |
 | **Cannabis (THC)** | ↑ alfa leve, ↓ potência de outras bandas; ↓ sincronia | Baixo | — |
 | **Cocaína / anfetaminas** | ↑ beta, dessincronização | Alto (overdose) | — |
 | **Estimulantes para TDAH** (metilfenidato) | ↓ teta, ↑ beta; normalização do expoente aperiódico (estudos iniciais) | Baixo | — |
 
-Fontes: Blume (2006); Saletu et al. (2006); Purdon et al. (2015); Brown et al. (2010).
+Fontes: [Blume (2006)](https://doi.org/10.1097/01.wnp.0000229137.94384.fa); [Saletu et al. (2006)](https://doi.org/10.1177/155005940603700205); [Purdon et al. (2015)](https://doi.org/10.1097/ALN.0000000000000841); [Brown et al. (2010)](https://doi.org/10.1056/NEJMra0808281).
 
 ## Farmaco-EEG (EEG quantitativo farmacológico)
 
-Classes de psicofármacos produzem **"perfis" espectrais** distintos e reprodutíveis, que permitiram classificar compostos novos por similaridade com drogas conhecidas (por exemplo, ansiolíticos ↑ beta e ↓ alfa; neurolépticos ↑ delta/teta). Também permitem avaliar **biodisponibilidade central** e dose em estudos de fase I (Saletu et al., 2006). Na pesquisa translacional, assinaturas como "↑ beta por moduladores GABA-A" e "↑ gama por antagonistas NMDA" servem de **biomarcadores de engajamento do alvo** (*target engagement*).
+Classes de psicofármacos produzem **"perfis" espectrais** distintos e reprodutíveis, que permitiram classificar compostos novos por similaridade com drogas conhecidas (por exemplo, ansiolíticos ↑ beta e ↓ alfa; neurolépticos ↑ delta/teta). Também permitem avaliar **biodisponibilidade central** e dose em estudos de fase I ([Saletu et al., 2006](https://doi.org/10.1177/155005940603700205)). Na pesquisa translacional, assinaturas como "↑ beta por moduladores GABA-A" e "↑ gama por antagonistas NMDA" servem de **biomarcadores de engajamento do alvo** (*target engagement*).
 
 ## Implicações práticas para análise
 

@@ -13,7 +13,7 @@ Toda resistência \(R\) à temperatura \(T\) gera tensão de ruído branco:
 v_{n,RMS} = \sqrt{4\,k_B\,T\,R\,\Delta f}
 \]
 
-com \(k_B\) = 1,38×10⁻²³ J/K e \(\Delta f\) a largura de banda (Johnson, 1928; Nyquist, 1928).
+com \(k_B\) = 1,38×10⁻²³ J/K e \(\Delta f\) a largura de banda ([Johnson, 1928](https://doi.org/10.1103/PhysRev.32.97); [Nyquist, 1928](https://doi.org/10.1103/PhysRev.32.110)).
 
 | \(R\) (parte real da impedância) | Banda 0,1–100 Hz | Ruído térmico RMS (310 K) |
 |---|---|---|
@@ -25,10 +25,15 @@ com \(k_B\) = 1,38×10⁻²³ J/K e \(\Delta f\) a largura de banda (Johnson, 19
 
 Por isso eletrodos secos (MΩ) são intrinsecamente mais ruidosos.
 
+![Ruído térmico em função da resistência](../assets/figuras/ruido_termico.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Ruído térmico RMS calculado pela fórmula de Johnson-Nyquist (banda de 100 Hz, 310 K), comparado às amplitudes típicas dos sinais. Para um eletrodo com gel e pele preparada (5 kΩ) ele é de 0,09 µV; para um eletrodo seco de 2 MΩ, 1,85 µV, já comparável a componentes pequenos de ERP. O ruído cresce com \(\sqrt{R}\): cada fator de 100 na resistência multiplica o ruído por 10.
+///
+
 ### Ruído 1/f (*flicker*) e eletroquímico
 
 - Densidade espectral \(\propto 1/f^\alpha\), dominante em baixas frequências (< 1–10 Hz), originado em semicondutores e na **interface eletrodo-eletrólito-pele**.
-- Na prática, o **ruído da interface eletrodo-pele** em baixas frequências costuma superar o térmico e o do amplificador (Huigen et al., 2002). Ele diminui com **gel**, **tempo de hidratação** (10–20 min) e **abrasão**.
+- Na prática, o **ruído da interface eletrodo-pele** em baixas frequências costuma superar o térmico e o do amplificador ([Huigen et al., 2002](https://doi.org/10.1007/BF02344216)). Ele diminui com **gel**, **tempo de hidratação** (10–20 min) e **abrasão**.
 
 ### Ruído do amplificador
 

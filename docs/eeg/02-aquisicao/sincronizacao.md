@@ -42,6 +42,11 @@ flowchart LR
     3. Calcule, para cada ensaio, \(\Delta t = t_{fotodiodo} - t_{trigger}\).
     4. Reporte média (latência) e desvio padrão (*jitter*). Corrija a latência média nos eventos. Se o *jitter* for > 1–2 ms, investigue.
 
+![Latência e jitter entre trigger e estímulo](../assets/figuras/latencias_estimulo.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Simulação do teste com fotodiodo. (A) Num ensaio, o trigger é registrado logo após o comando, mas o monitor só mostra o estímulo no próximo quadro, somado ao *input lag*. (B) Se o estímulo não é sincronizado à atualização da tela, a espera pelo quadro varia de 0 a 16,7 ms de um ensaio para outro: em 500 ensaios simulados, latência média de 18,3 ms e *jitter* de 4,9 ms. (C) Sincronizando o trigger ao *flip* do quadro, a latência continua existindo (17,9 ms), mas o *jitter* cai para 0,5 ms, e a média pode ser corrigida nos eventos.
+///
+
 ## Lab Streaming Layer (LSL)
 
 - Biblioteca aberta (SCCN/UCSD) para **transmitir e sincronizar fluxos** de séries temporais na rede local: EEG, marcadores, eye tracking, movimento, áudio.

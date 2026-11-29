@@ -1,7 +1,7 @@
 # Canais ruins e interpolação
 
 !!! abstract "Resumo"
-    Um **canal ruim** tem qualidade comprometida (eletrodo solto, ponte de gel, ruído, plano) durante todo ou grande parte do registro. Detecte com **inspeção visual** + **critérios automáticos** (PREP/PyPREP: desvio, correlação, ruído de alta frequência, plano, RANSAC; LOF do MNE), marque em `raw.info["bads"]` (ou `status=bad` no BIDS) e **interpole** por ***spherical splines*** (Perrin et al., 1989) depois de etapas que precisam excluí-lo (referência média, ICA). Limite prático: interpolar mais de ~10–15 % dos canais, ou vários vizinhos, compromete a topografia.
+    Um **canal ruim** tem qualidade comprometida (eletrodo solto, ponte de gel, ruído, plano) durante todo ou grande parte do registro. Detecte com **inspeção visual** + **critérios automáticos** (PREP/PyPREP: desvio, correlação, ruído de alta frequência, plano, RANSAC; LOF do MNE), marque em `raw.info["bads"]` (ou `status=bad` no BIDS) e **interpole** por ***spherical splines*** ([Perrin et al., 1989](https://doi.org/10.1016/0013-4694(89)90180-6)) depois de etapas que precisam excluí-lo (referência média, ICA). Limite prático: interpolar mais de ~10–15 % dos canais, ou vários vizinhos, compromete a topografia.
 
 ## Critérios do PREP (Bigdely-Shamlo et al., 2015)
 
@@ -51,7 +51,7 @@ V(\mathbf{r}) = c_0 + \sum_{j=1}^{M} c_j\, g(\cos\theta_{j}),\qquad
 g(x) = \frac{1}{4\pi}\sum_{n=1}^{\infty}\frac{2n+1}{(n(n+1))^m}P_n(x)
 \]
 
-onde \(P_n\) são polinômios de Legendre, \(\theta_j\) o ângulo até o eletrodo \(j\) e \(m\) (tipicamente 4) controla a suavidade. Os coeficientes \(c_j\) são ajustados aos canais bons, e a função é avaliada na posição do canal ruim (Perrin et al., 1989). Requer **posições** (montagem).
+onde \(P_n\) são polinômios de Legendre, \(\theta_j\) o ângulo até o eletrodo \(j\) e \(m\) (tipicamente 4) controla a suavidade. Os coeficientes \(c_j\) são ajustados aos canais bons, e a função é avaliada na posição do canal ruim ([Perrin et al., 1989](https://doi.org/10.1016/0013-4694(89)90180-6)). Requer **posições** (montagem).
 
 ```python
 raw.info["bads"] = ["T10"]                                  # exemplo

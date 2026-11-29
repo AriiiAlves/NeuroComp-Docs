@@ -1,7 +1,7 @@
 # Ruído de linha (50/60 Hz)
 
 !!! abstract "Resumo"
-    O ruído de rede elétrica aparece como **pico estreito em 50 ou 60 Hz** (e harmônicos 100/120, 150/180 Hz…), às vezes com sub-harmônicos e modulações. **Prevenir** (impedância, terra, cabos, distância de fontes) é o principal. Se for preciso remover: **passa-baixa abaixo de 50 Hz** já resolve quando não se analisam frequências altas; **notch FIR** é simples, mas cria *ringing* e um "buraco" espectral; ***spectrum fit*** (CleanLine) remove senoides estimadas sem buraco; **ZapLine / ZapLine-plus** separa espacialmente a componente de linha e é muito eficaz em dados multicanal (de Cheveigné, 2020; Klug & Kloosterman, 2022).
+    O ruído de rede elétrica aparece como **pico estreito em 50 ou 60 Hz** (e harmônicos 100/120, 150/180 Hz…), às vezes com sub-harmônicos e modulações. **Prevenir** (impedância, terra, cabos, distância de fontes) é o principal. Se for preciso remover: **passa-baixa abaixo de 50 Hz** já resolve quando não se analisam frequências altas; **notch FIR** é simples, mas cria *ringing* e um "buraco" espectral; ***spectrum fit*** (CleanLine) remove senoides estimadas sem buraco; **ZapLine / ZapLine-plus** separa espacialmente a componente de linha e é muito eficaz em dados multicanal ([de Cheveigné, 2020](https://doi.org/10.1016/j.neuroimage.2019.116356); [Klug & Kloosterman, 2022](https://doi.org/10.1002/hbm.25832)).
 
 ## Comparação de métodos
 

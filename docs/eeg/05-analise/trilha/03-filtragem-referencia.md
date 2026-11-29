@@ -63,7 +63,7 @@ for lf in [0.1, 0.5, 2.0]:
 plt.plot(t, erp * 1e6, "k", lw=2, label="original"); plt.legend(); plt.xlabel("s"); plt.ylabel("µV")
 ```
 
-Passa-altas acima de ~0,3 Hz **atenuam** componentes lentos (P3, N400) e **criam deflexões opostas** antes e depois deles (Tanner et al., 2015). Veja a [figura](../../06-preprocessamento/filtragem.md).
+Passa-altas acima de ~0,3 Hz **atenuam** componentes lentos (P3, N400) e **criam deflexões opostas** antes e depois deles ([Tanner et al., 2015](https://doi.org/10.1111/psyp.12437)). Veja a [figura](../../06-preprocessamento/filtragem.md).
 
 ## 5. Referência
 

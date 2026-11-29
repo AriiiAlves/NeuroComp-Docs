@@ -103,7 +103,7 @@ Configure a visualização com sensibilidade de ~7–10 µV/mm e 30 mm/s (ou jan
 | Vigília de repouso, olhos fechados | ≥ 20 min de registro útil (total) | Aberturas oculares periódicas (testar reatividade) |
 | **Abertura/fechamento ocular** | várias vezes | Reatividade do alfa |
 | **Hiperventilação** | 3 min (+ ≥ 1 min de recuperação) | ~20 respirações profundas/min; contraindicações (ver [Epilepsia](../01-neurociencia/epilepsia.md#contraindicacoes-a-hiperventilacao)) |
-| **Estimulação luminosa intermitente (ELI)** | 1–30 Hz (protocolo europeu: 1, 2, 8, 10, 15, 18, 20, 25, 40, 50, 60 Hz), trens de ~5–10 s com olhos abertos, fechando e fechados | Lâmpada a 30 cm; interromper se houver resposta fotoparoxística generalizada (Kasteleijn-Nolst Trenité et al., 2012) |
+| **Estimulação luminosa intermitente (ELI)** | 1–30 Hz (protocolo europeu: 1, 2, 8, 10, 15, 18, 20, 25, 40, 50, 60 Hz), trens de ~5–10 s com olhos abertos, fechando e fechados | Lâmpada a 30 cm; interromper se houver resposta fotoparoxística generalizada (Kasteleijn-Nolst [Trenité et al., 2012](https://doi.org/10.1111/j.1528-1167.2011.03319.x)) |
 | **Sono** (quando possível) | — | Aumenta o rendimento para descargas |
 | Canais adicionais | ECG obrigatório; EMG/EOG/respiração quando indicado | — |
 

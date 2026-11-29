@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="588.54928pt" height="258.325714pt" viewBox="0 0 588.54928 258.325714" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T01:02:20.066313</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 258.325714 
+L 588.54928 258.325714 
+L 588.54928 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.015981 81.116883 
+L 296.030111 81.116883 
+Q 300.465124 81.116883 300.465124 76.68187 
+L 300.465124 22.722545 
+Q 300.465124 18.287532 296.030111 18.287532 
+L 24.015981 18.287532 
+Q 19.580968 18.287532 19.580968 22.722545 
+L 19.580968 76.68187 
+Q 19.580968 81.116883 24.015981 81.116883 
+z
+" clip-path="url(#p813521b764)" style="fill: #ffffff; stroke: #90a4ae; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 53.582735 158.72961 
+L 325.596864 158.72961 
+Q 330.031877 158.72961 330.031877 154.294597 
+L 330.031877 100.335273 
+Q 330.031877 95.90026 325.596864 95.90026 
+L 53.582735 95.90026 
+Q 49.147722 95.90026 49.147722 100.335273 
+L 49.147722 154.294597 
+Q 49.147722 158.72961 53.582735 158.72961 
+z
+" clip-path="url(#p813521b764)" style="fill: #ffffff; stroke: #5c6bc0; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 83.149488 236.342338 
+L 355.163618 236.342338 
+Q 359.598631 236.342338 359.598631 231.907325 
+L 359.598631 177.948 
+Q 359.598631 173.512987 355.163618 173.512987 
+L 83.149488 173.512987 
+Q 78.714475 173.512987 78.714475 177.948 
+L 78.714475 231.907325 
+Q 78.714475 236.342338 83.149488 236.342338 
+z
+" clip-path="url(#p813521b764)" style="fill: #ffffff; stroke: #283593; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 393.600397 199.383896 
+L 569.522579 199.383896 
+Q 573.957592 199.383896 573.957592 194.948883 
+L 573.957592 59.680987 
+Q 573.957592 55.245974 569.522579 55.245974 
+L 393.600397 55.245974 
+Q 389.165384 55.245974 389.165384 59.680987 
+L 389.165384 194.948883 
+Q 389.165384 199.383896 393.600397 199.383896 
+z
+" clip-path="url(#p813521b764)" style="fill: #e8eaf6; stroke: #3f51b5; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #90a4ae" x="26.972657" y="30.78365" transform="rotate(-0 26.972657 30.78365)">task-rest_eeg.json  (raiz: todos os sujeitos)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; fill: #263238" transform="translate(32.516423 52.339943)">"TaskName": "rest"</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; fill: #263238" transform="translate(32.516423 60.741857)">"PowerLineFrequency": 60</text>
+    <text style="font-size: 7px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; fill: #263238" transform="translate(32.516423 69.180959)">"SamplingFrequency": 500</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #5c6bc0" x="56.53941" y="108.396377" transform="rotate(-0 56.53941 108.396377)">sub-01/sub-01_task-rest_eeg.json</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #263238" x="62.083176" y="138.391772" transform="rotate(-0 62.083176 138.391772)">"SamplingFrequency": 1000</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #283593" x="86.106163" y="186.009105" transform="rotate(-0 86.106163 186.009105)">sub-01/ses-1/eeg/sub-01_ses-1_task-rest_eeg.json</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #263238" x="91.649929" y="215.985906" transform="rotate(-0 91.649929 215.985906)">"EEGReference": "Cz"</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #78909c" transform="translate(8.247375 106.817758)">mais</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #78909c" transform="translate(7.2 114.379481)">geral</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #78909c" transform="translate(37.814128 184.178485)">mais</text>
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #78909c" transform="translate(21.308128 191.992208)">específico</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #3f51b5" transform="translate(433.368128 65.628938)">Metadados efetivos de</text>
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #3f51b5" transform="translate(415.327113 74.630989)">sub-01_ses-1_task-rest_eeg.edf</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #263238" x="398.404994" y="106.932522" transform="rotate(-0 398.404994 106.932522)">"TaskName": "rest"</text>
+   </g>
+   <g id="text_11">
+    <text style="font-style: italic; font-size: 6.2px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #90a4ae" x="566.565903" y="115.99027" transform="rotate(-0 566.565903 115.99027)">raiz</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #263238" x="398.404994" y="129.846756" transform="rotate(-0 398.404994 129.846756)">"PowerLineFrequency": 60</text>
+   </g>
+   <g id="text_13">
+    <text style="font-style: italic; font-size: 6.2px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #90a4ae" x="566.565903" y="138.904503" transform="rotate(-0 566.565903 138.904503)">raiz</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #263238" x="398.404994" y="152.779318" transform="rotate(-0 398.404994 152.779318)">"SamplingFrequency": 1000</text>
+   </g>
+   <g id="text_15">
+    <text style="font-style: italic; font-size: 6.2px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #5c6bc0" x="566.565903" y="161.818737" transform="rotate(-0 566.565903 161.818737)">sub-01 sobrescreve</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #263238" x="398.404994" y="175.675224" transform="rotate(-0 398.404994 175.675224)">"EEGReference": "Cz"</text>
+   </g>
+   <g id="text_17">
+    <text style="font-style: italic; font-size: 6.2px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #283593" x="566.565903" y="184.732729" transform="rotate(-0 566.565903 184.732729)">ses-1</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #78909c" transform="translate(383.948003 221.160692)">JSON: as chaves se combinam (vale a do nível mais baixo).</text>
+    <text style="font-size: 6.6px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #78909c" transform="translate(401.113675 229.346496)">TSV: não se combinam (vale só o mais próximo).</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 34.364345 82.964805 
+Q 34.364345 113.455519 34.364345 142.8282 
+" clip-path="url(#p813521b764)" style="fill: none; stroke: #78909c; stroke-linecap: round"/>
+    <path d="M 35.964345 139.6282 
+L 34.364345 142.8282 
+L 32.764345 139.6282 
+z
+" clip-path="url(#p813521b764)" style="fill: #78909c; stroke: #78909c; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 63.931098 160.577532 
+Q 63.931098 191.068247 63.931098 220.440927 
+" clip-path="url(#p813521b764)" style="fill: none; stroke: #78909c; stroke-linecap: round"/>
+    <path d="M 65.531098 217.240927 
+L 63.931098 220.440927 
+L 62.331098 217.240927 
+z
+" clip-path="url(#p813521b764)" style="fill: #78909c; stroke: #78909c; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 363.294475 125.467013 
+Q 375.305968 125.467013 385.528607 125.467013 
+" clip-path="url(#p813521b764)" style="fill: none; stroke: #3f51b5; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 381.128607 123.267013 
+L 385.528607 125.467013 
+L 381.128607 127.667013 
+z
+" clip-path="url(#p813521b764)" style="fill: #3f51b5; stroke: #3f51b5; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p813521b764">
+   <rect x="12.18928" y="7.2" width="569.16" height="243.925714"/>
+  </clipPath>
+ </defs>
+</svg>

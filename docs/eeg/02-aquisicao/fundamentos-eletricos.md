@@ -65,6 +65,11 @@ Equivalência clássica dos aparelhos analógicos: **constante de tempo** \(\tau
 
 Um filtro de 1ª ordem atenua **6 dB por oitava** (20 dB/década). Filtros de ordem \(n\) atenuam \(6n\) dB/oitava.
 
+![Divisor de tensão e filtros RC](../assets/figuras/divisor_rc.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** (A) Fração do sinal que chega ao amplificador em função da impedância do eletrodo, para três impedâncias de entrada (\(Z_{in}/(Z_{in}+Z_e)\)). Com \(Z_{in}\) de 1 GΩ, mesmo eletrodos secos perdem menos de 1 %. (B) Resposta de filtros passa-alta de 1ª ordem com as constantes de tempo da tabela e de um passa-baixa de 70 Hz. No corte o ganho é −3 dB; abaixo dele, a atenuação cresce 20 dB por década.
+///
+
 ## Decibéis
 
 \[

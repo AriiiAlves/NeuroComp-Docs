@@ -4,10 +4,20 @@
     Script **executável e testado** que leva um registro bruto (ERP CORE, tarefa Flanker) até ERPs limpos, com **controle de qualidade** e **registro de proveniência**: importação → tipos de canal e montagem → filtragem → detecção de canais ruins (PyPREP) → referência média → **ICA** (Picard estendido em cópia de 1 Hz; ICLabel + EOG) → interpolação → epochs → **autoreject** local → médias por condição → **relatório HTML** → derivados com **JSON de parâmetros e métricas**. Adapte o bloco `PARAMS` para o seu estudo.
 
 ```mermaid
-flowchart LR
-    A[Importar] --> B[Montagem e tipos] --> C[Filtro 0,1–40 Hz] --> D[Canais ruins<br/>PyPREP] --> E[Referência média]
-    E --> F[ICA em cópia 1 Hz<br/>ICLabel + EOG] --> G[Aplicar ICA] --> H[Interpolar]
-    H --> I[Epochs] --> J[autoreject local] --> K[ERPs] --> L[Relatório + JSON]
+flowchart TB
+    subgraph L1["Contínuo"]
+      direction LR
+      A[Importar] --> B[Montagem e tipos] --> C[Filtro 0,1–40 Hz] --> D[Canais ruins<br/>PyPREP] --> E[Referência média]
+    end
+    subgraph L2["Artefatos"]
+      direction LR
+      F[ICA em cópia 1 Hz<br/>ICLabel + EOG] --> G[Aplicar ICA] --> H[Interpolar]
+    end
+    subgraph L3["Epochs e saída"]
+      direction LR
+      I[Epochs] --> J[autoreject local] --> K[ERPs] --> L[Relatório + JSON]
+    end
+    L1 --> L2 --> L3
 ```
 
 ## Código

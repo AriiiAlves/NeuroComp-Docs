@@ -1,27 +1,23 @@
 # Sono, vigília e consciência
 
 !!! abstract "Resumo"
-    A vigília é mantida pelo **sistema reticular ativador ascendente** (colinérgico, noradrenérgico, serotoninérgico, histaminérgico, orexinérgico), que despolariza tálamo e córtex e dessincroniza o EEG. O sono é organizado por um **"interruptor" hipotalâmico** (VLPO ↔ sistemas de alerta) e dividido em **N1, N2, N3 e REM** (AASM). Cada estágio tem grafoelementos característicos: **ondas do vértex, fusos, complexos K, ondas lentas, dentes de serra**. Anestesia geral e coma compartilham mecanismos e padrões de EEG com o sono, mas não são equivalentes a ele (Brown et al., 2010).
+    A vigília é mantida pelo **sistema reticular ativador ascendente** (colinérgico, noradrenérgico, serotoninérgico, histaminérgico, orexinérgico), que despolariza tálamo e córtex e dessincroniza o EEG. O sono é organizado por um **"interruptor" hipotalâmico** (VLPO ↔ sistemas de alerta) e dividido em **N1, N2, N3 e REM** (AASM). Cada estágio tem grafoelementos característicos: **ondas do vértex, fusos, complexos K, ondas lentas, dentes de serra**. Anestesia geral e coma compartilham mecanismos e padrões de EEG com o sono, mas não são equivalentes a ele ([Brown et al., 2010](https://doi.org/10.1056/NEJMra0808281)).
 
 ## Sistemas de alerta e o interruptor sono-vigília
 
-```mermaid
-flowchart LR
-    subgraph VIG["Sistemas promotores de vigília"]
-      LC["Locus coeruleus<br/>(NA)"]; DR["Rafe dorsal<br/>(5-HT)"]; TMN["Tuberomamilar<br/>(histamina)"]
-      PPT["PPT/LDT<br/>(ACh)"]; BF["Prosencéfalo basal<br/>(ACh, GABA)"]; ORX["Hipotálamo lateral<br/>(orexina)"]
-    end
-    VLPO["VLPO / MnPO<br/>(GABA, galanina)"]
-    VLPO -- inibe --> LC & DR & TMN
-    LC & DR & TMN -- inibem --> VLPO
-    ORX -- estabiliza --> LC & TMN
-    VIG --> TH["Tálamo + córtex<br/>despolarizados → EEG dessincronizado"]
-    VLPO --> SONO["Sono NREM<br/>→ fusos, delta, oscilação lenta"]
-```
+![Interruptor sono-vigília](../assets/figuras/interruptor_sono.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** O interruptor sono-vigília (*flip-flop*). Núcleos do tronco, do hipotálamo e do prosencéfalo basal mantêm tálamo e córtex despolarizados durante a vigília. O VLPO/MnPO, GABAérgico, os inibe durante o sono e é inibido pelas monoaminas. Como cada lado silencia o outro, o sistema tende a ficar num dos dois estados e passa de um ao outro rapidamente. A orexina excita os sistemas de vigília e estabiliza o estado; sem ela (narcolepsia tipo 1), as transições ficam instáveis. Adenosina e relógio circadiano ajustam o momento da troca ([Saper et al., 2010](https://doi.org/10.1016/j.neuron.2010.11.032)).
+///
 
-- O modelo de **flip-flop** explica transições rápidas e estáveis entre estados (Saper et al., 2010).
+- O modelo de **flip-flop** explica transições rápidas e estáveis entre estados ([Saper et al., 2010](https://doi.org/10.1016/j.neuron.2010.11.032)).
 - **Processo S** (pressão homeostática, ligada à adenosina) e **processo C** (circadiano, núcleo supraquiasmático) regulam o momento do sono (modelo de dois processos de Borbély).
 - **Narcolepsia tipo 1**: perda de neurônios de orexina leva a instabilidade dos estados e REM de início precoce (SOREMP no TMLS).
+
+![Modelo de dois processos da regulação do sono](../assets/figuras/dois_processos.svg){ .fig loading=lazy }
+/// caption
+**Figura 2.** Simulação do modelo de dois processos com os parâmetros de [Daan et al. (1984)](https://doi.org/10.1152/ajpregu.1984.246.2.R161): o processo S sobe durante a vigília (constante de tempo de 18,2 h) e cai durante o sono (4,2 h); os limiares superior e inferior oscilam com o processo C, de período de 24 h. (A) Com o sono livre, a pessoa adormece por volta das 23 h e acorda por volta das 7 h. (B) Mantida acordada até a noite seguinte, S chega bem mais alto. No modelo, a atividade de ondas lentas (SWA) do sono acompanha o valor de S, por isso o sono de recuperação começa com mais N3 e mais SWA.
+///
 
 ## Estagiamento do sono (AASM)
 
@@ -35,9 +31,14 @@ flowchart LR
 | **N3** | 15–25 % (↓ com a idade) | **Ondas lentas** de 0,5–2 Hz, > 75 µV pico a pico (derivação frontal), em ≥ 20 % da época | Ausente | Baixo |
 | **R** (REM) | 20–25 % | Baixa amplitude, frequência mista; **ondas em dente de serra** (2–6 Hz, central); alfa 1–2 Hz mais lento que na vigília | **Movimentos oculares rápidos** (REMs) | **Atonia** (mínimo da noite) |
 
-![Sono](../assets/figuras/sono_hipnograma.svg){ .fig loading=lazy }
+![Polissonografia sintética por estágio do sono](../assets/figuras/psg_estagios.svg){ .fig loading=lazy }
 /// caption
-**Figura 1.** Hipnograma de uma noite típica e grafoelementos sintéticos. N3 predomina nos primeiros ciclos; REM se alonga ao longo da noite. Ciclos NREM–REM de ~90 min.
+**Figura 3.** Trechos sintéticos de 10 s de cada estágio (a época de estagiamento tem 30 s), com a mesma escala em cada linha. **W**: alfa e piscadas, EMG alto. **N1**: alfa substituído por teta de baixa amplitude, onda aguda do vértex, movimentos oculares lentos. **N2**: fuso e complexo K sobre fundo de frequência mista. **N3**: ondas lentas de alta amplitude, que também aparecem no EOG por proximidade com o córtex frontal. **R**: EEG de baixa voltagem com dentes de serra, movimentos oculares rápidos e atonia, interrompida por um abalo muscular breve.
+///
+
+![Hipnograma e grafoelementos do sono](../assets/figuras/sono_hipnograma.svg){ .fig loading=lazy }
+/// caption
+**Figura 4.** Hipnograma de uma noite típica e grafoelementos sintéticos. N3 predomina nos primeiros ciclos; REM se alonga ao longo da noite. Ciclos NREM–REM de ~90 min.
 ///
 
 ### Grafoelementos do sono
@@ -52,11 +53,16 @@ flowchart LR
 | **Dentes de serra** | 2–6 Hz triangulares, central | — | Antecedem salvas de REMs |
 | **Despertar (arousal)** | Mudança abrupta para alfa/teta/> 16 Hz por ≥ 3 s | — | Fragmentação do sono (apneia, PLMS) |
 
+![Oscilação lenta: estados up e down, EEG e fusos](../assets/figuras/oscilacao_lenta.svg){ .fig loading=lazy }
+/// caption
+**Figura 5.** Esquema da oscilação lenta (< 1 Hz) do sono NREM, com sinais sintéticos. (A) Os neurônios corticais alternam entre o estado *up*, despolarizado e com disparos, e o estado *down*, hiperpolarizado e silencioso (faixas cinza); [Steriade et al. (1993)](https://doi.org/10.1523/JNEUROSCI.13-08-03252.1993) descreveram essa alternância em registros intracelulares. (B) No EEG de superfície, o estado *down* aparece como uma onda negativa ampla; o complexo K é um estado *down* isolado ([Cash et al., 2009](https://doi.org/10.1126/science.1169626)). (C) Filtrado em 11–16 Hz, o sinal mostra fusos que surgem logo após cada transição *down* → *up*. Esse aninhamento entre oscilação lenta e fusos é considerado importante para a consolidação da memória.
+///
+
 ### Mudanças ao longo da vida
 
 - **Recém-nascido**: sono ativo (precursor do REM, ~50 %) e sono quieto (traçado alternante). Ciclos de ~50–60 min.
 - **Fusos** aparecem ao redor de 6–8 semanas de vida (inicialmente assíncronos entre hemisférios até ~2 anos).
-- **Adolescência**: queda de ~60 % na SWA, paralela à poda sináptica (Feinberg & Campbell, 2010).
+- **Adolescência**: queda de ~60 % na SWA, paralela à poda sináptica ([Feinberg & Campbell, 2010](https://doi.org/10.1016/j.bandc.2009.09.008)).
 - **Idosos**: ↓ N3, ↓ amplitude de ondas lentas e fusos, ↑ despertares, avanço de fase circadiana.
 
 ## Anestesia geral
@@ -70,7 +76,12 @@ flowchart LR
 | **Óxido nitroso** | NMDA | Beta/gama alto; ↓ potência lenta |
 | **Opioides** | µ-opioide | Delta em doses altas |
 
-Fonte: Purdon et al. (2013, 2015); Brown et al. (2010). Índices processados (BIS, PSI, entropia) são aproximações proprietárias desses padrões e falham com cetamina, óxido nitroso e EMG.
+Fonte: Purdon et al. ([2013](https://doi.org/10.1073/pnas.1221180110), [2015](https://doi.org/10.1097/ALN.0000000000000841)); [Brown et al. (2010)](https://doi.org/10.1056/NEJMra0808281). Índices processados (BIS, PSI, entropia) são aproximações proprietárias desses padrões e falham com cetamina, óxido nitroso e EMG.
+
+![Assinaturas espectrais da anestesia geral](../assets/figuras/anestesia_espectros.svg){ .fig loading=lazy }
+/// caption
+**Figura 6.** Sinais e espectros sintéticos, com formas baseadas nas descrições de Purdon et al. ([2013](https://doi.org/10.1073/pnas.1221180110), [2015](https://doi.org/10.1097/ALN.0000000000000841)). (A) Espectrograma frontal de uma indução e emergência com propofol: o EEG acordado tem pouca potência; na sedação surge um beta "paradoxal"; com a perda da consciência aparecem a oscilação lenta e o alfa frontal (~10 Hz); doses altas levam ao surto-supressão (faixas verticais); na emergência a sequência se inverte. (B) Espectros esquemáticos: propofol e sevoflurano com lenta + alfa (o sevoflurano soma teta), dexmedetomidina com fusos (~13 Hz) sobre ondas lentas, cetamina sem alfa e com excesso de beta/gama.
+///
 
 ## Consciência e coma
 
@@ -83,11 +94,16 @@ Fonte: Purdon et al. (2013, 2015); Brown et al. (2010). Índices processados (BI
 | **Periódicos (GPDs/LPDs)** | Anóxia, metabólico, lesões | Risco de crises; ver terminologia ACNS |
 | **Reatividade** | Mudança do EEG com estímulo (dor, som, abertura ocular) | **Presença = melhor prognóstico** |
 
-No coma pós-parada cardíaca, um EEG "altamente maligno" (supressão, surto-supressão com ou sem descargas) após 24 h prediz mau desfecho com alta especificidade (Westhall et al., 2016; Nolan et al., 2021). EEG **contínuo, reativo e de voltagem normal** em 12–24 h prediz bom desfecho.
+No coma pós-parada cardíaca, um EEG "altamente maligno" (supressão, surto-supressão com ou sem descargas) após 24 h prediz mau desfecho com alta especificidade ([Westhall et al., 2016](https://doi.org/10.1212/WNL.0000000000002462); [Nolan et al., 2021](https://doi.org/10.1007/s00134-021-06368-4)). EEG **contínuo, reativo e de voltagem normal** em 12–24 h prediz bom desfecho.
+
+![Padrões de fundo do EEG no coma pós-anóxia](../assets/figuras/coma_padroes.svg){ .fig loading=lazy }
+/// caption
+**Figura 7.** Traçados sintéticos de 20 s dos padrões de fundo, do mais benigno ao mais maligno, com as categorias de [Westhall et al. (2016)](https://doi.org/10.1212/WNL.0000000000002462). A faixa cinza marca ±10 µV, o limiar de supressão da terminologia ACNS ([Hirsch et al., 2021](https://doi.org/10.1097/WNP.0000000000000806)). A porcentagem à direita é a fração do tempo em que o sinal ficou dentro dessa faixa numa janela móvel de 0,25 s: até 49 % é traçado descontínuo; de 50 % a 99 %, surto-supressão. Surtos idênticos entre si, repetidos com a mesma forma, são um sinal de pior prognóstico na encefalopatia pós-anóxia.
+///
 
 ### Morte encefálica
 
-O EEG é teste **auxiliar** (não obrigatório em todos os protocolos) e exige requisitos técnicos estritos: **ausência de atividade elétrica cerebral > 2 µV**, sensibilidade de 2 µV/mm, ≥ 30 min de registro, distâncias inter-eletrodo ≥ 10 cm, impedâncias entre 100 Ω e 10 kΩ, testes de reatividade e exclusão de hipotermia e depressores do SNC (Stecker et al., 2016; Greer et al., 2023). No Brasil, a **Resolução CFM nº 2.173/2017** define o protocolo e aceita o EEG como exame complementar.
+O EEG é teste **auxiliar** (não obrigatório em todos os protocolos) e exige requisitos técnicos estritos: **ausência de atividade elétrica cerebral > 2 µV**, sensibilidade de 2 µV/mm, ≥ 30 min de registro, distâncias inter-eletrodo ≥ 10 cm, impedâncias entre 100 Ω e 10 kΩ, testes de reatividade e exclusão de hipotermia e depressores do SNC ([Stecker et al., 2016](https://doi.org/10.1097/WNP.0000000000000322); [Greer et al., 2023](https://doi.org/10.1212/WNL.0000000000207740)). No Brasil, a **Resolução CFM nº 2.173/2017** define o protocolo e aceita o EEG como exame complementar.
 
 ## Referências
 
@@ -107,3 +123,5 @@ O EEG é teste **auxiliar** (não obrigatório em todos os protocolos) e exige r
 14. Greer DM, Kirschen MP, Lewis A, et al. Pediatric and adult brain death/death by neurologic criteria determination: consensus guideline. *Neurology*. 2023;101(24):1112–1132. [doi:10.1212/WNL.0000000000207740](https://doi.org/10.1212/WNL.0000000000207740)
 15. Conselho Federal de Medicina. Resolução CFM nº 2.173/2017: define os critérios do diagnóstico de morte encefálica. *Diário Oficial da União*; 15 dez 2017. [portal.cfm.org.br](https://sistemas.cfm.org.br/normas/visualizar/resolucoes/BR/2017/2173)
 16. Hirsch LJ, Fong MWK, Leitinger M, et al. American Clinical Neurophysiology Society's Standardized Critical Care EEG Terminology: 2021 Version. *J Clin Neurophysiol*. 2021;38(1):1–29. [doi:10.1097/WNP.0000000000000806](https://doi.org/10.1097/WNP.0000000000000806)
+17. Daan S, Beersma DGM, Borbély AA. Timing of human sleep: recovery process gated by a circadian pacemaker. *Am J Physiol*. 1984;246(2 Pt 2):R161–R183. [doi:10.1152/ajpregu.1984.246.2.R161](https://doi.org/10.1152/ajpregu.1984.246.2.R161)
+18. Cash SS, Halgren E, Dehghani N, et al. The human K-complex represents an isolated cortical down-state. *Science*. 2009;324(5930):1084–1087. [doi:10.1126/science.1169626](https://doi.org/10.1126/science.1169626)

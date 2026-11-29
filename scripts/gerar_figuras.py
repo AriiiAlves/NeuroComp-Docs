@@ -15,61 +15,14 @@ simulações ou de sinais sintéticos, com parâmetros documentados no código.
 """
 from __future__ import annotations
 
-import os
 import sys
-from pathlib import Path
 
-import matplotlib
+import matplotlib.pyplot as plt  # noqa: F401
+import numpy as np
+from scipy import signal
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from scipy import signal  # noqa: E402
-
-RAIZ = Path(__file__).resolve().parents[1]
-SAIDA = RAIZ / "docs" / "eeg" / "assets" / "figuras"
-SAIDA.mkdir(parents=True, exist_ok=True)
-
-# Paleta consistente com docs/assets/css/extra.css
-COR = {
-    "delta": "#4e79a7", "theta": "#59a14f", "alpha": "#f28e2b",
-    "beta": "#e15759", "gamma": "#b07aa1", "cinza": "#666666",
-    "azul": "#3f51b5", "laranja": "#ff7043",
-}
-BANDAS = [  # (nome, fmin, fmax, cor)
-    ("δ delta", 0.5, 4, COR["delta"]), ("θ teta", 4, 8, COR["theta"]),
-    ("α alfa", 8, 13, COR["alpha"]), ("β beta", 13, 30, COR["beta"]),
-    ("γ gama", 30, 80, COR["gamma"]),
-]
-
-plt.rcParams.update({
-    "figure.dpi": 110, "savefig.bbox": "tight", "font.size": 9,
-    "axes.spines.top": False, "axes.spines.right": False,
-    "axes.titlesize": 10, "axes.titleweight": "bold",
-    "svg.fonttype": "none", "figure.facecolor": "white",
-})
-RNG = np.random.default_rng(42)
-
-
-def salvar(fig, nome: str) -> None:
-    caminho = SAIDA / f"{nome}.svg"
-    fig.savefig(caminho, facecolor="white")
-    previa = os.environ.get("EEG_FIG_PREVIA")  # opcional: também salva PNG para revisão
-    if previa:
-        Path(previa).mkdir(parents=True, exist_ok=True)
-        fig.savefig(Path(previa) / f"{nome}.png", facecolor="white", dpi=80)
-    plt.close(fig)
-    print(f"  ✓ {caminho.relative_to(RAIZ)}")
-
-
-def ruido_rosa(n: int, fs: float, expoente: float = 1.0) -> np.ndarray:
-    """Ruído com espectro 1/f^expoente (componente aperiódica do EEG)."""
-    f = np.fft.rfftfreq(n, 1 / fs)
-    f[0] = f[1]
-    espectro = (RNG.standard_normal(f.size) + 1j * RNG.standard_normal(f.size)) / f ** (expoente / 2)
-    x = np.fft.irfft(espectro, n)
-    return x / x.std()
-
+from figuras.base import BANDAS, COR, RAIZ, RNG, SAIDA, ruido_rosa, salvar  # noqa: F401
+from figuras import neuro, aquisicao, dados, analise, preproc  # módulos por seção
 
 # ---------------------------------------------------------------------------
 # 1. Neurofisiologia
@@ -354,22 +307,69 @@ def fig_epilepsia():
 # 2. Aquisição
 # ---------------------------------------------------------------------------
 def fig_montagem_1020():
-    import mne
-    mne.set_log_level("ERROR")
-    m = mne.channels.make_standard_montage("standard_1020")
-    nomes = "Fp1 Fp2 F7 F3 Fz F4 F8 T7 C3 Cz C4 T8 P7 P3 Pz P4 P8 O1 O2 A1 A2".split()
-    info = mne.create_info(nomes, 256, "eeg"); info.set_montage(m)
-    fig = mne.viz.plot_sensors(info, show_names=True, show=False)
-    fig.set_size_inches(5, 5)
-    fig.axes[0].set_title("Sistema 10-20 (21 eletrodos, nomenclatura moderna)")
+    """Sistema 10-20 (vista de cima e corte sagital) e sistema 10-10, em geometria idealizada."""
+    from matplotlib.patches import Arc, Circle, Ellipse
+    from figuras.desenho import SISTEMA_1020, SUAVE, TINTA, cabeca, eletrodo, letra, posicoes_1010, tela
+    xy = posicoes_1010()
+    azul, cinza = "#3f51b5", "#90a4ae"
+    fig = plt.figure(figsize=(10.4, 5.0))
+    ax = fig.add_axes([0.0, 0.02, 0.52, 0.92])
+    ax2 = fig.add_axes([0.55, 0.1, 0.44, 0.8])
+    tela(None, (-1.3, 1.3), (-1.12, 1.2), ax=ax)
+    cabeca(ax)
+    ax.add_patch(Circle((0, 0), 0.8, fc="none", ec=cinza, lw=0.9, ls="--", zorder=2))
+    ax.plot([0, 0], [0.8, -0.8], color=cinza, lw=0.9, ls="--", zorder=2)
+    ax.plot([-0.8, 0.8], [0, 0], color=cinza, lw=0.9, ls="--", zorder=2)
+    for n in SISTEMA_1020:
+        eletrodo(ax, *xy[n], n, cor=azul, r=0.085, fs=6.6)
+    for n, s in (("A1", -1), ("A2", 1)):
+        eletrodo(ax, s * 1.04, -0.12, n, cor="#78909c", r=0.075, fs=6.2)
+    ax.text(0, 1.13, "nariz (násio)", ha="center", va="bottom", fontsize=7, color=SUAVE)
+    ax.text(0, -1.05, "ínio", ha="center", va="top", fontsize=7, color=SUAVE)
+    ax.text(0.57, 0.62, "circunferência\n(10 % acima de Nz/Iz)", fontsize=6.5, color=SUAVE, rotation=-45,
+            ha="center", va="center")
+    ax.text(-1.2, 0.3, "E", fontsize=9, color=SUAVE, fontweight="bold", ha="center")
+    ax.text(1.2, 0.3, "D", fontsize=9, color=SUAVE, fontweight="bold", ha="center")
+    ax.set_title("Vista de cima", fontsize=9, loc="left")
+    letra(ax, "A", x=0.02, y=0.97)
+    # corte sagital: násio → ínio com as frações 10/20/20/20/20/10 %
+    tela(None, (-1.45, 1.45), (-0.55, 1.35), ax=ax2)
+    ax2.add_patch(Arc((0, 0), 2, 2, theta1=0, theta2=180, color=TINTA, lw=1.4))
+    ax2.plot([-1.0, -1.08, -1.0], [0.0, -0.18, -0.3], color=TINTA, lw=1.4)   # nariz
+    ax2.plot([1.0, 0.95, 0.55], [0.0, -0.45, -0.55], color=TINTA, lw=1.4)   # nuca
+    ax2.plot([-1.0, -0.75], [-0.3, -0.5], color=TINTA, lw=1.4)
+    ax2.add_patch(Ellipse((0.1, -0.12), 0.18, 0.32, fc="#fafafa", ec=TINTA, lw=1.1))
+    ax2.text(0.1, -0.35, "ponto pré-auricular", ha="center", va="top", fontsize=6.5, color=SUAVE)
+    marcos = [("Nz", 180), ("Fpz", 162), ("Fz", 126), ("Cz", 90), ("Pz", 54), ("Oz", 18), ("Iz", 0)]
+    for nome, a in marcos:
+        x, y = np.cos(np.radians(a)), np.sin(np.radians(a))
+        if nome in ("Nz", "Iz"):
+            ax2.plot(x, y, "s", color=TINTA, ms=5)
+            ax2.text(x * 1.12, y - 0.04, nome, ha="center", va="top", fontsize=7.5, color=TINTA, fontweight="bold")
+        else:
+            eletrodo(ax2, x, y, nome, cor=azul, r=0.085, fs=6.4)
+    for (_, a0), (_, a1) in zip(marcos[:-1], marcos[1:]):
+        am = np.radians((a0 + a1) / 2)
+        pct = "10 %" if abs(a0 - a1) == 18 else "20 %"
+        ax2.text(1.24 * np.cos(am), 1.24 * np.sin(am), pct, ha="center", va="center", fontsize=7.5,
+                 color="#e64a19", fontweight="bold")
+    ax2.text(0, 0.35, "distância násio–ínio\n= 100 %", ha="center", fontsize=7.5, color=SUAVE)
+    ax2.set_title("Linha média sagital (perfil, nariz à esquerda)", fontsize=9, loc="left")
+    letra(ax2, "B", x=0.0, y=1.0)
     salvar(fig, "sistema_1020")
-    nomes = ("Fp1 Fpz Fp2 AF7 AF3 AFz AF4 AF8 F9 F7 F5 F3 F1 Fz F2 F4 F6 F8 F10 FT9 FT7 FC5 FC3 FC1 FCz FC2 FC4 FC6 FT8 FT10 "
-             "T9 T7 C5 C3 C1 Cz C2 C4 C6 T8 T10 TP9 TP7 CP5 CP3 CP1 CPz CP2 CP4 CP6 TP8 TP10 P9 P7 P5 P3 P1 Pz P2 P4 P6 P8 P10 "
-             "PO7 PO3 POz PO4 PO8 O1 Oz O2 Iz").split()
-    info = mne.create_info(nomes, 256, "eeg"); info.set_montage(mne.channels.make_standard_montage("standard_1005"))
-    fig = mne.viz.plot_sensors(info, show_names=True, show=False)
-    fig.set_size_inches(6.5, 6.5)
-    fig.axes[0].set_title("Sistema 10-10 (ACNS 2006): 72 posições comuns")
+    # 10-10
+    fig, ax = plt.subplots(figsize=(6.6, 6.4))
+    tela(None, (-1.32, 1.32), (-1.18, 1.25), ax=ax)
+    cabeca(ax, R=1.1)
+    for n, (x, y) in xy.items():
+        principal = n in SISTEMA_1020
+        eletrodo(ax, x, y, n, cor=azul if principal else "white", cor_texto="white" if principal else TINTA,
+                 borda=azul if not principal else "white", r=0.066, fs=5.6)
+    ax.add_patch(Circle((-1.25, -1.08), 0.04, fc=azul, ec="white"))
+    ax.text(-1.18, -1.08, "posições do 10-20", va="center", fontsize=7)
+    ax.add_patch(Circle((-1.25, -1.17), 0.04, fc="white", ec=azul))
+    ax.text(-1.18, -1.17, "acrescentadas no 10-10", va="center", fontsize=7)
+    ax.text(0, 1.21, "nariz", ha="center", va="bottom", fontsize=7, color=SUAVE)
     salvar(fig, "sistema_1010")
 
 
@@ -614,6 +614,11 @@ FIGURAS = {
     "filtros": fig_filtros, "filtro_erp": fig_filtro_distorcao, "ica": fig_ica, "tfr": fig_tfr,
     "referencia": fig_pipeline_psd_referencias,
 }
+# Figuras dos módulos de scripts/figuras/ (cada um define seu próprio FIGURAS)
+for _modulo in (neuro, aquisicao, dados, analise, preproc):
+    for _nome, _func in _modulo.FIGURAS.items():
+        assert _nome not in FIGURAS, f"nome de figura duplicado: {_nome}"
+        FIGURAS[_nome] = _func
 
 if __name__ == "__main__":
     pedidas = sys.argv[1:] or list(FIGURAS)

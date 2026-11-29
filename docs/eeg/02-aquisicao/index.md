@@ -6,19 +6,27 @@
 ## A cadeia de aquisição
 
 ```mermaid
-flowchart LR
-    S["Fonte cortical<br/>(dipolo)"] --> T["Tecidos<br/>LCR, crânio, pele"]
-    T --> E["Eletrodo + gel<br/>Ag/AgCl, Z_pele"]
-    E --> C["Cabo<br/>(blindagem / eletrodo ativo)"]
-    C --> A["Pré-amplificador<br/>diferencial<br/>CMRR, Z_in, DRL"]
-    A --> F["Filtros analógicos<br/>passa-alta (AC) / anti-aliasing"]
-    F --> D["ADC<br/>fs, bits, faixa dinâmica"]
-    D --> I["Isolamento galvânico<br/>(segurança)"]
-    I --> R["Software de registro<br/>+ marcadores/eventos"]
-    R --> FILE["Arquivo<br/>EDF/BDF/BrainVision…"]
-    N1["Interferência 50/60 Hz"] -.-> C
-    N2["Movimento, suor"] -.-> E
-    N3["EOG, EMG, ECG"] -.-> T
+flowchart TB
+    subgraph CORPO["Do córtex ao eletrodo"]
+      direction LR
+      S["Fonte cortical<br/>(dipolo)"] --> T["Tecidos<br/>LCR, crânio, pele"]
+      T --> E["Eletrodo + gel<br/>Ag/AgCl, Z_pele"]
+      N3["EOG, EMG, ECG"] -.-> T
+      N2["Movimento, suor"] -.-> E
+    end
+    subgraph INSTR["Instrumentação"]
+      direction LR
+      N1["Interferência 50/60 Hz"] -.-> C
+      C["Cabo<br/>(blindagem / eletrodo ativo)"] --> A["Pré-amplificador<br/>diferencial<br/>CMRR, Z_in, DRL"]
+      A --> F["Filtros analógicos<br/>passa-alta (AC) /<br/>anti-aliasing"]
+      F --> D["ADC<br/>fs, bits, faixa dinâmica"]
+    end
+    subgraph REG["Registro"]
+      direction LR
+      I["Isolamento galvânico<br/>(segurança)"] --> R["Software de registro<br/>+ marcadores/eventos"]
+      R --> FILE["Arquivo<br/>EDF/BDF/BrainVision…"]
+    end
+    CORPO --> INSTR --> REG
 ```
 
 ## Páginas desta seção
@@ -52,7 +60,7 @@ flowchart LR
 | Filtro passa-alta (registro) | 0,1–0,5 Hz (ou DC) | DC ou 0,01–0,1 Hz | Filtrar mais tarde em software |
 | Filtro passa-baixa (registro) | anti-aliasing a ~fs/4 | idem | — |
 
-Fontes: Sinha et al. (2016, ACNS Guideline 1); Peltola et al. (2023, IFCN/ILAE); Keil et al. (2014).
+Fontes: Sinha et al. (2016, ACNS Guideline 1); Peltola et al. (2023, IFCN/ILAE); [Keil et al. (2014)](https://doi.org/10.1111/psyp.12147).
 
 ## Referências
 

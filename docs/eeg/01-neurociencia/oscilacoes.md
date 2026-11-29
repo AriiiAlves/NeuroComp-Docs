@@ -1,14 +1,14 @@
 # Geração de oscilações
 
 !!! abstract "Resumo"
-    Oscilações cerebrais surgem de três mecanismos combinados: **(1) propriedades intrínsecas** de membrana (marca-passos com correntes T, h e de K⁺ lentas), **(2) circuitos de retroalimentação** excitação-inibição (PING, ING) e **(3) laços tálamo-corticais e cortico-corticais** com atrasos de condução. A frequência de uma oscilação depende das **constantes de tempo sinápticas** (por exemplo, a cinética do GABA-A define o gama) e do **tamanho da rede**: ritmos mais lentos recrutam áreas maiores (Buzsáki & Draguhn, 2004). O espectro do EEG combina **picos oscilatórios** sobre uma **componente aperiódica 1/f^χ**.
+    Oscilações cerebrais surgem de três mecanismos combinados: **(1) propriedades intrínsecas** de membrana (marca-passos com correntes T, h e de K⁺ lentas), **(2) circuitos de retroalimentação** excitação-inibição (PING, ING) e **(3) laços tálamo-corticais e cortico-corticais** com atrasos de condução. A frequência de uma oscilação depende das **constantes de tempo sinápticas** (por exemplo, a cinética do GABA-A define o gama) e do **tamanho da rede**: ritmos mais lentos recrutam áreas maiores ([Buzsáki & Draguhn, 2004](https://doi.org/10.1126/science.1099745)). O espectro do EEG combina **picos oscilatórios** sobre uma **componente aperiódica 1/f^χ**.
 
 ## Por que o cérebro oscila
 
-- **Comunicação seletiva**: grupos neuronais que oscilam em fase trocam informação com mais eficiência (*communication through coherence*; Fries, 2015).
-- **Janelas temporais de excitabilidade**: a fase de uma oscilação lenta modula a amplitude de uma rápida (acoplamento fase-amplitude), o que organiza a codificação (*theta-gamma code*; Lisman & Jensen, 2013).
-- **Inibição funcional**: o alfa reflete **inibição pulsada** de regiões irrelevantes à tarefa (*gating by inhibition*; Jensen & Mazaheri, 2010; Klimesch et al., 2007).
-- **Manutenção do estado**: o beta sinaliza "status quo", isto é, manutenção do estado sensório-motor e cognitivo atual (Engel & Fries, 2010).
+- **Comunicação seletiva**: grupos neuronais que oscilam em fase trocam informação com mais eficiência (*communication through coherence*; [Fries, 2015](https://doi.org/10.1016/j.neuron.2015.09.034)).
+- **Janelas temporais de excitabilidade**: a fase de uma oscilação lenta modula a amplitude de uma rápida (acoplamento fase-amplitude), o que organiza a codificação (*theta-gamma code*; [Lisman & Jensen, 2013](https://doi.org/10.1016/j.neuron.2013.03.007)).
+- **Inibição funcional**: o alfa reflete **inibição pulsada** de regiões irrelevantes à tarefa (*gating by inhibition*; [Jensen & Mazaheri, 2010](https://doi.org/10.3389/fnhum.2010.00186); [Klimesch et al., 2007](https://doi.org/10.1016/j.brainresrev.2006.06.003)).
+- **Manutenção do estado**: o beta sinaliza "status quo", isto é, manutenção do estado sensório-motor e cognitivo atual ([Engel & Fries, 2010](https://doi.org/10.1016/j.conb.2010.02.015)).
 - **Consolidação de memória no sono**: acoplamento entre ondas lentas, fusos e *ripples* hipocampais.
 
 ## Mecanismos por faixa
@@ -38,22 +38,20 @@ flowchart LR
 
 - **PING** (*pyramidal-interneuron network gamma*): E dispara, excita I, e I inibe E por ~ τ_GABA. Quando a inibição decai, E dispara de novo. O período ≈ 20–25 ms resulta em ~40–50 Hz.
 - **ING** (*interneuron network gamma*): apenas interneurônios mutuamente inibidos, acoplados por *gap junctions*.
-- Evidência causal: estimulação optogenética de PV+ em ~40 Hz gera gama e melhora o processamento sensorial (Cardin et al., 2009; Sohal et al., 2009).
+- Evidência causal: estimulação optogenética de PV+ em ~40 Hz gera gama e melhora o processamento sensorial ([Cardin et al., 2009](https://doi.org/10.1038/nature08002); [Sohal et al., 2009](https://doi.org/10.1038/nature07991)).
 - **Implicação clínica:** fármacos que prolongam GABA-A (benzodiazepínicos) **baixam a frequência** do gama e **aumentam beta**. Disfunção de PV+ e NMDA na esquizofrenia reduz a sincronização gama evocada.
+
+![Gama emergente numa rede de piramidais e interneurônios (PING)](../assets/figuras/ping_rede.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Simulação de uma rede PING com 200 piramidais (modelo de Izhikevich, tipo RS) e 50 interneurônios PV⁺ (tipo FS), com entrada excitatória constante e ruidosa. (A) Cada onda de disparos excitatórios recruta os interneurônios, cuja inibição silencia a rede até decair; nenhum neurônio é um marca-passo, o ritmo emerge da interação. (B) A frequência é ditada pela constante de tempo do GABA-A: 42 Hz com 5 ms e 34 Hz com 8 ms. É o mecanismo pelo qual benzodiazepínicos, que prolongam o GABA-A, baixam a frequência do gama.
+///
 
 ### O laço tálamo-cortical
 
-```mermaid
-flowchart TB
-    CX["Córtex (camada VI)"] -- glutamato --> TRN["Núcleo reticular (GABA)"]
-    CX -- glutamato --> TC["Tálamo-cortical (TC)"]
-    TC -- glutamato --> CX
-    TC -- colateral --> TRN
-    TRN -- "GABA-A/B (hiperpolariza)" --> TC
-    TC -- "rebote de Ca²⁺ tipo T<br/>(salva de baixo limiar)" --> TC
-    BS["Tronco (ACh, NA, 5-HT)"] -. "despolariza: suprime salvas<br/>(vigília → dessincronização)" .-> TC
-    BS -.-> TRN
-```
+![Laço tálamo-cortical](../assets/figuras/laco_talamocortical.svg){ .fig loading=lazy }
+/// caption
+**Figura 2.** O laço tálamo-cortical. Os neurônios TC excitam o córtex e, por colaterais, o núcleo reticular (TRN); o TRN, GABAérgico, hiperpolariza os TC; a camada VI do córtex excita ambos. Hiperpolarizados, os TC respondem com salvas de Ca²⁺ tipo T (rebote de baixo limiar). O tronco encefálico (ACh, NA, 5-HT) despolariza TC e TRN na vigília, suprime as salvas e dessincroniza o EEG.
+///
 
 - **Vigília** (ACh/NA alto): TC despolarizado, em modo tônico. O tálamo transmite fielmente e o EEG fica dessincronizado (baixa voltagem, rápido).
 - **Sono NREM** (ACh/NA baixos): TC hiperpolarizado, em modo de salvas. Surgem **fusos** (TRN como marca-passo) e depois **delta** e **oscilação lenta**.
@@ -61,10 +59,15 @@ flowchart TB
 
 ## Oscilações transitórias × sustentadas
 
-Muitas "oscilações" vistas em médias são, em ensaios individuais, **salvas transitórias** (*bursts*) de 50–150 ms. É o caso do beta sensório-motor (Sherman et al., 2016; Shin et al., 2017). Isso tem implicações:
+Muitas "oscilações" vistas em médias são, em ensaios individuais, **salvas transitórias** (*bursts*) de 50–150 ms. É o caso do beta sensório-motor ([Sherman et al., 2016](https://doi.org/10.1073/pnas.1604135113); [Shin et al., 2017](https://doi.org/10.7554/eLife.29086)). Isso tem implicações:
 
 - A **potência média** pode mudar porque muda a **taxa de salvas**, e não a amplitude de uma oscilação contínua.
-- Métodos de detecção de salvas (limiar de amplitude, *cycle-by-cycle*; Cole & Voytek, 2019) complementam a análise espectral.
+- Métodos de detecção de salvas (limiar de amplitude, *cycle-by-cycle*; [Cole & Voytek, 2019](https://doi.org/10.1152/jn.00273.2019)) complementam a análise espectral.
+
+![Salvas transitórias de beta e sua média](../assets/figuras/salvas_beta.svg){ .fig loading=lazy }
+/// caption
+**Figura 3.** Simulação de 150 ensaios em que o beta ocorre apenas como salvas breves, em momentos aleatórios. Nenhum ensaio tem uma oscilação contínua, mas a média do envelope parece uma oscilação sustentada que cai durante o movimento (ERD) e sobe depois (rebote, ERS). Aqui, a única coisa que muda é a **taxa** de salvas, não a amplitude delas.
+///
 
 ## Componente aperiódica (1/f)
 
@@ -78,15 +81,15 @@ onde \(\chi\) é o **expoente** (inclinação em log-log), \(b\) o *offset* e \(
 
 ![Espectro 1/f](../assets/figuras/espectro_1f.svg){ .fig loading=lazy }
 /// caption
-**Figura 1.** Espectro sintético de adulto em vigília com olhos fechados. Em log-log, a componente aperiódica é aproximadamente uma reta (inclinação −χ) e os picos (alfa ≈ 10 Hz, beta ≈ 20 Hz) aparecem acima dela.
+**Figura 4.** Espectro sintético de adulto em vigília com olhos fechados. Em log-log, a componente aperiódica é aproximadamente uma reta (inclinação −χ) e os picos (alfa ≈ 10 Hz, beta ≈ 20 Hz) aparecem acima dela.
 ///
 
 !!! warning "Por que isso importa na prática"
-    Medir "potência alfa" como área sob a curva entre 8 e 13 Hz mistura **oscilação** e **aperiódico**. Diferenças de grupo em "potência de banda" podem refletir mudanças no **expoente** (idade, medicação, estado) sem nenhuma mudança oscilatória real. Use parametrização espectral (*specparam*, antigo FOOOF; Donoghue et al., 2020). Veja [Análise espectral](../05-analise/trilha/06-espectral.md).
+    Medir "potência alfa" como área sob a curva entre 8 e 13 Hz mistura **oscilação** e **aperiódico**. Diferenças de grupo em "potência de banda" podem refletir mudanças no **expoente** (idade, medicação, estado) sem nenhuma mudança oscilatória real. Use parametrização espectral (*specparam*, antigo FOOOF; [Donoghue et al., 2020](https://doi.org/10.1038/s41593-020-00744-x)). Veja [Análise espectral](../05-analise/trilha/06-espectral.md).
 
 | Fator | Efeito no expoente aperiódico |
 |---|---|
-| Envelhecimento | Espectro mais plano (expoente ↓) (Voytek et al., 2015) |
+| Envelhecimento | Espectro mais plano (expoente ↓) ([Voytek et al., 2015](https://doi.org/10.1523/JNEUROSCI.2332-14.2015)) |
 | Sono N3 / anestesia com propofol | Espectro mais íngreme (expoente ↑), mais inibição |
 | Cetamina | Mais plano |
 | Desenvolvimento infantil | Expoente ↓ com a idade |
@@ -94,7 +97,7 @@ onde \(\chi\) é o **expoente** (inclinação em log-log), \(b\) o *offset* e \(
 
 ## Dessincronização e sincronização relacionadas a eventos (ERD/ERS)
 
-Pfurtscheller e Lopes da Silva (1999) definiram:
+[Pfurtscheller e Lopes da Silva (1999)](https://doi.org/10.1016/S1388-2457(99)00141-8) definiram:
 
 \[
 \text{ERD/ERS}\,(\%) = \frac{P_{\text{evento}} - P_{\text{baseline}}}{P_{\text{baseline}}}\times 100
@@ -116,7 +119,12 @@ Esses fenômenos são a base das **interfaces cérebro-computador (BCI)** de ima
 | Fase-fase | Relação n:m de fases | Alfa-gama |
 | Amplitude-amplitude | Correlação de envelopes | — |
 
-Medidas comuns: *Modulation Index* de Tort et al. (2010), PLV entre fase lenta e envelope rápido. **Cuidado:** formas de onda não senoidais (como o μ, em forma de arco) geram falso PAC (Aru et al., 2015).
+Medidas comuns: *Modulation Index* de [Tort et al. (2010)](https://doi.org/10.1152/jn.00106.2010), PLV entre fase lenta e envelope rápido. **Cuidado:** formas de onda não senoidais (como o μ, em forma de arco) geram falso PAC ([Aru et al., 2015](https://doi.org/10.1016/j.conb.2014.08.002)).
+
+![Acoplamento fase-amplitude teta-gama](../assets/figuras/pac_teta_gama.svg){ .fig loading=lazy }
+/// caption
+**Figura 5.** Acoplamento fase-amplitude sintético. (A) O sinal bruto é separado em teta (4–8 Hz) e gama (45–75 Hz); o envelope do gama (linha grossa) cresce a cada pico do teta. (B) A amplitude média do gama por fase do teta (dois ciclos mostrados) tem máximo em 0°, o pico do teta. O *Modulation Index* de [Tort et al. (2010)](https://doi.org/10.1152/jn.00106.2010) mede quanto essa distribuição se afasta de uma distribuição uniforme.
+///
 
 ## Referências
 

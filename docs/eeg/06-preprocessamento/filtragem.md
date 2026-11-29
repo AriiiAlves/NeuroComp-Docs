@@ -50,7 +50,7 @@ Passa-alta de 0,1 Hz com \(\Delta f\) = 0,1 Hz a 500 Hz: \(N \approx\) 16.500 am
 
 ![Distorção](../assets/figuras/filtro_distorcao_erp.svg){ .fig loading=lazy }
 /// caption
-**Figura 2.** Um componente lento positivo (tipo P3) após passa-altas zero-fase de 0,1, 0,5 e 2 Hz. Cortes altos reduzem a amplitude e **criam ondas negativas antes e depois**, que podem ser confundidas com componentes reais (Acunzo et al., 2012; Tanner et al., 2015).
+**Figura 2.** Um componente lento positivo (tipo P3) após passa-altas zero-fase de 0,1, 0,5 e 2 Hz. Cortes altos reduzem a amplitude e **criam ondas negativas antes e depois**, que podem ser confundidas com componentes reais ([Acunzo et al., 2012](https://doi.org/10.1016/j.jneumeth.2012.06.011); [Tanner et al., 2015](https://doi.org/10.1111/psyp.12437)).
 ///
 
 | Problema | Causa | Prevenção |
@@ -88,10 +88,10 @@ mne.viz.plot_filter(h, raw.info["sfreq"])
 
 | Objetivo | Passa-alta | Passa-baixa | Observações |
 |---|---|---|---|
-| ERP (P3, N400, LPP, CNV) | **0,01–0,1 Hz** | 30–40 Hz | Ver ERP CORE (Kappenman et al., 2021) |
+| ERP (P3, N400, LPP, CNV) | **0,01–0,1 Hz** | 30–40 Hz | Ver ERP CORE ([Kappenman et al., 2021](https://doi.org/10.1016/j.neuroimage.2020.117465)) |
 | ERP precoce (P1, N1, ABR) | 0,1 Hz | 40–100 Hz (ABR: 100–3000 Hz) | — |
 | Espectro / oscilações de repouso | 0,5–1 Hz | 45 Hz (ou sem, se analisar gama) | — |
-| **Treinar a ICA** | **1–2 Hz** | 100 Hz ou sem | Aplicar a ICA ao dado com o passa-alta final (Winkler et al., 2015) |
+| **Treinar a ICA** | **1–2 Hz** | 100 Hz ou sem | Aplicar a ICA ao dado com o passa-alta final ([Winkler et al., 2015](https://doi.org/10.1109/EMBC.2015.7319296)) |
 | BCI de imagética motora | 4–8 Hz | 30–40 Hz | Restrito a μ/β |
 | Sono | 0,3 Hz | 35 Hz | AASM |
 | Clínico (leitura) | 0,5–1 Hz | 70 Hz | Exibição |

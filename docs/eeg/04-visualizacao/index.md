@@ -22,7 +22,7 @@ flowchart TD
 | [Navegador de sinais do MNE](mne-browser.md) | `raw.plot()` em detalhe: navegação, atalhos, canais ruins, anotações, filtros de exibição, projeções |
 | [Galeria de gráficos MNE](graficos-mne.md) | PSD, topomapas, sensores, ERPs (`plot_joint`, `compare_evokeds`), `plot_image`, TFR, ICA, 3D, `mne.Report`, com figuras de dados reais |
 | [Leitura visual clínica](leitura-clinica.md) | Como ler EEG: sensibilidade, velocidade, filtros, montagens, roteiro sistemático |
-| [Visualizador no navegador](visualizador-web.md) | Ferramenta interativa: abra seu `.edf` localmente, troque montagens, filtre e veja o espectro |
+| [Visualizador no navegador](../../ferramentas/visualizador-de-eeg.md) | Ferramenta interativa: abra seu `.edf` localmente, troque montagens, filtre e veja o espectro |
 | [Outras ferramentas](outras-ferramentas.md) | MNELAB, EDFbrowser, EEGLAB, Brainstorm, FieldTrip, BrainVision Analyzer, Persyst |
 
 ## Princípios de boa visualização de EEG
@@ -30,7 +30,7 @@ flowchart TD
 1. **Escala adequada**: sensibilidade fixa (µV/mm ou µV por divisão) para comparar canais. Evite autoescala por canal na leitura clínica.
 2. **Filtros de exibição ≠ filtros de análise**: filtros de exibição ajudam a ler, mas **deformam** a morfologia. Sempre saiba quais estão ativos.
 3. **Várias montagens**: um achado deve ser confirmado em mais de uma montagem.
-4. **Mapas de cor perceptualmente uniformes** e divergentes centrados em zero para dados com sinal (RdBu_r). Evite *jet/rainbow* (Crameri et al., 2020).
+4. **Mapas de cor perceptualmente uniformes** e divergentes centrados em zero para dados com sinal (RdBu_r). Evite *jet/rainbow* ([Crameri et al., 2020](https://doi.org/10.1038/s41467-020-19160-7)).
 5. **Polaridade declarada**: positivo para cima ou negativo para cima.
 6. **Mostre a incerteza**: intervalos de confiança em ERPs, número de ensaios, número de sujeitos.
 

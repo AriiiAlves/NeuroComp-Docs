@@ -93,7 +93,7 @@ print(f"Razão teta/beta em Cz (olhos abertos): {tbr:.2f}  |  Razão delta/alfa 
 ```
 
 !!! warning "Interprete razões com cautela"
-    A **razão teta/beta** não é um teste diagnóstico de TDAH ([Neurodivergências](../../01-neurociencia/neurodivergencias.md)). A **razão delta/alfa (DAR)** tem valor prognóstico em AVC agudo em séries clínicas (Finnigan & van Putten, 2013), mas depende de montagem, filtros e estado. Use valores normativos do **mesmo protocolo**.
+    A **razão teta/beta** não é um teste diagnóstico de TDAH ([Neurodivergências](../../01-neurociencia/neurodivergencias.md)). A **razão delta/alfa (DAR)** tem valor prognóstico em AVC agudo em séries clínicas ([Finnigan & van Putten, 2013](https://doi.org/10.1016/j.clinph.2012.07.003)), mas depende de montagem, filtros e estado. Use valores normativos do **mesmo protocolo**.
 
 ## 6. Parametrização espectral (*specparam*, antigo FOOOF)
 
@@ -111,7 +111,7 @@ print(np.round(picos, 2))
 modelo.plot()
 ```
 
-O modelo ajusta \(\log_{10}P(f) = b - \log_{10}(f^{\chi}) + \sum_k G_k(f)\). O **expoente** \(\chi\) reflete a inclinação 1/f (relacionada ao balanço E/I, à idade e ao estado) e os **picos** \(G_k\) são as oscilações verdadeiras, com potência medida **acima** do aperiódico (Donoghue et al., 2020).
+O modelo ajusta \(\log_{10}P(f) = b - \log_{10}(f^{\chi}) + \sum_k G_k(f)\). O **expoente** \(\chi\) reflete a inclinação 1/f (relacionada ao balanço E/I, à idade e ao estado) e os **picos** \(G_k\) são as oscilações verdadeiras, com potência medida **acima** do aperiódico ([Donoghue et al., 2020](https://doi.org/10.1038/s41593-020-00744-x)).
 
 ## 7. Vários sujeitos: tabela para estatística
 

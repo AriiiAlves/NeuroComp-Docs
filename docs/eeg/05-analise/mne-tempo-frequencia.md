@@ -23,11 +23,11 @@ X[k] = \sum_{n=0}^{N-1} x[n]\,w[n]\,e^{-j2\pi kn/N},\qquad f_k = k\,\frac{f_s}{N
 
 ### Welch
 
-Divide o sinal em segmentos (com sobreposição, tipicamente 50 %), aplica uma janela (Hamming no MNE), calcula o periodograma de cada um e **promedia**. Menor variância às custas de resolução (Welch, 1967).
+Divide o sinal em segmentos (com sobreposição, tipicamente 50 %), aplica uma janela (Hamming no MNE), calcula o periodograma de cada um e **promedia**. Menor variância às custas de resolução ([Welch, 1967](https://doi.org/10.1109/TAU.1967.1161901)).
 
 ### Multitaper
 
-Usa \(K \approx 2NW - 1\) janelas ortogonais (DPSS/Slepian) e promedia os espectros. Controle explícito da **largura de banda** \(W\) (suavização espectral ±W Hz). Ótimo para sinais curtos e para separar picos (Thomson, 1982; Prerau et al., 2017).
+Usa \(K \approx 2NW - 1\) janelas ortogonais (DPSS/Slepian) e promedia os espectros. Controle explícito da **largura de banda** \(W\) (suavização espectral ±W Hz). Ótimo para sinais curtos e para separar picos ([Thomson, 1982](https://doi.org/10.1109/PROC.1982.12433); [Prerau et al., 2017](https://doi.org/10.1152/physiol.00062.2015)).
 
 ### Wavelets de Morlet
 
@@ -44,6 +44,11 @@ Usa \(K \approx 2NW - 1\) janelas ortogonais (DPSS/Slepian) e promedia os espect
 | Morlet | Varia com f (σ_t ∝ n_cycles/f) | ERD/ERS, oscilações induzidas, ITC |
 | Stockwell | Varia com f | Alternativa ao Morlet |
 | Hilbert (filtro + envelope) | Depende do filtro | Envelope de banda, PAC |
+
+![Resolução tempo-frequência das wavelets de Morlet](../assets/figuras/morlet_resolucao.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Valores calculados com as fórmulas acima. (A) Wavelets de 10 Hz com 3 e 7 ciclos: \(\sigma_t\) de 48 e 111 ms. (B) As mesmas wavelets no domínio da frequência: \(\sigma_f\) de 3,3 e 1,4 Hz. Ganhar resolução num domínio custa resolução no outro. (C) Com `n_cycles` fixo, a wavelet encurta à medida que a frequência sobe; com `n_cycles = freqs / 2`, a duração fica constante (~160 ms de largura 2σ) em todas as frequências.
+///
 
 ## API
 

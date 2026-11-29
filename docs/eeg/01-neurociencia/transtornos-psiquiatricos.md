@@ -17,11 +17,11 @@
 
 | Medida | Achado | Robustez |
 |---|---|---|
-| **MMN** | ↓ amplitude (d ≈ 0,9–1,0 em crônicos); menor em primeiro episódio; prediz conversão em alto risco | <span class="badge ev-b">ROBUSTO EM GRUPO</span> (Umbricht & Krljes, 2005; Light & Näätänen, 2013) |
-| **ASSR 40 Hz** | ↓ potência e ↓ ITC (coerência inter-ensaio) | <span class="badge ev-b">ROBUSTO EM GRUPO</span> (Kwon et al., 1999; Thuné et al., 2016) |
+| **MMN** | ↓ amplitude (d ≈ 0,9–1,0 em crônicos); menor em primeiro episódio; prediz conversão em alto risco | <span class="badge ev-b">ROBUSTO EM GRUPO</span> ([Umbricht & Krljes, 2005](https://doi.org/10.1016/j.schres.2004.12.002); [Light & Näätänen, 2013](https://doi.org/10.1073/pnas.1313287110)) |
+| **ASSR 40 Hz** | ↓ potência e ↓ ITC (coerência inter-ensaio) | <span class="badge ev-b">ROBUSTO EM GRUPO</span> ([Kwon et al., 1999](https://doi.org/10.1001/archpsyc.56.11.1001); [Thuné et al., 2016](https://doi.org/10.1001/jamapsychiatry.2016.2619)) |
 | **P300** | ↓ amplitude (auditiva), traço e estado | Robusto em grupo |
-| **Fusos do sono** | ↓ densidade de fusos (também em parentes de 1º grau) | <span class="badge ev-b">PROMISSOR</span> (Ferrarelli et al., 2007) |
-| Gama evocado / induzido | ↓ sincronização (disfunção de interneurônios PV+ e NMDA) | Moderado (Uhlhaas & Singer, 2010) |
+| **Fusos do sono** | ↓ densidade de fusos (também em parentes de 1º grau) | <span class="badge ev-b">PROMISSOR</span> ([Ferrarelli et al., 2007](https://doi.org/10.1176/ajp.2007.164.3.483)) |
+| Gama evocado / induzido | ↓ sincronização (disfunção de interneurônios PV+ e NMDA) | Moderado ([Uhlhaas & Singer, 2010](https://doi.org/10.1038/nrn2774)) |
 | Potência de repouso | ↑ delta e teta (frontal), ↓ alfa | Moderado, afetado por antipsicóticos |
 | P50 *gating* (supressão de pares de cliques) | ↓ supressão | Moderado |
 | Microestados | ↓ duração/ocorrência da classe D, ↑ classe C | <span class="badge ev-c">EXPERIMENTAL</span> |
@@ -32,9 +32,9 @@ Mecanismo integrador: **hipofunção de receptores NMDA em interneurônios PV+**
 
 | Medida | Achado | Robustez |
 |---|---|---|
-| **Assimetria alfa frontal (FAA)** | Hipótese de menor ativação frontal esquerda (↑ alfa esquerdo) | <span class="badge ev-c">FRACA</span>: meta-análise sem efeito diagnóstico (van der Vinne et al., 2017) |
-| **Teta do cíngulo anterior rostral** (fonte, eLORETA) | ↑ teta pré-tratamento prediz melhor resposta a antidepressivos | <span class="badge ev-b">PROMISSOR</span> (Pizzagalli et al., 2018; estudo EMBARC) |
-| Assinaturas de ML (EMBARC) | Modelos de EEG de repouso preveem resposta à sertralina × placebo | <span class="badge ev-c">EXPERIMENTAL</span> (Wu et al., 2020) |
+| **Assimetria alfa frontal (FAA)** | Hipótese de menor ativação frontal esquerda (↑ alfa esquerdo) | <span class="badge ev-c">FRACA</span>: meta-análise sem efeito diagnóstico ([van der Vinne et al., 2017](https://doi.org/10.1016/j.nicl.2017.07.006)) |
+| **Teta do cíngulo anterior rostral** (fonte, eLORETA) | ↑ teta pré-tratamento prediz melhor resposta a antidepressivos | <span class="badge ev-b">PROMISSOR</span> ([Pizzagalli et al., 2018](https://doi.org/10.1001/jamapsychiatry.2018.0252); estudo EMBARC) |
+| Assinaturas de ML (EMBARC) | Modelos de EEG de repouso preveem resposta à sertralina × placebo | <span class="badge ev-c">EXPERIMENTAL</span> ([Wu et al., 2020](https://doi.org/10.1038/s41587-019-0397-3)) |
 | Meta-análise de preditores de resposta | Nenhum biomarcador EEG isolado com acurácia suficiente; vieses de publicação | Widge et al., 2019 |
 | Sono | ↓ latência REM, ↑ densidade REM, ↓ SWA | Robusto em grupo |
 | *Reward positivity* (RewP/FRN) | ↓ (anedonia) | Moderado |
@@ -48,14 +48,14 @@ Mecanismo integrador: **hipofunção de receptores NMDA em interneurônios PV+**
 
 | Condição | Achado |
 |---|---|
-| **TOC** | **↑ ERN** (hiperatividade no monitoramento de erros), achado replicado; persiste após tratamento (marcador de traço) (Weinberg et al., 2015) |
+| **TOC** | **↑ ERN** (hiperatividade no monitoramento de erros), achado replicado; persiste após tratamento (marcador de traço) ([Weinberg et al., 2015](https://doi.org/10.1016/j.ijpsycho.2015.02.029)) |
 | Ansiedade generalizada | ↑ ERN, ↑ beta frontal (variável) |
 | TEPT | ↑ P3a e MMN a estímulos de ameaça; ↓ alfa; alterações do sono REM |
 | Fobias | Viés atencional (N2pc, LPP aumentados para estímulos fóbicos) |
 
 ## Dependência química
 
-- **Alcoolismo**: ↓ P300 em pacientes **e em filhos de alcoolistas** (marcador de risco/endofenótipo); ↑ beta de repouso (Porjesz et al., 2005). Abstinência alcoólica traz risco de crises e delirium tremens (EEG de baixa voltagem e rápido).
+- **Alcoolismo**: ↓ P300 em pacientes **e em filhos de alcoolistas** (marcador de risco/endofenótipo); ↑ beta de repouso ([Porjesz et al., 2005](https://doi.org/10.1016/j.clinph.2004.12.016)). Abstinência alcoólica traz risco de crises e delirium tremens (EEG de baixa voltagem e rápido).
 - **Benzodiazepínicos**: ↑ beta (fármaco). Abstinência traz risco de crises.
 - **Cannabis**: alterações leves (↑ alfa), ↓ MMN com uso pesado.
 - **Estimulantes** (cocaína, anfetaminas): ↑ beta, crises.
@@ -68,11 +68,11 @@ Mecanismo integrador: **hipofunção de receptores NMDA em interneurônios PV+**
 
 ## Projetos e conceitos de transdiagnóstico
 
-O **RDoC** (*Research Domain Criteria*, NIMH) propõe estudar dimensões (valência negativa, controle cognitivo, sistemas de recompensa) atravessando diagnósticos. ERPs como ERN, RewP, P300 e MMN são medidas fisiológicas centrais nesse quadro. Bancos como o **HBN (Healthy Brain Network)**, com EEG de milhares de crianças e adolescentes e fenotipagem psiquiátrica, estão disponíveis via [EEGDash](../07-datasets/eegdash.md) (Alexander et al., 2017).
+O **RDoC** (*Research Domain Criteria*, NIMH) propõe estudar dimensões (valência negativa, controle cognitivo, sistemas de recompensa) atravessando diagnósticos. ERPs como ERN, RewP, P300 e MMN são medidas fisiológicas centrais nesse quadro. Bancos como o **HBN (Healthy Brain Network)**, com EEG de milhares de crianças e adolescentes e fenotipagem psiquiátrica, estão disponíveis via [EEGDash](../07-datasets/eegdash.md) ([Alexander et al., 2017](https://doi.org/10.1038/sdata.2017.181)).
 
 ## Revisão geral
 
-Newson e Thiagarajan (2019) revisaram 184 estudos de EEG de repouso em transtornos psiquiátricos. Conclusões: padrões de banda se sobrepõem muito entre transtornos (↑ teta e delta em vários; alfa ↓ em alguns), há heterogeneidade metodológica grande, e são necessários estudos maiores, com protocolos padronizados e dados abertos.
+[Newson e Thiagarajan (2019)](https://doi.org/10.3389/fnhum.2018.00521) revisaram 184 estudos de EEG de repouso em transtornos psiquiátricos. Conclusões: padrões de banda se sobrepõem muito entre transtornos (↑ teta e delta em vários; alfa ↓ em alguns), há heterogeneidade metodológica grande, e são necessários estudos maiores, com protocolos padronizados e dados abertos.
 
 ## Referências
 

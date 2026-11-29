@@ -35,14 +35,14 @@ V_{diff,erro} \approx V_{cm}\,\frac{\Delta Z}{Z_{cm}}
 \text{CMRR}_{efetivo} \approx \frac{Z_{cm}}{\Delta Z}
 \]
 
-**Exemplo:** \(V_{cm}\) = 10 mV, \(\Delta Z\) = 10 kΩ, \(Z_{cm}\) = 100 MΩ → erro de **1 µV**. Com \(Z_{cm}\) = 10 GΩ → 0,01 µV. Daí as duas regras: **impedância de entrada alta** e **impedâncias de eletrodo equilibradas** (Metting van Rijn et al., 1990).
+**Exemplo:** \(V_{cm}\) = 10 mV, \(\Delta Z\) = 10 kΩ, \(Z_{cm}\) = 100 MΩ → erro de **1 µV**. Com \(Z_{cm}\) = 10 GΩ → 0,01 µV. Daí as duas regras: **impedância de entrada alta** e **impedâncias de eletrodo equilibradas** ([Metting van Rijn et al., 1990](https://doi.org/10.1007/BF02441961)).
 
 ## Reduzindo o modo comum: terra, DRL e CMS/DRL
 
 | Técnica | Como funciona | Exemplo |
 |---|---|---|
 | **Eletrodo "terra" (ground)** passivo | Conecta o corpo ao comum do amplificador isolado, limitando o \(V_{cm}\) | AFz, Fpz, testa ou punho em sistemas clínicos |
-| **DRL** (*driven right leg*) | Mede o \(V_{cm}\), inverte e amplifica, e injeta pela "terra": realimentação negativa ativa que reduz o \(V_{cm}\) em 20–40 dB | ECG, EEG; ADS1299 (*bias drive*) (Winter & Webster, 1983) |
+| **DRL** (*driven right leg*) | Mede o \(V_{cm}\), inverte e amplifica, e injeta pela "terra": realimentação negativa ativa que reduz o \(V_{cm}\) em 20–40 dB | ECG, EEG; ADS1299 (*bias drive*) ([Winter & Webster, 1983](https://doi.org/10.1109/TBME.1983.325168)) |
 | **CMS/DRL** (BioSemi) | **CMS** (*Common Mode Sense*) é o eletrodo de referência ativo do laço; **DRL** força o potencial do corpo a seguir a referência. **Não há referência fixa no registro**: os dados são gravados "contra CMS", com ~40 dB de CMRR extra, e a re-referência offline é **obrigatória** | BioSemi ActiveTwo |
 | **Isolamento galvânico** | Amplificador alimentado por bateria/isolado: o \(V_{cm}\) em relação à rede fica pequeno e flutuante | Todos os equipamentos médicos |
 | **Blindagem ativa** (*active shielding*) | A malha do cabo é acionada com o próprio sinal (*guarding*), anulando a capacitância cabo-blindagem | Sistemas de alta impedância |

@@ -1,11 +1,11 @@
 # Variantes normais e padrões benignos
 
 !!! abstract "Resumo"
-    Vários padrões **parecem epileptiformes ou patológicos, mas são variantes normais** ou de significado incerto. A **superinterpretação** de variantes benignas é a principal causa de **diagnóstico errado de epilepsia** por EEG (Benbadis & Lin, 2008). Regra prática: variantes benignas costumam ser **monomórficas, rítmicas, dependentes do estado (sonolência), sem onda lenta pós-descarga e sem perturbar o fundo**.
+    Vários padrões **parecem epileptiformes ou patológicos, mas são variantes normais** ou de significado incerto. A **superinterpretação** de variantes benignas é a principal causa de **diagnóstico errado de epilepsia** por EEG ([Benbadis & Lin, 2008](https://doi.org/10.1159/000115641)). Regra prática: variantes benignas costumam ser **monomórficas, rítmicas, dependentes do estado (sonolência), sem onda lenta pós-descarga e sem perturbar o fundo**.
 
 ## Critérios de descarga epileptiforme (IFCN)
 
-Para que um transiente seja classificado como **descarga epileptiforme interictal (IED)**, a IFCN propõe 6 critérios. **≥ 4 de 6** aumentam a especificidade (Kane et al., 2017; Kural et al., 2020):
+Para que um transiente seja classificado como **descarga epileptiforme interictal (IED)**, a IFCN propõe 6 critérios. **≥ 4 de 6** aumentam a especificidade ([Kane et al., 2017](https://doi.org/10.1016/j.cnp.2017.07.002); [Kural et al., 2020](https://doi.org/10.1212/WNL.0000000000009439)):
 
 1. Onda di ou trifásica, com morfologia **aguda ou pontiaguda** (espícula 20–70 ms; onda aguda 70–200 ms).
 2. **Duração diferente** das ondas da atividade de fundo (mais longa ou mais curta).
@@ -13,6 +13,11 @@ Para que um transiente seja classificado como **descarga epileptiforme intericta
 4. Seguida de **onda lenta** associada.
 5. A atividade de fundo ao redor é **perturbada** pela presença da descarga.
 6. **Distribuição** de cargas negativas e positivas compatível com fonte cerebral (campo fisiológico, envolvendo mais de um eletrodo).
+
+![Critérios IFCN numa descarga epileptiforme e numa variante benigna](../assets/figuras/criterios_ifcn.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Traçados sintéticos (negativo para cima). (A) Uma descarga epileptiforme típica preenche os critérios 1 a 5 visíveis num canal; o 6 exige comparar eletrodos vizinhos. (B) Ondas *wicket*, variante benigna: são agudas e se destacam do fundo, mas aparecem em trem, são simétricas, não têm onda lenta e não perturbam o fundo. Preenchem 1–2 critérios, e por isso não devem ser lidas como epileptiformes.
+///
 
 ## Catálogo de variantes benignas
 

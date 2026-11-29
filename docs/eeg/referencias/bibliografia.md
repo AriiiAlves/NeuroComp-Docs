@@ -3,7 +3,7 @@
 # Bibliografia completa
 
 !!! abstract "Sobre esta página"
-    Lista **consolidada e deduplicada** de todas as 498 referências citadas nas 94 páginas do guia, em ordem alfabética, com links para as páginas que as citam. Gerada automaticamente a partir das seções *Referências* de cada página.
+    Lista **consolidada e deduplicada** de todas as 503 referências citadas nas 93 páginas do guia, em ordem alfabética, com links para as páginas que as citam. Gerada automaticamente a partir das seções *Referências* de cada página.
 
 
 ## A
@@ -173,8 +173,6 @@
   <small>Citada em: [Compartilhamento, anonimização e ética](../03-dados/compartilhamento.md)</small>
 - Bridges D, Pitiot A, MacAskill MR, Peirce JW. The timing mega-study: comparing a range of experiment generators, both lab-based and online. *PeerJ*. 2020;8:e9414. [doi:10.7717/peerj.9414](https://doi.org/10.7717/peerj.9414)  
   <small>Citada em: [Sincronização e marcadores](../02-aquisicao/sincronizacao.md)</small>
-- Bristow-Johnson R. *Cookbook formulae for audio EQ biquad filter coefficients* (RBJ Audio EQ Cookbook). [w3.org/TR/audio-eq-cookbook](https://www.w3.org/TR/audio-eq-cookbook/)  
-  <small>Citada em: [Visualizador de EEG no navegador](../04-visualizacao/visualizador-web.md)</small>
 - Brookshire G, Kasper J, Blauch NM, et al. Data leakage in deep learning studies of translational EEG. *Front Neurosci*. 2024;18:1373515. [doi:10.3389/fnins.2024.1373515](https://doi.org/10.3389/fnins.2024.1373515)  
   <small>Citada em: [Braindecode: visão geral](../05-analise/braindecode.md)</small>
 - Brown EN, Lydic R, Schiff ND. General anesthesia, sleep, and coma. *N Engl J Med*. 2010;363:2638–2650. [doi:10.1056/NEJMra0808281](https://doi.org/10.1056/NEJMra0808281)  
@@ -192,6 +190,8 @@
 
 - Cardin JA, Carlén M, Meletis K, et al. Driving fast-spiking cells induces gamma rhythm and controls sensory responses. *Nature*. 2009;459:663–667. [doi:10.1038/nature08002](https://doi.org/10.1038/nature08002)  
   <small>Citada em: [Geração de oscilações](../01-neurociencia/oscilacoes.md)</small>
+- Cash SS, Halgren E, Dehghani N, et al. The human K-complex represents an isolated cortical down-state. *Science*. 2009;324(5930):1084–1087. [doi:10.1126/science.1169626](https://doi.org/10.1126/science.1169626)  
+  <small>Citada em: [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
 - Cavanagh JF, Frank MJ. Frontal theta as a mechanism for cognitive control. *Trends Cogn Sci*. 2014;18(8):414–421. [doi:10.1016/j.tics.2014.04.012](https://doi.org/10.1016/j.tics.2014.04.012)  
   <small>Citada em: [Faixas de frequência](../01-neurociencia/faixas-de-frequencia.md)</small>
 - Chambon S, Galtier MN, Arnal PJ, Wainrib G, Gramfort A. A deep learning architecture for temporal sleep stage classification using multivariate and multimodal time series. *IEEE Trans Neural Syst Rehabil Eng*. 2018;26(4):758–769. [doi:10.1109/TNSRE.2018.2813138](https://doi.org/10.1109/TNSRE.2018.2813138)  
@@ -243,6 +243,8 @@
 
 ## D
 
+- Daan S, Beersma DGM, Borbély AA. Timing of human sleep: recovery process gated by a circadian pacemaker. *Am J Physiol*. 1984;246(2 Pt 2):R161–R183. [doi:10.1152/ajpregu.1984.246.2.R161](https://doi.org/10.1152/ajpregu.1984.246.2.R161)  
+  <small>Citada em: [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
 - Dale AM, Liu AK, Fischl BR, et al. Dynamic statistical parametric mapping: combining fMRI and MEG for high-resolution imaging of cortical activity. *Neuron*. 2000;26(1):55–67. [doi:10.1016/S0896-6273(00)81138-1](https://doi.org/10.1016/S0896-6273(00)81138-1)  
   <small>Citada em: [09 · Localização de fontes com o template fsaverage](../05-analise/trilha/09-fontes.md), [MNE: fontes, conectividade, estatística e decodificação](../05-analise/mne-fontes-estatistica.md)</small>
 - Dayan P, Abbott LF. *Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems*. MIT Press; 2001. ISBN 978-0-262-04199-7.  
@@ -351,7 +353,7 @@
 - Glasser MF, Coalson TS, Robinson EC, et al. A multi-modal parcellation of human cerebral cortex. *Nature*. 2016;536:171–178. [doi:10.1038/nature18933](https://doi.org/10.1038/nature18933)  
   <small>Citada em: [Anatomia cortical e redes](../01-neurociencia/anatomia-cortical.md)</small>
 - Goldberger AL, Amaral LAN, Glass L, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. *Circulation*. 2000;101(23):e215–e220. [doi:10.1161/01.CIR.101.23.e215](https://doi.org/10.1161/01.CIR.101.23.e215)  
-  <small>Citada em: [Compartilhamento, anonimização e ética](../03-dados/compartilhamento.md), [Navegador de sinais do MNE (`raw.plot()`)](../04-visualizacao/mne-browser.md), [Outros repositórios de EEG](../07-datasets/outros-repositorios.md), [Visualizador de EEG no navegador](../04-visualizacao/visualizador-web.md)</small>
+  <small>Citada em: [Compartilhamento, anonimização e ética](../03-dados/compartilhamento.md), [Navegador de sinais do MNE (`raw.plot()`)](../04-visualizacao/mne-browser.md), [Outros repositórios de EEG](../07-datasets/outros-repositorios.md)</small>
 - Goldman DE. Potential, impedance, and rectification in membranes. *J Gen Physiol*. 1943;27(1):37–60. [doi:10.1085/jgp.27.1.37](https://doi.org/10.1085/jgp.27.1.37)  
   <small>Citada em: [Neurônio e potenciais elétricos](../01-neurociencia/neuronio-e-potenciais.md)</small>
 - Goncharova II, McFarland DJ, Vaughan TM, Wolpaw JR. EMG contamination of EEG: spectral and topographical characteristics. *Clin Neurophysiol*. 2003;114(9):1580–1593. [doi:10.1016/S1388-2457(03)00093-2](https://doi.org/10.1016/S1388-2457(03)00093-2)  
@@ -432,12 +434,16 @@
 
 - International Electrotechnical Commission. *IEC 60601-1: Medical electrical equipment – Part 1: General requirements for basic safety and essential performance*; e *IEC 80601-2-26: Particular requirements for the basic safety and essential performance of electroencephalographs*. [iec.ch](https://webstore.iec.ch/)  
   <small>Citada em: [Fundamentos de eletricidade para EEG](../02-aquisicao/fundamentos-eletricos.md)</small>
+- Izhikevich EM. Simple model of spiking neurons. *IEEE Trans Neural Netw*. 2003;14(6):1569–1572. [doi:10.1109/TNN.2003.820440](https://doi.org/10.1109/TNN.2003.820440)  
+  <small>Citada em: [Neurônio e potenciais elétricos](../01-neurociencia/neuronio-e-potenciais.md)</small>
 
 ## J
 
+- Jahr CE, Stevens CF. Voltage dependence of NMDA-activated macroscopic conductances predicted by single-channel kinetics. *J Neurosci*. 1990;10(9):3178–3182. [doi:10.1523/JNEUROSCI.10-09-03178.1990](https://doi.org/10.1523/JNEUROSCI.10-09-03178.1990)  
+  <small>Citada em: [Sinapses e neurotransmissão](../01-neurociencia/sinapses.md)</small>
 - Jas M, Engemann DA, Bekhti Y, Raimondo F, Gramfort A. Autoreject: automated artifact rejection for MEG and EEG data. *NeuroImage*. 2017;159:417–429. [doi:10.1016/j.neuroimage.2017.06.030](https://doi.org/10.1016/j.neuroimage.2017.06.030)  
   <small>Citada em: [04 · Eventos e epochs](../05-analise/trilha/04-eventos-epochs.md), [Canais ruins e interpolação](../06-preprocessamento/canais-ruins.md), [Pipeline completo comentado](../06-preprocessamento/pipeline-completo.md), [Rejeição e correção de artefatos](../06-preprocessamento/rejeicao.md)</small>
-- Jasper HH. The ten-twenty electrode system of the International Federation. *Electroencephalogr Clin Neurophysiol*. 1958;10:371–375.  
+- Jasper HH. The ten-twenty electrode system of the International Federation. *Electroencephalogr Clin Neurophysiol*. 1958;10:371–375. [doi:10.1016/0013-4694(58)90053-1](https://doi.org/10.1016/0013-4694(58)90053-1)  
   <small>Citada em: [Sistema internacional 10-20 e extensões](../02-aquisicao/sistema-10-20.md)</small>
 - Jayaram V, Barachant A. MOABB: trustworthy algorithm benchmarking for BCIs. *J Neural Eng*. 2018;15(6):066011. [doi:10.1088/1741-2552/aadea0](https://doi.org/10.1088/1741-2552/aadea0)  
   <small>Citada em: [12 · Deep learning com Braindecode](../05-analise/trilha/12-deep-learning.md), [7. Busca e acesso a datasets de EEG](../07-datasets/index.md), [Braindecode: referência das principais funções](../05-analise/braindecode-referencia.md), [MOABB: benchmark de interfaces cérebro-computador](../07-datasets/moabb.md)</small>
@@ -475,7 +481,7 @@
 - Keil A, Debener S, Gratton G, et al. Committee report: publication guidelines and recommendations for studies using electroencephalography and magnetoencephalography. *Psychophysiology*. 2014;51(1):1–21. [doi:10.1111/psyp.12147](https://doi.org/10.1111/psyp.12147)  
   <small>Citada em: [2. Aquisição do EEG](../02-aquisicao/index.md), [6. Pré-processamento de EEG](../06-preprocessamento/index.md), [Como usar este guia](../como-usar.md), [Compartilhamento, anonimização e ética](../03-dados/compartilhamento.md), [Potenciais relacionados a eventos (ERP)](../01-neurociencia/potenciais-evocados.md), [Protocolo de coleta](../02-aquisicao/protocolo-de-coleta.md)</small>
 - Kemp B, Olivan J. European data format 'plus' (EDF+), an EDF alike standard format for the exchange of physiological data. *Clin Neurophysiol*. 2003;114(9):1755–1761. [doi:10.1016/S1388-2457(03)00123-8](https://doi.org/10.1016/S1388-2457(03)00123-8)  
-  <small>Citada em: [Formatos de arquivo](../03-dados/formatos.md), [Visualizador de EEG no navegador](../04-visualizacao/visualizador-web.md)</small>
+  <small>Citada em: [Formatos de arquivo](../03-dados/formatos.md)</small>
 - Kemp B, Värri A, Rosa AC, Nielsen KD, Gade J. A simple format for exchange of digitized polygraphic recordings. *Electroencephalogr Clin Neurophysiol*. 1992;82(5):391–393. [doi:10.1016/0013-4694(92)90009-7](https://doi.org/10.1016/0013-4694(92)90009-7)  
   <small>Citada em: [Formatos de arquivo](../03-dados/formatos.md)</small>
 - Kemp B, Zwinderman AH, Tuk B, Kamphuisen HAC, Oberyé JJL. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. *IEEE Trans Biomed Eng*. 2000;47(9):1185–1194. [doi:10.1109/10.867928](https://doi.org/10.1109/10.867928)  
@@ -559,8 +565,10 @@
   <small>Citada em: [11 · Machine learning clássico](../05-analise/trilha/11-ml-classico.md)</small>
 - Luck SJ. *An Introduction to the Event-Related Potential Technique*. 2nd ed. MIT Press; 2014 (cap. 5, "Basic principles of ERP recording"). ISBN 978-0-262-52585-5.  
   <small>Citada em: [Protocolo de coleta](../02-aquisicao/protocolo-de-coleta.md)</small>
+- Luck SJ. *An Introduction to the Event-Related Potential Technique*. 2nd ed. MIT Press; 2014. ISBN [978-0-262-52585-5](https://openlibrary.org/isbn/9780262525855).  
+  <small>Citada em: [Potenciais relacionados a eventos (ERP)](../01-neurociencia/potenciais-evocados.md)</small>
 - Luck SJ. *An Introduction to the Event-Related Potential Technique*. 2nd ed. MIT Press; 2014. ISBN 978-0-262-52585-5.  
-  <small>Citada em: [05 · Potenciais evocados: tarefa Flanker (N2 e ERN)](../05-analise/trilha/05-erp.md), [Eventos, anotações e epochs](../03-dados/eventos-anotacoes-epochs.md), [MNE: `Epochs` e `Evoked`](../05-analise/mne-epochs-evoked.md), [Potenciais relacionados a eventos (ERP)](../01-neurociencia/potenciais-evocados.md)</small>
+  <small>Citada em: [05 · Potenciais evocados: tarefa Flanker (N2 e ERN)](../05-analise/trilha/05-erp.md), [Eventos, anotações e epochs](../03-dados/eventos-anotacoes-epochs.md), [MNE: `Epochs` e `Evoked`](../05-analise/mne-epochs-evoked.md)</small>
 
 ## M
 
@@ -794,6 +802,8 @@
 
 - Raichle ME. The brain's default mode network. *Annu Rev Neurosci*. 2015;38:433–447. [doi:10.1146/annurev-neuro-071013-014030](https://doi.org/10.1146/annurev-neuro-071013-014030)  
   <small>Citada em: [Anatomia cortical e redes](../01-neurociencia/anatomia-cortical.md)</small>
+- Rall W. Theory of physiological properties of dendrites. *Ann N Y Acad Sci*. 1962;96:1071–1092. [doi:10.1111/j.1749-6632.1962.tb54120.x](https://doi.org/10.1111/j.1749-6632.1962.tb54120.x)  
+  <small>Citada em: [Neurônio e potenciais elétricos](../01-neurociencia/neuronio-e-potenciais.md)</small>
 - Rechtschaffen A, Kales A. *A Manual of Standardized Terminology, Techniques and Scoring System for Sleep Stages of Human Subjects*. UCLA Brain Information Service; 1968.  
   <small>Citada em: [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
 - Registre-a em `FIGURAS = {..., "minha": fig_minha}`.  
@@ -834,7 +844,7 @@
 - Sassenhagen J, Draschkow D. Cluster-based permutation tests of MEG/EEG data do not establish significance of effect latency or location. *Psychophysiology*. 2019;56(6):e13335. [doi:10.1111/psyp.13335](https://doi.org/10.1111/psyp.13335)  
   <small>Citada em: [10 · Estatística para EEG](../05-analise/trilha/10-estatistica.md), [MNE: fontes, conectividade, estatística e decodificação](../05-analise/mne-fontes-estatistica.md)</small>
 - Schalk G, McFarland DJ, Hinterberger T, Birbaumer N, Wolpaw JR. BCI2000: a general-purpose brain-computer interface (BCI) system. *IEEE Trans Biomed Eng*. 2004;51(6):1034–1043. [doi:10.1109/TBME.2004.827072](https://doi.org/10.1109/TBME.2004.827072)  
-  <small>Citada em: [01 · Primeiro contato com um arquivo de EEG](../05-analise/trilha/01-primeiro-contato.md), [04 · Eventos e epochs](../05-analise/trilha/04-eventos-epochs.md), [07 · Tempo-frequência: ERD/ERS na imagética motora](../05-analise/trilha/07-tempo-frequencia.md), [Galeria de gráficos do MNE](../04-visualizacao/graficos-mne.md), [Navegador de sinais do MNE (`raw.plot()`)](../04-visualizacao/mne-browser.md), [Trilha de aprendizado: do básico ao avançado](../05-analise/trilha/index.md), [Visualizador de EEG no navegador](../04-visualizacao/visualizador-web.md)</small>
+  <small>Citada em: [01 · Primeiro contato com um arquivo de EEG](../05-analise/trilha/01-primeiro-contato.md), [04 · Eventos e epochs](../05-analise/trilha/04-eventos-epochs.md), [07 · Tempo-frequência: ERD/ERS na imagética motora](../05-analise/trilha/07-tempo-frequencia.md), [Galeria de gráficos do MNE](../04-visualizacao/graficos-mne.md), [Navegador de sinais do MNE (`raw.plot()`)](../04-visualizacao/mne-browser.md), [Trilha de aprendizado: do básico ao avançado](../05-analise/trilha/index.md)</small>
 - Schaworonkow N, Voytek B. Longitudinal changes in aperiodic and periodic activity in electrophysiological recordings in the first seven months of life. *Dev Cogn Neurosci*. 2021;47:100895. [doi:10.1016/j.dcn.2020.100895](https://doi.org/10.1016/j.dcn.2020.100895)  
   <small>Citada em: [Desenvolvimento e envelhecimento](../01-neurociencia/desenvolvimento.md)</small>
 - Scheffer IE, Berkovic S, Capovilla G, et al. ILAE classification of the epilepsies: position paper of the ILAE Commission for Classification and Terminology. *Epilepsia*. 2017;58(4):512–521. [doi:10.1111/epi.13709](https://doi.org/10.1111/epi.13709)  
@@ -1027,8 +1037,8 @@
   <small>Citada em: [2. Aquisição do EEG](../02-aquisicao/index.md), [Fundamentos de eletricidade para EEG](../02-aquisicao/fundamentos-eletricos.md)</small>
 - Weinberg A, Dieterich R, Riesel A. Error-related brain activity in the age of RDoC: a review of the literature. *Int J Psychophysiol*. 2015;98(2):276–299. [doi:10.1016/j.ijpsycho.2015.02.029](https://doi.org/10.1016/j.ijpsycho.2015.02.029)  
   <small>Citada em: [Potenciais relacionados a eventos (ERP)](../01-neurociencia/potenciais-evocados.md), [Transtornos psiquiátricos](../01-neurociencia/transtornos-psiquiatricos.md)</small>
-- Welch PD. The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms. *IEEE Trans Audio Electroacoust*. 1967;15(2):70–73. [doi:10.1109/TAU.1967.1161901](https://doi.org/10.1109/TAU.1967.1161901)  
-  <small>Citada em: [06 · Análise espectral e bandas de frequência](../05-analise/trilha/06-espectral.md), [MNE: espectro e tempo-frequência](../05-analise/mne-tempo-frequencia.md), [Visualizador de EEG no navegador](../04-visualizacao/visualizador-web.md)</small>
+- Welch PD. The use of fast Fourier transform for the estimation of power spectra. *IEEE Trans Audio Electroacoust*. 1967;15(2):70–73. [doi:10.1109/TAU.1967.1161901](https://doi.org/10.1109/TAU.1967.1161901)  
+  <small>Citada em: [06 · Análise espectral e bandas de frequência](../05-analise/trilha/06-espectral.md), [MNE: espectro e tempo-frequência](../05-analise/mne-tempo-frequencia.md)</small>
 - Westhall E, Rossetti AO, van Rootselaar AF, et al. Standardized EEG interpretation accurately predicts prognosis after cardiac arrest. *Neurology*. 2016;86(16):1482–1490. [doi:10.1212/WNL.0000000000002462](https://doi.org/10.1212/WNL.0000000000002462)  
   <small>Citada em: [Desordens neurológicas](../01-neurociencia/desordens-neurologicas.md), [Sono, vigília e consciência](../01-neurociencia/sono-e-vigilia.md)</small>
 - Westmoreland BF, Klass DW. Unusual EEG patterns. *J Clin Neurophysiol*. 1990;7(2):209–228. [PubMed](https://pubmed.ncbi.nlm.nih.gov/?term=Westmoreland+Klass+Unusual+EEG+patterns+1990)  

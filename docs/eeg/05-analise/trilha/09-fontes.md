@@ -1,7 +1,7 @@
 # 09 · Localização de fontes com o template fsaverage
 
 !!! abstract "Objetivo"
-    Estimar **onde no córtex** está a origem de um ERP usando um **modelo de cabeça padrão (fsaverage)** quando não há ressonância individual. Vamos usar a **ERN** da [Trilha 05](05-erp.md) (resposta ao erro na tarefa Flanker), construir o **modelo direto** (BEM de 3 camadas + espaço de fontes + posições de eletrodos), estimar a **covariância do ruído**, calcular soluções **dSPM** e **eLORETA** e identificar as **regiões** (atlas Desikan-Killiany) com maior atividade. A literatura prevê fonte no **córtex cingulado anterior / frontal medial** (Dehaene et al., 1994; van Veen & Carter, 2002).
+    Estimar **onde no córtex** está a origem de um ERP usando um **modelo de cabeça padrão (fsaverage)** quando não há ressonância individual. Vamos usar a **ERN** da [Trilha 05](05-erp.md) (resposta ao erro na tarefa Flanker), construir o **modelo direto** (BEM de 3 camadas + espaço de fontes + posições de eletrodos), estimar a **covariância do ruído**, calcular soluções **dSPM** e **eLORETA** e identificar as **regiões** (atlas Desikan-Killiany) com maior atividade. A literatura prevê fonte no **córtex cingulado anterior / frontal medial** ([Dehaene et al., 1994](https://doi.org/10.1111/j.1467-9280.1994.tb00630.x); [van Veen & Carter, 2002](https://doi.org/10.1162/08989290260045837)).
 
 !!! warning "Limites do template"
     Sem MRI e digitalização individuais, a localização tem erro típico de **1–2 cm** ou mais. Use para hipóteses de grande escala (lobo, região), não para planejamento cirúrgico. Teoria em [A origem do sinal](../../01-neurociencia/origem-do-sinal.md#problema-direto-e-problema-inverso).
@@ -105,7 +105,7 @@ print(ranking.head(8).round(2))
     | insula-rh | 2,33 |
     | paracentral-lh | 2,18 |
 
-    Pico em ~51 ms após a resposta errada. O **cingulado anterior caudal** lidera o ranking, **em concordância** com a literatura sobre a origem da ERN (Dehaene et al., 1994; van Veen & Carter, 2002), mesmo com um único sujeito, 30 eletrodos e template. Ainda assim, trate a localização como **aproximada**.
+    Pico em ~51 ms após a resposta errada. O **cingulado anterior caudal** lidera o ranking, **em concordância** com a literatura sobre a origem da ERN ([Dehaene et al., 1994](https://doi.org/10.1111/j.1467-9280.1994.tb00630.x); [van Veen & Carter, 2002](https://doi.org/10.1162/08989290260045837)), mesmo com um único sujeito, 30 eletrodos e template. Ainda assim, trate a localização como **aproximada**.
 
 ## 5. Visualização
 

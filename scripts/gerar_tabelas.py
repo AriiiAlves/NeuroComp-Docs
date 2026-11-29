@@ -80,7 +80,7 @@ def gerar_montagens() -> None:
     resumo = ["| Montagem | Nº de eletrodos | Descrição (MNE) |", "|---|---:|---|"]
     corpo: list[str] = []
     for titulo, nomes in GRUPOS_MONTAGEM:
-        corpo.append(f"\n### {titulo}\n")
+        corpo.append(f'\n<p class="nc-grupo">{titulo}</p>\n')
         for nome in nomes:
             try:
                 m = mne.channels.make_standard_montage(nome)
@@ -90,7 +90,7 @@ def gerar_montagens() -> None:
             desc = disponiveis.get(nome, "alias/legado aceito por `make_standard_montage`")
             n = len(m.ch_names)
             resumo.append(f"| [`{nome}`](#{_ancora(nome)}) | {n} | {_limpa(desc)} |")
-            corpo.append(f"#### `{nome}` {{#{_ancora(nome)}}}\n")
+            corpo.append(f"### {nome} {{#{_ancora(nome)}}}\n")
             corpo.append(f"**{n} eletrodos** — {_limpa(desc)}\n")
             fig = RAIZ / "docs" / "eeg" / "assets" / "figuras" / "montagens" / f"{nome}.svg"
             if fig.exists():
@@ -100,11 +100,11 @@ def gerar_montagens() -> None:
             corpo.append(f"```python\nmontage = mne.channels.make_standard_montage(\"{nome}\")\n```\n")
     restantes = [n for n in disponiveis if n not in vistos and not n.startswith("artinis")]
     if restantes:
-        corpo.append("\n### Outras montagens\n")
+        corpo.append('\n<p class="nc-grupo">Outras montagens</p>\n')
         for nome in restantes:
             m = mne.channels.make_standard_montage(nome)
             resumo.append(f"| `{nome}` | {len(m.ch_names)} | {_limpa(disponiveis[nome])} |")
-            corpo.append(f"#### `{nome}`\n\n<div class=\"canais\">{' · '.join(m.ch_names)}</div>\n")
+            corpo.append(f"### {nome}\n\n<div class=\"canais\">{' · '.join(m.ch_names)}</div>\n")
     (SAIDA / "montagens_resumo.md").write_text(CABECALHO + "\n".join(resumo) + "\n", encoding="utf-8")
     (SAIDA / "montagens.md").write_text("\n".join(linhas + corpo), encoding="utf-8")
     print("  ✓ docs/eeg/_gerado/montagens.md, montagens_resumo.md")

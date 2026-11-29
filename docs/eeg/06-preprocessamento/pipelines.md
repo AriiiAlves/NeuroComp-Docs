@@ -68,8 +68,8 @@ O resultado fica em `derivatives/mne-bids-pipeline/` (BIDS-derivado), com **rela
 1. **Pré-registre** o pipeline e os critérios de exclusão.
 2. **Versione** o código e o ambiente (`pip freeze`, `environment.yml`, contêiner).
 3. Guarde **métricas de qualidade** por sujeito: canais interpolados, ICs removidos, % de dados retidos, SNR de ERPs.
-4. Para **multiverso/robustez**, rode variações razoáveis (por exemplo, passa-alta de 0,1 × 0,5 Hz; com e sem ICA) e verifique se a conclusão se mantém (Clayson et al., 2021).
-5. Reporte conforme **COBIDAS MEEG** (Pernet et al., 2020).
+4. Para **multiverso/robustez**, rode variações razoáveis (por exemplo, passa-alta de 0,1 × 0,5 Hz; com e sem ICA) e verifique se a conclusão se mantém ([Clayson et al., 2021](https://doi.org/10.1016/j.neuroimage.2021.118712)).
+5. Reporte conforme **COBIDAS MEEG** ([Pernet et al., 2020](https://doi.org/10.1038/s41593-020-00709-0)).
 
 ## Referências
 

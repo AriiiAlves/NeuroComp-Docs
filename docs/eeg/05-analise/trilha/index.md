@@ -35,8 +35,8 @@ flowchart LR
 
 | Etapas | Dataset | Conteúdo |
 |---|---|---|
-| 01–04, 06–08, 11 | **PhysioNet EEG Motor Movement/Imagery** (Schalk et al., 2004) | 109 sujeitos, 64 canais, 160 Hz; repouso de olhos abertos/fechados; movimento real e imaginado |
-| 05, 10 | **ERP CORE: Flanker** (Kappenman et al., 2021) | 30 canais + EOG, 1024 Hz; estímulos congruentes/incongruentes; respostas |
+| 01–04, 06–08, 11 | **PhysioNet EEG Motor Movement/Imagery** ([Schalk et al., 2004](https://doi.org/10.1109/TBME.2004.827072)) | 109 sujeitos, 64 canais, 160 Hz; repouso de olhos abertos/fechados; movimento real e imaginado |
+| 05, 10 | **ERP CORE: Flanker** ([Kappenman et al., 2021](https://doi.org/10.1016/j.neuroimage.2020.117465)) | 30 canais + EOG, 1024 Hz; estímulos congruentes/incongruentes; respostas |
 | 09 | **fsaverage** (FreeSurfer) | Template de cérebro para fontes |
 | 12 | **BCI Competition IV 2a** (via MOABB) | 22 canais, 4 classes de imagética motora |
 | 13 | **Sleep-EDF** (PhysioNet) | Polissonografia com hipnograma |

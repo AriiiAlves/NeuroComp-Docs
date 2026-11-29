@@ -1,7 +1,7 @@
 # Sistema internacional 10-20 e extensões
 
 !!! abstract "Resumo"
-    O **sistema 10-20** (Jasper, 1958) posiciona eletrodos a **10 % ou 20 %** de distâncias medidas entre marcos anatômicos: **násio (Nz), ínio (Iz) e pontos pré-auriculares (LPA/RPA)**. Letras indicam a região (**Fp, F, C, T, P, O**, mais A para auricular), **números ímpares = esquerda, pares = direita, "z" = linha média**, e os números crescem do centro para a lateral. As extensões **10-10** (Chatrian et al., 1985; ACNS 2006) e **10-5** (Oostenveld & Praamstra, 2001) acrescentam posições intermediárias (AF, FC, CP, PO, FT, TP…). A nomenclatura moderna renomeou **T3/T4/T5/T6 → T7/T8/P7/P8**.
+    O **sistema 10-20** ([Jasper, 1958](https://doi.org/10.1016/0013-4694(58)90053-1)) posiciona eletrodos a **10 % ou 20 %** de distâncias medidas entre marcos anatômicos: **násio (Nz), ínio (Iz) e pontos pré-auriculares (LPA/RPA)**. Letras indicam a região (**Fp, F, C, T, P, O**, mais A para auricular), **números ímpares = esquerda, pares = direita, "z" = linha média**, e os números crescem do centro para a lateral. As extensões **10-10** ([Chatrian et al., 1985](https://doi.org/10.1080/00029238.1985.11080163); ACNS 2006) e **10-5** ([Oostenveld & Praamstra, 2001](https://doi.org/10.1016/S1388-2457(00)00527-7)) acrescentam posições intermediárias (AF, FC, CP, PO, FT, TP…). A nomenclatura moderna renomeou **T3/T4/T5/T6 → T7/T8/P7/P8**.
 
 ## Marcos anatômicos
 
@@ -27,9 +27,9 @@ flowchart TD
     G --> H["Conferir simetria; Cz é o cruzamento<br/>exato das linhas sagital e coronal"]
 ```
 
-![10-20](../assets/figuras/sistema_1020.svg){ .fig loading=lazy width="420" }
+![Sistema 10-20: vista de cima e linha média sagital](../assets/figuras/sistema_1020.svg){ .fig loading=lazy }
 /// caption
-**Figura 1.** Os 21 eletrodos do sistema 10-20 (nomenclatura moderna), com A1/A2 nos lóbulos auriculares. Visão de cima, nariz para cima.
+**Figura 1.** (A) Os eletrodos do sistema 10-20 (nomenclatura moderna) vistos de cima, com A1/A2 nos lóbulos auriculares. As linhas tracejadas são as três medidas da construção: a linha sagital (násio → ínio), a coronal (pré-auricular esquerdo → direito) e a circunferência que passa por Fpz, T7, Oz e T8. (B) Na linha sagital, Fpz e Oz ficam a 10 % do násio e do ínio, e Fz, Cz e Pz a intervalos de 20 %: daí o nome "10-20". Posições idealizadas numa cabeça esférica.
 ///
 
 ## Nomenclatura
@@ -67,11 +67,11 @@ flowchart TD
 
 ## Sistema 10-10 (ACNS / "10 %")
 
-Proposto por Chatrian et al. (1985) e padronizado pela ACNS (Acharya et al., 2016, Guideline 2) com **~75 posições**, intercalando linhas a cada 10 %. A IFCN adotou a mesma nomenclatura.
+Proposto por [Chatrian et al. (1985)](https://doi.org/10.1080/00029238.1985.11080163) e padronizado pela ACNS ([Acharya et al., 2016](https://doi.org/10.1097/WNP.0000000000000316), Guideline 2) com **~75 posições**, intercalando linhas a cada 10 %. A IFCN adotou a mesma nomenclatura.
 
-![10-10](../assets/figuras/sistema_1010.svg){ .fig loading=lazy width="560" }
+![Sistema 10-10](../assets/figuras/sistema_1010.svg){ .fig loading=lazy width="560" }
 /// caption
-**Figura 2.** Posições do sistema 10-10 mais usadas (72), incluindo a cadeia temporal inferior (F9/F10, FT9/FT10, T9/T10, TP9/TP10, P9/P10).
+**Figura 2.** Posições do sistema 10-10 mais usadas (72). As cheias já existiam no 10-20; as vazadas foram acrescentadas, incluindo a cadeia temporal inferior (F9/F10, FT9/FT10, T9/T10, TP9/TP10, P9/P10), que fica no equador da cabeça, abaixo da circunferência do 10-20.
 ///
 
 ## Sistema 10-5 (Oostenveld & Praamstra, 2001)
@@ -80,7 +80,7 @@ Subdivide em 5 %, com até **345 posições** nominais (MNE `standard_1005`). Us
 
 ## Array padronizado da IFCN (25 eletrodos)
 
-Seeck et al. (2017) recomendaram, para EEG clínico, os 21 eletrodos do 10-20 **mais a cadeia temporal inferior**: **F9, F10, T9, T10, P9, P10** (com A1/A2 substituídos ou complementados). Isso aumenta a sensibilidade para descargas temporais basais e mesiais, que são frequentemente perdidas no 10-20 clássico.
+[Seeck et al. (2017)](https://doi.org/10.1016/j.clinph.2017.06.254) recomendaram, para EEG clínico, os 21 eletrodos do 10-20 **mais a cadeia temporal inferior**: **F9, F10, T9, T10, P9, P10** (com A1/A2 substituídos ou complementados). Isso aumenta a sensibilidade para descargas temporais basais e mesiais, que são frequentemente perdidas no 10-20 clássico.
 
 | Array | Eletrodos |
 |---|---|
@@ -93,12 +93,12 @@ Seeck et al. (2017) recomendaram, para EEG clínico, os 21 eletrodos do 10-20 **
 ## Variabilidade e precisão
 
 - A posição real varia de ~0,5 a 1 cm entre aplicações e técnicos. Toucas reduzem a variabilidade de medição, mas dependem do tamanho correto.
-- A correspondência eletrodo → estrutura cortical tem variabilidade interindividual de ~1–2 cm (Koessler et al., 2009; Okamoto et al., 2004).
+- A correspondência eletrodo → estrutura cortical tem variabilidade interindividual de ~1–2 cm ([Koessler et al., 2009](https://doi.org/10.1016/j.neuroimage.2009.02.006); [Okamoto et al., 2004](https://doi.org/10.1016/j.neuroimage.2003.08.026)).
 - Para localização de fontes, **digitalize** as posições reais: digitalizador eletromagnético (Polhemus), fotogrametria, scanner 3D ou digitalização por foto/vídeo.
 
 ## Referências
 
-1. Jasper HH. The ten-twenty electrode system of the International Federation. *Electroencephalogr Clin Neurophysiol*. 1958;10:371–375.
+1. Jasper HH. The ten-twenty electrode system of the International Federation. *Electroencephalogr Clin Neurophysiol*. 1958;10:371–375. [doi:10.1016/0013-4694(58)90053-1](https://doi.org/10.1016/0013-4694(58)90053-1)
 2. Klem GH, Lüders HO, Jasper HH, Elger C. The ten-twenty electrode system of the International Federation. *Electroencephalogr Clin Neurophysiol Suppl*. 1999;52:3–6. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10590970/)
 3. Chatrian GE, Lettich E, Nelson PL. Ten percent electrode system for topographic studies of spontaneous and evoked EEG activities. *Am J EEG Technol*. 1985;25(2):83–92. [doi:10.1080/00029238.1985.11080163](https://doi.org/10.1080/00029238.1985.11080163)
 4. Oostenveld R, Praamstra P. The five percent electrode system for high-resolution EEG and ERP measurements. *Clin Neurophysiol*. 2001;112(4):713–719. [doi:10.1016/S1388-2457(00)00527-7](https://doi.org/10.1016/S1388-2457(00)00527-7)

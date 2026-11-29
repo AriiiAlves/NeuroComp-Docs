@@ -4,7 +4,7 @@
     Treinar redes neurais para EEG com **Braindecode**: carregar um dataset via **MOABB** (BCI Competition IV 2a: 22 canais, 4 classes de imagética motora: mão esquerda, mão direita, pés, língua), pré-processar, criar **janelas**, dividir **por sessão** (treino na sessão 1, teste na sessão 2), treinar **ShallowFBCSPNet** e **EEGNet**, aplicar **data augmentation**, avaliar (acurácia balanceada, kappa, matriz de confusão), **salvar/carregar** e interpretar com **saliência**. Visão geral em [Braindecode](../braindecode.md).
 
 !!! tip "CPU × GPU"
-    O código roda em CPU com poucas épocas de treino (`N_EPOCAS = 4`, para o teste automático). Para resultados reais, use **GPU** e `N_EPOCAS = 100–200`. O ShallowFBCSPNet atinge ~70–80 % de acurácia média neste dataset na literatura (Schirrmeister et al., 2017).
+    O código roda em CPU com poucas épocas de treino (`N_EPOCAS = 4`, para o teste automático). Para resultados reais, use **GPU** e `N_EPOCAS = 100–200`. O ShallowFBCSPNet atinge ~70–80 % de acurácia média neste dataset na literatura ([Schirrmeister et al., 2017](https://doi.org/10.1002/hbm.23730)).
 
 ## 1. Dados e pré-processamento
 
@@ -100,7 +100,7 @@ plt.xlabel("época"); plt.ylabel("perda"); plt.legend()
     | **ShallowFBCSPNet, `N_EPOCAS = 80`** | **0,72** | **0,63** |
     | EEGNet + augmentation, `N_EPOCAS = 80` | 0,65 | — |
 
-    Com 4 classes, o acaso é 25 %. Com treino suficiente, o resultado fica na faixa da literatura para este dataset. O ganho da augmentation depende de hiperparâmetros e do tamanho do treino (Rommel et al., 2022).
+    Com 4 classes, o acaso é 25 %. Com treino suficiente, o resultado fica na faixa da literatura para este dataset. O ganho da augmentation depende de hiperparâmetros e do tamanho do treino ([Rommel et al., 2022](https://doi.org/10.1088/1741-2552/aca220)).
 
 ## 5. EEGNet com data augmentation
 

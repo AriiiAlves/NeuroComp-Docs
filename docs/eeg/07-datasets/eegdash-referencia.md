@@ -79,7 +79,7 @@ Releases `R1`–`R11` mapeiam para `ds005505`–`ds005516` (OpenNeuro). `mini=Tr
 
 ## Tutorial executável: P300 (BNCI 2015-003) do início ao fim
 
-Dataset **nm000189** (BNCI 2015-003): soletrador **auditivo** baseado em P300 com pistas espaciais (paradigma **AMUSE**; Schreuder et al., 2010, 2011). O participante conta mentalmente os sons vindos de uma das seis direções. Tem 10 sujeitos saudáveis, 8 canais (Fz, Cz, P3, Pz, P4, PO7, Oz, PO8), 256 Hz, referência no nariz e eventos `Target`/`NonTarget`. É pequeno (~23 MB), ideal para aprender.
+Dataset **nm000189** (BNCI 2015-003): soletrador **auditivo** baseado em P300 com pistas espaciais (paradigma **AMUSE**; [Schreuder et al., 2010](https://doi.org/10.1371/journal.pone.0009813), [2011](https://doi.org/10.3389/fnins.2011.00112)). O participante conta mentalmente os sons vindos de uma das seis direções. Tem 10 sujeitos saudáveis, 8 canais (Fz, Cz, P3, Pz, P4, PO7, Oz, PO8), 256 Hz, referência no nariz e eventos `Target`/`NonTarget`. É pequeno (~23 MB), ideal para aprender.
 
 ### 1. Descobrir datasets
 
@@ -175,7 +175,7 @@ auc = cross_val_score(clf, X, y, groups=grupos, cv=LeaveOneGroupOut(), scoring="
 print("AUC por sujeito deixado de fora:", np.round(auc, 2), "| média:", auc.mean().round(3))
 ```
 
-O pipeline **xDAWN + covariâncias + espaço tangente** é um dos mais robustos para P300 (Barachant & Congedo, 2014). A avaliação **deixa um sujeito de fora** (generalização para pessoas novas).
+O pipeline **xDAWN + covariâncias + espaço tangente** é um dos mais robustos para P300 ([Barachant & Congedo, 2014](https://arxiv.org/abs/1409.0107)). A avaliação **deixa um sujeito de fora** (generalização para pessoas novas).
 
 ??? example "Resultados obtidos (execução de teste)"
     - Sujeito 1, 150 alvos × 5250 não alvos: amplitude média 250–600 ms **Cz +1,8 µV × −0,1 µV**; **Pz +2,1 µV × −0,2 µV**. O P300 **auditivo** é menor que o visual e tem distribuição centroparietal.

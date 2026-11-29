@@ -93,16 +93,21 @@ topico:
 O guia segue a ordem natural de um projeto de EEG. Use o diagrama para saltar à etapa que lhe interessa.
 
 ```mermaid
-flowchart LR
-    A["🧠 Fisiologia<br/>o que gera o sinal"] --> B["🔌 Aquisição<br/>eletrodos, amplificador"]
-    B --> C["💾 Dados brutos<br/>EDF / BDF / BrainVision"]
-    C --> D["📁 Organização<br/>BIDS + eventos + HED"]
-    D --> E["🧹 Pré-processamento<br/>filtro, referência, ICA"]
-    E --> F["👁️ Visualização<br/>inspeção e controle de qualidade"]
-    F --> G["📊 Análise<br/>ERP, espectro, TFR, conectividade, fontes"]
-    G --> H["🤖 Modelagem<br/>estatística, ML, deep learning"]
-    H --> I["📤 Compartilhamento<br/>OpenNeuro / NEMAR / EEGDash"]
-    I -. reuso .-> D
+flowchart TB
+    subgraph ORIGEM["Do cérebro ao arquivo"]
+      direction LR
+      A["🧠 Fisiologia<br/>o que gera o sinal"] --> B["🔌 Aquisição<br/>eletrodos, amplificador"]
+      B --> C["💾 Dados brutos<br/>EDF / BDF / BrainVision"]
+      C --> D["📁 Organização<br/>BIDS + eventos + HED"]
+    end
+    subgraph USO["Do arquivo ao resultado"]
+      direction LR
+      E["🧹 Pré-processamento<br/>filtro, referência, ICA"] --> F["👁️ Visualização<br/>inspeção e controle de qualidade"]
+      F --> G["📊 Análise<br/>ERP, espectro, TFR,<br/>conectividade, fontes"]
+      G --> H["🤖 Modelagem<br/>estatística, ML, deep learning"]
+      H --> I["📤 Compartilhamento<br/>OpenNeuro / NEMAR / EEGDash<br/>(↺ reuso por outros grupos)"]
+    end
+    ORIGEM --> USO
     click A "01-neurociencia/"
     click B "02-aquisicao/"
     click D "03-dados/"
@@ -116,11 +121,11 @@ flowchart LR
 
 | Função | Ferramenta | Por que esta |
 |---|---|---|
-| Biblioteca central de EEG | [MNE-Python](https://mne.tools) | Padrão de fato em Python; cobre leitura, pré-processamento, visualização, tempo-frequência, fontes e estatística (Gramfort et al., 2013). |
+| Biblioteca central de EEG | [MNE-Python](https://mne.tools) | Padrão de fato em Python; cobre leitura, pré-processamento, visualização, tempo-frequência, fontes e estatística ([Gramfort et al., 2013](https://doi.org/10.3389/fnins.2013.00267)). |
 | Visualização interativa | `raw.plot()` + [mne-qt-browser](https://github.com/mne-tools/mne-qt-browser) | Navegador de sinais rápido, com anotação, marcação de canais ruins e projeções. |
 | Pré-processamento | MNE + [PyPREP](https://pyprep.readthedocs.io), [autoreject](https://autoreject.github.io), [MNE-ICALabel](https://mne.tools/mne-icalabel) | Implementações validadas de PREP, rejeição automática e classificação de ICs. |
 | Deep learning | [Braindecode](https://braindecode.org) | Modelos de referência (ShallowFBCSPNet, Deep4Net, EEGNet, EEG Conformer, foundation models) integrados ao MNE e ao PyTorch. |
-| Padrão de dados | [BIDS](https://bids-specification.readthedocs.io) + [MNE-BIDS](https://mne.tools/mne-bids) | Padrão internacional para organizar e compartilhar dados de EEG (Pernet et al., 2019). |
+| Padrão de dados | [BIDS](https://bids-specification.readthedocs.io) + [MNE-BIDS](https://mne.tools/mne-bids) | Padrão internacional para organizar e compartilhar dados de EEG ([Pernet et al., 2019](https://doi.org/10.1038/s41597-019-0104-8)). |
 | Busca de datasets | [EEGDash](https://github.com/eegdash/EEGDash) | API de consulta a metadados de centenas de datasets (OpenNeuro/NEMAR) com carregamento direto no Braindecode. |
 
 !!! warning "Aviso clínico"

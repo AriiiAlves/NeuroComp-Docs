@@ -17,7 +17,7 @@ Quando um metal entra em contato com um eletrólito, forma-se uma **dupla camada
 | Aço inoxidável | variável | Polarizável | Agulhas, uso intraoperatório |
 | Polímeros condutores / carbono | — | — | Eletrodos secos, compatíveis com RM |
 
-**Eletrodo polarizável** (ideal: Pt): a interface se comporta como capacitor, sem transferência real de carga. O offset deriva e é sensível a movimento. **Não polarizável** (ideal: Ag/AgCl): a corrente atravessa a interface por reação reversível (\(\text{Ag} + \text{Cl}^- \rightleftharpoons \text{AgCl} + e^-\)), com offset estável e baixo ruído em baixas frequências (Tallgren et al., 2005).
+**Eletrodo polarizável** (ideal: Pt): a interface se comporta como capacitor, sem transferência real de carga. O offset deriva e é sensível a movimento. **Não polarizável** (ideal: Ag/AgCl): a corrente atravessa a interface por reação reversível (\(\text{Ag} + \text{Cl}^- \rightleftharpoons \text{AgCl} + e^-\)), com offset estável e baixo ruído em baixas frequências ([Tallgren et al., 2005](https://doi.org/10.1016/j.clinph.2004.10.001)).
 
 !!! warning "Não misture metais"
     Eletrodos de metais diferentes no mesmo registro geram **diferenças de offset** de até centenas de mV entre canais (bateria galvânica), saturando amplificadores AC ou produzindo derivas. Use o **mesmo material** em todos os eletrodos, inclusive referência e terra.
@@ -50,7 +50,7 @@ Medida injetando uma pequena corrente AC (tipicamente 10–30 Hz, ≤ 10 nA–1 
 | Tipo de sistema | Alvo de impedância | Justificativa |
 |---|---|---|
 | Passivo, clínico | **< 5 kΩ** (ACNS/IFCN) e equilibradas (< 2:1 entre pares) | Rejeição de modo comum, ruído térmico, artefatos de movimento |
-| Passivo, pesquisa | < 5–10 kΩ | Kappenman & Luck (2010): impedância alta ↑ ruído de baixa frequência e reduz poder estatístico, principalmente em ambientes quentes ou úmidos |
+| Passivo, pesquisa | < 5–10 kΩ | [Kappenman & Luck (2010)](https://doi.org/10.1111/j.1469-8986.2010.01009.x): impedância alta ↑ ruído de baixa frequência e reduz poder estatístico, principalmente em ambientes quentes ou úmidos |
 | **Ativo** (pré-amplificador no eletrodo) | < 25–50 kΩ (até ~100 kΩ dependendo do sistema) | Impedância de entrada alta + cabo de baixa impedância reduz captação |
 | **Seco** | 100 kΩ – MΩ | Exige eletrônica ativa de altíssima impedância de entrada |
 | Redes de alta impedância (EGI HydroCel) | < 50–100 kΩ | Amplificadores com \(Z_{in}\) > 1 GΩ |
@@ -58,6 +58,11 @@ Medida injetando uma pequena corrente AC (tipicamente 10–30 Hz, ≤ 10 nA–1 
 
 !!! note "Impedância alta não "atenua" o EEG, mas aumenta o ruído"
     Com amplificadores modernos (\(Z_{in}\) ≥ 1 GΩ) a atenuação é desprezível. O problema real é: (1) **ruído térmico** (\(\propto\sqrt{R}\)), (2) **ruído de baixa frequência** e **artefatos de pele/movimento** e (3) **desbalanço** entre eletrodos, que degrada o CMRR efetivo.
+
+![Impedância pele-eletrodo em função da frequência](../assets/figuras/impedancia_pele.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Módulo da impedância do modelo acima (\(R_d \parallel C_d\) + \(R_{gel}\) + \(R_e \parallel C_e\) + \(R_u\)), com valores ilustrativos dentro das faixas citadas no texto. A camada córnea (\(R_e\)) domina: sem preparo, a impedância fica na casa de centenas de kΩ; com abrasão, cai para poucos kΩ. Os capacitores fazem a impedância cair em frequências altas, por isso o valor depende da frequência de medição (faixa cinza, 10–30 Hz).
+///
 
 ## Tipos de eletrodos
 
@@ -92,12 +97,12 @@ Medida injetando uma pequena corrente AC (tipicamente 10–30 Hz, ≤ 10 nA–1 
 | Gel abrasivo (Nuprep, Abralyt) | Preparo da pele | Não usar em pele lesada |
 
 !!! danger "Pontes de eletrólito"
-    Gel em excesso ou solução escorrendo une eletrodos adjacentes. Eles passam a registrar **sinais quase idênticos**, com correlação ~1 e diferença próxima de zero na montagem bipolar, o que distorce mapas topográficos e a análise de fontes. Detecção automática: `mne.preprocessing.compute_bridged_electrodes()` (Tenke & Kayser, 2001; Alschuler et al., 2014).
+    Gel em excesso ou solução escorrendo une eletrodos adjacentes. Eles passam a registrar **sinais quase idênticos**, com correlação ~1 e diferença próxima de zero na montagem bipolar, o que distorce mapas topográficos e a análise de fontes. Detecção automática: `mne.preprocessing.compute_bridged_electrodes()` ([Tenke & Kayser, 2001](https://doi.org/10.1016/S1388-2457(00)00553-8); [Alschuler et al., 2014](https://doi.org/10.1016/j.clinph.2013.08.024)).
 
 ## Cuidados de biossegurança e higiene
 
 - Limpeza e desinfecção dos eletrodos reutilizáveis entre pacientes (protocolos institucionais; atenção a príons em suspeita de DCJ, caso em que se usam **eletrodos descartáveis**).
-- Evitar abrasão excessiva: microlesões aumentam o risco infeccioso (Ferree et al., 2001).
+- Evitar abrasão excessiva: microlesões aumentam o risco infeccioso ([Ferree et al., 2001](https://doi.org/10.1016/S1388-2457(00)00533-2)).
 - Alergia a colódio, níquel ou adesivos.
 
 ## Referências

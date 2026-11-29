@@ -27,12 +27,12 @@
 | **Infomax** / **extended Infomax** | Maximiza a informação mútua entre entrada e saída (≡ máxima verossimilhança); *extended* lida com fontes sub-gaussianas (ex.: ruído de linha) | `method="infomax", fit_params=dict(extended=True)` | Padrão do EEGLAB (`runica`); **recomendado para ICLabel** |
 | **FastICA** | Maximiza a não-gaussianidade (negentropia) por iteração de ponto fixo | `method="fastica"` | Rápido; resultados podem variar com a semente |
 | **Picard** | Infomax/FastICA otimizados com pré-condicionamento por Hessiana (L-BFGS) | `method="picard", fit_params=dict(ortho=False, extended=True)` | **Converge mais rápido** e de forma mais confiável; equivalente ao Infomax estendido |
-| AMICA | Mistura adaptativa de modelos ICA | (EEGLAB) | Considerado o de melhor separação (Delorme et al., 2012), mas lento |
+| AMICA | Mistura adaptativa de modelos ICA | (EEGLAB) | Considerado o de melhor separação ([Delorme et al., 2012](https://doi.org/10.1371/journal.pone.0030135)), mas lento |
 | SOBI | Estatísticas de 2ª ordem (diagonalização conjunta de covariâncias defasadas) | — | Usa estrutura temporal |
 
 ### Por que filtrar em 1 Hz para treinar
 
-Derivas lentas são grandes e **não estacionárias**: violam as hipóteses e dominam a decomposição. Um passa-alta de 1–2 Hz melhora muito a separação e a classificação dos componentes (Winkler et al., 2015; Klug & Gramann, 2021). A matriz \(\mathbf{W}\) aprendida pode então ser **aplicada ao dado filtrado em 0,1 Hz** (para ERPs).
+Derivas lentas são grandes e **não estacionárias**: violam as hipóteses e dominam a decomposição. Um passa-alta de 1–2 Hz melhora muito a separação e a classificação dos componentes ([Winkler et al., 2015](https://doi.org/10.1109/EMBC.2015.7319296); [Klug & Gramann, 2021](https://doi.org/10.1111/ejn.14992)). A matriz \(\mathbf{W}\) aprendida pode então ser **aplicada ao dado filtrado em 0,1 Hz** (para ERPs).
 
 ## Prática completa (dados reais do ERP CORE)
 

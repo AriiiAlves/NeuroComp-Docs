@@ -17,8 +17,13 @@
 | **Mesial temporal** (hipocampo, amígdala) | Memória declarativa, emoção | (profunda; melhor em F9/F10, T9/T10, esfenoidais) | Teta hipocampal raramente visível no escalpo |
 | **Cíngulo / mesial frontal** | Monitoramento de conflitos e erros | Fz, FCz, Cz | ERN, Fmθ |
 
+![Eletrodos do sistema 10-20 coloridos pelo lobo subjacente](../assets/figuras/lobos_1020.svg){ .fig loading=lazy }
+/// caption
+**Figura 1.** Eletrodos do sistema 10-20 (vista de cima, nariz para cima) coloridos pelo lobo que fica sob cada um, segundo a tabela. As posições seguem a geometria idealizada do 10-20 numa cabeça esférica; os pontos cinza são as demais posições do sistema 10-10 (como AF3/AF4, FC1/FC2, TP9/TP10 e PO7/PO8), citadas na tabela.
+///
+
 !!! note "Por que o EEG "não vê" bem estruturas profundas"
-    Estruturas profundas (hipocampo, tálamo, núcleos da base) ficam longe dos eletrodos. Além disso, têm geometria de **campo fechado** (*closed field*, como os núcleos talâmicos) ou dobram-se de modo que os dipolos se cancelam (hipocampo). O potencial decai aproximadamente com \(1/r^2\). Atividade mesial temporal geralmente só aparece no escalpo quando se **propaga** ao neocórtex lateral (Tao et al., 2005).
+    Estruturas profundas (hipocampo, tálamo, núcleos da base) ficam longe dos eletrodos. Além disso, têm geometria de **campo fechado** (*closed field*, como os núcleos talâmicos) ou dobram-se de modo que os dipolos se cancelam (hipocampo). O potencial decai aproximadamente com \(1/r^2\). Atividade mesial temporal geralmente só aparece no escalpo quando se **propaga** ao neocórtex lateral ([Tao et al., 2005](https://doi.org/10.1111/j.1528-1167.2005.11404.x)).
 
 ## Citoarquitetura: as seis camadas
 
@@ -31,17 +36,27 @@
 | V | Piramidal interna | **Grandes piramidais** (Betz no M1), dendrito apical até a camada I | Saída subcortical (tronco, medula, estriado) |
 | VI | Multiforme | Piramidais modificados | Retroalimentação para o tálamo (cortico-talâmica) |
 
-Os **piramidais da camada V** (e, em menor grau, os das camadas II/III) têm dendritos apicais que atravessam quase toda a espessura cortical e são **o principal gerador do EEG**. Murakami e Okada (2006) estimaram que piramidais das camadas II/III e V geram momentos de dipolo de ~0,2–0,8 pA·m por neurônio. São necessários ~10⁵–10⁶ neurônios sincronizados para um sinal mensurável no escalpo.
+Os **piramidais da camada V** (e, em menor grau, os das camadas II/III) têm dendritos apicais que atravessam quase toda a espessura cortical e são **o principal gerador do EEG**. [Murakami e Okada (2006)](https://doi.org/10.1113/jphysiol.2006.105379) estimaram que piramidais das camadas II/III e V geram momentos de dipolo de ~0,2–0,8 pA·m por neurônio. São necessários ~10⁵–10⁶ neurônios sincronizados para um sinal mensurável no escalpo.
+
+![As seis camadas do neocórtex](../assets/figuras/camadas_corticais.svg){ .fig loading=lazy }
+/// caption
+**Figura 2.** As seis camadas do neocórtex (espessuras aproximadas). A entrada talâmica principal chega à camada IV, onde predominam estrelados de campo fechado; a matriz talâmica e a retroalimentação cortical chegam à camada I. Os grandes piramidais da camada V, com dendrito apical até a camada I, são o principal gerador do EEG e enviam a saída subcortical; a camada VI projeta de volta ao tálamo. Setas verdes são entradas; setas azuis, saídas.
+///
 
 ## Organização colunar e geometria
 
-- **Minicoluna** (~50 µm, ~80–100 neurônios) e **macrocoluna** (~0,5–1 mm) (Mountcastle, 1997).
+- **Minicoluna** (~50 µm, ~80–100 neurônios) e **macrocoluna** (~0,5–1 mm) ([Mountcastle, 1997](https://doi.org/10.1093/brain/120.4.701)).
 - **Giros × sulcos**: no topo do giro (*crown*), a normal à superfície aponta para o escalpo e gera **dipolo radial**. Nas paredes do sulco, a normal é paralela ao escalpo e gera **dipolo tangencial**. Cerca de 2/3 do córtex fica nos sulcos.
-- **Cancelamento**: fontes nos dois lados de um sulco têm orientações opostas e se cancelam parcialmente (Ahlfors et al., 2010).
+- **Cancelamento**: fontes nos dois lados de um sulco têm orientações opostas e se cancelam parcialmente ([Ahlfors et al., 2010](https://doi.org/10.1007/s10548-010-0154-x)).
+
+![Orientação dos dipolos em giros e sulcos](../assets/figuras/giro_sulco.svg){ .fig loading=lazy }
+/// caption
+**Figura 3.** A orientação do dipolo segue a normal à superfície cortical. Na crista do giro, ele é radial e está perto do escalpo; no fundo do sulco, também é radial, mas fica mais longe. Nas paredes, é tangencial, e as duas paredes de um mesmo sulco apontam em sentidos opostos, de modo que suas contribuições se cancelam em parte.
+///
 
 ![Radial vs tangencial](../assets/figuras/dipolo_radial_tangencial.svg){ .fig loading=lazy }
 /// caption
-**Figura 1.** Modelo direto (esfera de 3 camadas, MNE-Python) de um dipolo de 20 nA·m sob C3. **Radial**: um polo máximo diretamente sobre a fonte. **Tangencial**: dois polos de sinais opostos ao lado da fonte, com valor ≈ 0 exatamente sobre ela. É por isso que o eletrodo de maior amplitude nem sempre está sobre a fonte.
+**Figura 4.** Modelo direto (esfera de 3 camadas, MNE-Python) de um dipolo de 20 nA·m sob C3. **Radial**: um polo máximo diretamente sobre a fonte. **Tangencial**: dois polos de sinais opostos ao lado da fonte, com valor ≈ 0 exatamente sobre ela. É por isso que o eletrodo de maior amplitude nem sempre está sobre a fonte.
 ///
 
 ### Áreas de Brodmann relevantes
@@ -68,12 +83,17 @@ Os **piramidais da camada V** (e, em menor grau, os das camadas II/III) têm den
 | Núcleos intralaminares (CM-Pf) | Glutamato | Alerta, projeção difusa |
 | **Núcleo reticular talâmico (TRN)** | **GABA** | Casca inibitória: **marca-passo dos fusos do sono** (11–16 Hz) |
 
-Os neurônios tálamo-corticais (TC) têm **canais de Ca²⁺ tipo T** (Ca_v3.1) e **corrente h** (HCN). Hiperpolarizados (sono, ou por inibição do TRN), eles disparam **salvas de baixo limiar** que geram fusos, ondas delta talâmicas (1–4 Hz) e, em condições patológicas, a **espícula-onda de 3 Hz** das ausências. Por isso etossuximida e valproato, que bloqueiam correntes T, tratam ausências (Steriade et al., 1993; Huguenard & McCormick, 2007).
+Os neurônios tálamo-corticais (TC) têm **canais de Ca²⁺ tipo T** (Ca_v3.1) e **corrente h** (HCN). Hiperpolarizados (sono, ou por inibição do TRN), eles disparam **salvas de baixo limiar** que geram fusos, ondas delta talâmicas (1–4 Hz) e, em condições patológicas, a **espícula-onda de 3 Hz** das ausências. Por isso etossuximida e valproato, que bloqueiam correntes T, tratam ausências ([Steriade et al., 1993](https://doi.org/10.1126/science.8235588); [Huguenard & McCormick, 2007](https://doi.org/10.1016/j.tins.2007.05.007)).
+
+![Laço tálamo-cortical](../assets/figuras/laco_talamocortical.svg){ .fig loading=lazy }
+/// caption
+**Figura 5.** O laço tálamo-cortical. Os neurônios TC excitam o córtex (camada IV) e o núcleo reticular (TRN); o TRN, inibitório, devolve inibição aos TC; a camada VI excita ambos. Despolarizados pelo tronco encefálico (vigília, sob acetilcolina e noradrenalina), os TC disparam de forma tônica e retransmitem a informação fielmente; hiperpolarizados, disparam salvas de Ca²⁺ tipo T que, repetidas pelo laço, geram fusos, delta talâmico e, na patologia, a espícula-onda de 3 Hz.
+///
 
 ## Substância branca e conectividade
 
 - **Fibras de associação** (fascículo longitudinal superior, arqueado, uncinado, cíngulo), **comissurais** (corpo caloso) e de **projeção** (cápsula interna).
-- **Velocidades de condução** cortico-corticais de ~5–10 m/s implicam atrasos de 10–30 ms entre lobos. Isso é compatível com ressonâncias em alfa e beta e com a teoria de campos globais de Nunez (Nunez et al., 2015).
+- **Velocidades de condução** cortico-corticais de ~5–10 m/s implicam atrasos de 10–30 ms entre lobos. Isso é compatível com ressonâncias em alfa e beta e com a teoria de campos globais de Nunez ([Nunez et al., 2015](https://doi.org/10.1016/j.clinph.2014.04.003)).
 - Lesões de substância branca (leucoencefalopatias, desmielinização, TCE difuso) produzem **lentificação polimórfica** (delta arrítmico) no EEG, especialmente quando o córtex é desaferentado.
 
 ## Redes de grande escala
@@ -88,7 +108,7 @@ Os neurônios tálamo-corticais (TC) têm **canais de Ca²⁺ tipo T** (Ca_v3.1)
 | **Sensório-motora** | M1, S1, área motora suplementar | μ, β, MRCP |
 | **Visual** | Occipital | Alfa posterior, VEP |
 
-Os **microestados de EEG** (topografias quase estáveis por 60–120 ms, classes A–D e outras) são uma forma de estudar essas redes diretamente no EEG (Michel & Koenig, 2018).
+Os **microestados de EEG** (topografias quase estáveis por 60–120 ms, classes A–D e outras) são uma forma de estudar essas redes diretamente no EEG ([Michel & Koenig, 2018](https://doi.org/10.1016/j.neuroimage.2017.11.062)).
 
 ## Referências
 

@@ -1,9 +1,9 @@
 # Visualizador de EEG no navegador
 
 !!! abstract "Sobre esta ferramenta"
-    Visualizador interativo escrito em JavaScript puro (`docs/assets/js/eeg-viewer.js`). **Abra um arquivo `.edf` ou `.bdf` do seu computador**: ele é lido **localmente pelo navegador e nada é enviado para a internet**. Também há um **sinal de demonstração sintético** (com alfa posterior, piscadas, uma espícula temporal e ruído de linha) e um **exemplo real** da PhysioNet. Recursos: montagens **referencial, média comum, bipolar longitudinal ("dupla banana") e transversal**; filtros de exibição **passa-alta, passa-baixa e notch** (Butterworth de 2ª ordem, fase zero); sensibilidade e janela de tempo ajustáveis; polaridade clínica (negativo para cima); lista de **anotações EDF+**; **espectro de potência** (Welch) do canal selecionado.
+    Visualizador interativo escrito em JavaScript puro (`docs/assets/js/eeg-viewer.js`). **Abra um arquivo `.edf` ou `.bdf` do seu computador**: ele é lido **localmente pelo navegador e nada é enviado para a internet**. Também há um **sinal de demonstração sintético** (com alfa posterior, piscadas, uma espícula temporal e ruído de linha) e um **exemplo real** da PhysioNet. Recursos: montagens **referencial, média comum, bipolar longitudinal ("dupla banana") e transversal**; filtros de exibição **passa-alta, passa-baixa e notch** (Butterworth de 2ª ordem, fase zero); sensibilidade e janela de tempo ajustáveis; polaridade clínica (negativo para cima); lista de **anotações EDF+**; **espectro de potência** (Welch) do canal selecionado e de **todos os canais**, cada um com a cor da sua posição na cabeça (como no `raw.compute_psd().plot()` do MNE-Python, usado também pelo Braindecode).
 
-<div id="eeg-viewer" data-exemplo="../../assets/dados/exemplo_S001R03.edf">
+<div id="eeg-viewer" data-exemplo="../assets/dados/exemplo_S001R03.edf">
   <div class="toolbar">
     <label>Arquivo <input type="file" id="eeg-file" accept=".edf,.EDF,.bdf,.BDF"></label>
     <button id="eeg-demo" class="sec" type="button">Demo sintético</button>
@@ -71,6 +71,7 @@
   </div>
   <canvas id="eeg-canvas"></canvas>
   <canvas id="eeg-psd"></canvas>
+  <canvas id="eeg-psd-todos"></canvas>
   <div id="eeg-status">Carregando…</div>
 </div>
 
@@ -81,11 +82,12 @@
 | Abrir arquivo | Botão **Arquivo** (EDF, EDF+, BDF). Arquivos grandes (> 300 MB) podem ficar lentos |
 | Navegar | Botões **Anterior/Próxima**, barra deslizante, ou setas ++arrow-left++ ++arrow-right++ (com ++shift++: página inteira) |
 | Selecionar canal para o espectro | **Clique** sobre o traço; ele fica vermelho e o espectro abaixo é atualizado |
+| Comparar o espectro de todos os canais | Gráfico inferior: cada curva tem a cor da posição do eletrodo, mostrada na cabeça em miniatura (canto superior direito). **Clique num ponto da cabeça** para destacar aquele canal. Em montagens bipolares, a cor é a do ponto médio entre os dois eletrodos |
 | Ir para um evento | Lista **"ir para anotação"** (EDF+ e o exemplo real têm anotações T0/T1/T2) |
 | Montagens bipolares | Exigem nomes de canais 10-20 (o visualizador normaliza `EEG Fp1-REF`, `FP1`, `T3`→`T7`, `T5`→`P7` etc.) |
 
 !!! tip "Experimente com o demo sintético"
-    1. Na janela de **40–50 s**, com **montagem bipolar longitudinal**, observe a **espícula em T7/P7**: há **inversão de fase** nas derivações F7–T7 e T7–P7 (veja [Montagens](../02-aquisicao/montagens.md#montagem-bipolar-inversao-de-fase)).
+    1. Na janela de **40–50 s**, com **montagem bipolar longitudinal**, observe a **espícula em T7/P7**: há **inversão de fase** nas derivações F7–T7 e T7–P7 (veja [Montagens](../eeg/02-aquisicao/montagens.md#montagem-bipolar-inversao-de-fase)).
     2. Compare **20–30 s** (olhos abertos) com **0–20 s** (olhos fechados): o **alfa posterior** some. Clique em O1 e veja o pico de 10 Hz desaparecer no espectro.
     3. Selecione **T8** e veja o pico de **60 Hz** no espectro. Ative o **notch de 60 Hz** e observe o efeito.
     4. Mude o passa-alta para **2 Hz** e veja como as **piscadas** (Fp1/Fp2) mudam de forma: filtros alteram a morfologia.
@@ -95,7 +97,7 @@
 
 ## Sobre o exemplo real
 
-Registro **S001R03** (movimento real de punhos, 64 canais, 160 Hz, 2 min) do *EEG Motor Movement/Imagery Dataset* (PhysioNet; Schalk et al., 2004; Goldberger et al., 2000), distribuído sob a licença **Open Data Commons Attribution (ODC-By) 1.0**. Anotações: **T0** = repouso, **T1** = movimento do punho esquerdo, **T2** = do direito.
+Registro **S001R03** (movimento real de punhos, 64 canais, 160 Hz, 2 min) do *EEG Motor Movement/Imagery Dataset* (PhysioNet; [Schalk et al., 2004](https://doi.org/10.1109/TBME.2004.827072); [Goldberger et al., 2000](https://doi.org/10.1161/01.CIR.101.23.e215)), distribuído sob a licença **Open Data Commons Attribution (ODC-By) 1.0**. Anotações: **T0** = repouso, **T1** = movimento do punho esquerdo, **T2** = do direito.
 
 ## Como funciona (para quem quer editar)
 
@@ -107,7 +109,8 @@ flowchart LR
     S --> FI["filtrar()<br/>biquads RBJ, filtfilt"]
     FI --> R["render()<br/>canvas"]
     FI --> W["welch()<br/>FFT radix-2, Hann, 50%"]
-    W --> RP["renderPSD()"]
+    W --> RP["renderPSD()<br/>canal selecionado"]
+    W --> RT["renderPSDTodos()<br/>todos os canais + cabeça"]
 ```
 
 - A conversão digital→física segue a especificação EDF: \(x_{fís} = (x_{dig} - d_{min})\,\frac{p_{max}-p_{min}}{d_{max}-d_{min}} + p_{min}\), com unidades convertidas para µV. A leitura foi verificada **amostra por amostra** contra `mne.io.read_raw_edf`.
