@@ -84,3 +84,7 @@
 .nc-cartao__topo { gap: .4rem; }
 .nc-cartao__topo > .nc-cartao__icone { margin-right: auto; }
 .nc-cartao__selos { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+/* Legenda dos selos, abaixo dos cartões da página inicial */
+[dir] .nc-topicos ul.nc-legenda-selos { list-style: none; width: fit-content; max-width: 46rem; margin: 2.4rem auto 0; padding: 0; display: grid; gap: .55rem; }
+[dir] .nc-topicos ul.nc-legenda-selos li { display: flex; align-items: baseline; gap: .6rem; margin: 0; font-size: .7rem; line-height: 1.5; color: var(--md-default-fg-color--light); }
+.nc-topicos .nc-legenda-selos .nc-cartao__selo { flex: none; min-width: 7.2rem; justify-content: center; }
