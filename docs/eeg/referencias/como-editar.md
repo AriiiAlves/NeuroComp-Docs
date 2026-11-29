@@ -8,7 +8,7 @@
 ```text
 NeuroComp Docs (raiz do repositório)
 ├── mkdocs.yml                  ← configuração e NAVEGAÇÃO (ordem das páginas e dos tópicos)
-├── Makefile                    ← atalhos: make serve | build | deploy | novo-topico | figuras | tabelas | testar
+├── Makefile                    ← atalhos: make serve | build | deploy | novo-topico | excluir-pagina | figuras | testar…
 ├── requirements.txt            ← dependências (site + análise)
 ├── README.md / CLAUDE.md       ← instruções para pessoas e para assistentes de código
 ├── overrides/home.html         ← modelo da página inicial (hero animado + cartões de tópicos)
@@ -18,7 +18,7 @@ NeuroComp Docs (raiz do repositório)
 │   ├── gerar_tabelas.py        ← montagens (MNE), campos BIDS (schema oficial), modelos Braindecode
 │   ├── gerar_bibliografia.py   ← bibliografia consolidada a partir das páginas do guia
 │   ├── testar_codigo.py        ← executa os blocos ```python das páginas
-│   ├── novo_topico.py          ← cria a estrutura de um novo tópico do site
+│   ├── conteudo.py             ← cria e exclui tópicos e páginas do site
 │   └── hook_*.py               ← extensões do build (cartões de tópicos, proteção contra tradução)
 ├── docs/
 │   ├── index.md                ← página inicial do site

@@ -9,7 +9,7 @@
 
 ## Comandos
 - `make serve`: pré-visualização. `make build`: build estrito (deve terminar sem avisos). `make deploy`: publica no GitHub Pages.
-- `make novo-topico SLUG=... TITULO="..."` e `make nova-pagina TOPICO=... TITULO="..."`: criam arquivos e entradas no `nav:` (`scripts/novo.py`).
+- `make novo-topico SLUG=... TITULO="..."` e `make nova-pagina TOPICO=... TITULO="..."`: criam arquivos e entradas no `nav:`. `make excluir-topico SLUG=...` e `make excluir-pagina PAGINA=topico/arquivo.md` removem (pedem confirmação, ou `CONFIRMAR=sim`; os arquivos vão para `.lixeira/`). Tudo em `scripts/conteudo.py`.
 - Guia de EEG: `make tabelas`, `make figuras`, `make figuras-mne`, `make bibliografia` regeneram conteúdo derivado; `.venv/bin/python scripts/testar_codigo.py [filtro] [--pasta docs/eeg/...]` executa os blocos ```python de cada página como um script.
 
 ## Estrutura

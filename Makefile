@@ -5,7 +5,7 @@ PY := .venv/bin/python
 MKDOCS := .venv/bin/mkdocs
 export NO_MKDOCS_2_WARNING := 1
 
-.PHONY: help serve build novo-topico nova-pagina figuras figuras-mne tabelas bibliografia testar testar-trilha tudo deploy limpar
+.PHONY: help serve build novo-topico nova-pagina excluir-topico excluir-pagina figuras figuras-mne tabelas bibliografia testar testar-trilha tudo deploy limpar
 
 help:            ## Mostra esta ajuda
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -20,16 +20,27 @@ build:           ## Gera o site estático em site/ (falha se houver avisos)
 # Exemplos:
 #   make novo-topico SLUG=ml TITULO="Aprendizado de máquina" DESCRICAO="Modelos para dados neurais." ICONE=material/robot
 #   make nova-pagina TOPICO=ml TITULO="Validação cruzada"
+#   make excluir-pagina PAGINA=ml/validacao-cruzada.md
+#   make excluir-topico SLUG=ml
+# A exclusão pede confirmação (ou CONFIRMAR=sim) e move os arquivos para .lixeira/.
 ICONE ?= material/book-open-page-variant
 DESCRICAO ?= Descreva este tópico em uma ou duas frases.
 
 novo-topico:     ## Cria um tópico: SLUG=... TITULO="..." [DESCRICAO="..."] [ICONE=material/...] [COR="#hex"]
 	@test -n "$(SLUG)" -a -n "$(TITULO)" || { echo 'Uso: make novo-topico SLUG=meu-topico TITULO="Meu tópico" [DESCRICAO="..."] [ICONE=material/...] [COR="#26a69a"]'; exit 1; }
-	@python3 scripts/novo.py topico "$(SLUG)" "$(TITULO)" --descricao "$(DESCRICAO)" --icone "$(ICONE)" $(if $(COR),--cor "$(COR)")
+	@python3 scripts/conteudo.py topico "$(SLUG)" "$(TITULO)" --descricao "$(DESCRICAO)" --icone "$(ICONE)" $(if $(COR),--cor "$(COR)")
 
 nova-pagina:     ## Cria uma página num tópico: TOPICO=... TITULO="..." [ARQUIVO=nome]
 	@test -n "$(TOPICO)" -a -n "$(TITULO)" || { echo 'Uso: make nova-pagina TOPICO=eeg TITULO="Minha página" [ARQUIVO=minha-pagina]'; exit 1; }
-	@python3 scripts/novo.py pagina "$(TOPICO)" "$(TITULO)" $(if $(ARQUIVO),--arquivo "$(ARQUIVO)")
+	@python3 scripts/conteudo.py pagina "$(TOPICO)" "$(TITULO)" $(if $(ARQUIVO),--arquivo "$(ARQUIVO)")
+
+excluir-topico:  ## Exclui um tópico inteiro: SLUG=... [CONFIRMAR=sim]  (arquivos vão para .lixeira/)
+	@test -n "$(SLUG)" || { echo 'Uso: make excluir-topico SLUG=meu-topico [CONFIRMAR=sim]'; exit 1; }
+	@python3 scripts/conteudo.py excluir-topico "$(SLUG)" $(if $(filter sim,$(CONFIRMAR)),--sim)
+
+excluir-pagina:  ## Exclui uma página: PAGINA=topico/arquivo.md [CONFIRMAR=sim]  (vai para .lixeira/)
+	@test -n "$(PAGINA)" || { echo 'Uso: make excluir-pagina PAGINA=meu-topico/minha-pagina.md [CONFIRMAR=sim]'; exit 1; }
+	@python3 scripts/conteudo.py excluir-pagina "$(PAGINA)" $(if $(filter sim,$(CONFIRMAR)),--sim)
 
 # --- Guia Técnico em EEG (docs/eeg/) ------------------------------------------
 figuras:         ## Regenera as figuras didáticas (docs/eeg/assets/figuras/)

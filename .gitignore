@@ -9,3 +9,6 @@ __pycache__/
 
 # Saídas dos testes de código das páginas
 .testes/
+
+# Tópicos e páginas excluídos por `make excluir-*` (cópias para recuperação)
+.lixeira/

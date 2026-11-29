@@ -27,3 +27,15 @@
 #eeg-canvas { width:100%; height:560px; display:block; background:#fff; border-radius:4px; cursor: crosshair; }
 #eeg-psd { width:100%; height:220px; display:block; background:#fff; border-radius:4px; margin-top:.5rem; }
 #eeg-status { font-size:.68rem; color: var(--md-default-fg-color--light); margin-top:.3rem; min-height:1.2em; }
+/* Largura total da janela: o Material limita o conteúdo a 61rem (.md-grid) e o centraliza */
+.md-grid { max-width: none; }
+@media screen and (min-width: 76.25em) { .md-grid { padding-inline: 1rem; } }
+/* Linhas de texto com comprimento confortável em monitores largos. Só os blocos de
+   texto são limitados; tabelas, código, figuras, diagramas e grades de cartões
+   continuam na largura total. Ajuste o valor em --nc-largura-texto. */
+:root { --nc-largura-texto: 90ch; }
+.md-typeset > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, .admonition, details),
+.md-typeset .tabbed-block > :is(p, ul, ol, dl, blockquote),
+.md-typeset .nc-sobre > :is(p, ul, ol, h2, h3) {
+  max-width: var(--nc-largura-texto);
+}

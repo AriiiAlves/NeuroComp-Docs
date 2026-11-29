@@ -37,7 +37,7 @@ docs/
 │   └── _gerado/           ← tabelas geradas por scripts (não editar à mão)
 └── <novo-topico>/         ← seus próximos tópicos
 scripts/
-├── novo.py                ← cria tópicos e páginas (usado por make novo-topico / nova-pagina)
+├── conteudo.py            ← cria e exclui tópicos e páginas (make novo-topico, excluir-pagina…)
 ├── hook_topicos.py        ← monta os cartões da página inicial a partir do nav:
 ├── hook_traducao.py       ← impede o tradutor automático de alterar código e fórmulas
 └── gerar_*.py, testar_codigo.py   ← ferramentas do guia de EEG
@@ -83,6 +83,15 @@ make nova-pagina TOPICO=aprendizado-de-maquina TITULO="Validação cruzada"
 
 Cria `docs/aprendizado-de-maquina/validacao-cruzada.md` e a coloca no fim do tópico no `nav:` (mova a linha para reordenar). Para agrupar páginas em subseções, crie subpastas e aninhe-as no `nav:`, como faz o guia de EEG. Toda página `.md` precisa estar no `nav:`; o build estrito avisa se alguma ficar de fora.
 
+## Excluir um tópico ou uma página
+
+```bash
+make excluir-pagina PAGINA=aprendizado-de-maquina/validacao-cruzada.md
+make excluir-topico SLUG=aprendizado-de-maquina
+```
+
+Os comandos mostram o que será removido e pedem confirmação: digite o nome do arquivo (sem `.md`) ou o slug do tópico. Para pular a confirmação, acrescente `CONFIRMAR=sim`. A entrada sai do `nav:` (e o cartão some da página inicial), e os arquivos **não são apagados de vez**: vão para `.lixeira/<data-hora>/`, junto com uma cópia do `mkdocs.yml` anterior. Para desfazer, copie-os de volta. Se outras páginas tinham links para o conteúdo excluído, o comando lista quais são; corrija-as antes do próximo `make build`. Quando não precisar mais das cópias, apague a pasta `.lixeira/`, que é ignorada pelo git.
+
 ## Comandos (`make help`)
 
 | Comando | Ação |
@@ -91,6 +100,7 @@ Cria `docs/aprendizado-de-maquina/validacao-cruzada.md` e a coloca no fim do tó
 | `make build` | Build estrito (falha em avisos e links quebrados) |
 | `make deploy` | Publica o site no GitHub Pages (ramo `gh-pages`) |
 | `make novo-topico` / `make nova-pagina` | Cria um tópico / uma página (veja acima) |
+| `make excluir-topico` / `make excluir-pagina` | Exclui um tópico / uma página (com confirmação; cópias em `.lixeira/`) |
 | `make figuras` / `make figuras-mne` | Guia de EEG: regenera figuras (sintéticas / com dados reais) |
 | `make tabelas` | Guia de EEG: tabelas de montagens (MNE), BIDS (schema oficial) e modelos (Braindecode) |
 | `make bibliografia` | Guia de EEG: regenera a bibliografia consolidada |
