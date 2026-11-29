@@ -3,8 +3,8 @@
 topico:
   descricao: "Ferramentas interativas que rodam no navegador, sem instalar nada: por enquanto, um visualizador de arquivos de EEG."
   icone: material/tools
-  ia: true
-  ia_nota: "Página e visualizador gerados com o Claude Opus 5.5."
+  #ia: False
+  #ia_nota: "Página e visualizador gerados com o Claude Opus 5.5."
 ---
 
 # Ferramentas online
