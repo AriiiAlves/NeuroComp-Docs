@@ -338,8 +338,7 @@
 
 /* ---------------------------------------------------------------- sobre */
 .nc-sobre {
-  max-width: 46rem;
-  margin: 3rem auto 1rem;
+  margin: 3rem 0 1rem;
   padding-top: 1.6rem;
   border-top: 1px solid var(--md-default-fg-color--lightest);
 }
