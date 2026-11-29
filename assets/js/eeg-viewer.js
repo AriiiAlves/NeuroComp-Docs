@@ -4,13 +4,16 @@
  * Lê arquivos EDF/EDF+/BDF localmente (nada é enviado a servidores), aplica
  * montagens (referencial, média comum, bipolar longitudinal/transversal),
  * filtros de exibição (passa-alta, passa-baixa, notch; Butterworth 2ª ordem,
- * fase zero), e mostra o espectro (Welch) do canal selecionado.
+ * fase zero), e mostra o espectro (Welch) do canal selecionado e o de todos
+ * os canais, cada um com a cor da sua posição na cabeça (como o
+ * `raw.compute_psd().plot()` do MNE-Python).
  *
  * Sem dependências. Para editar: as funções principais são
  *   parseEDF()        -> leitura do arquivo
  *   buildMontage()    -> definição das derivações
  *   render()          -> desenho dos traços
- *   renderPSD()       -> espectro
+ *   renderPSD()       -> espectro do canal selecionado
+ *   renderPSDTodos()  -> espectro de todos os canais + mapa de cores na cabeça
  * O dado de demonstração é sintético (gerarDemo()).
  */
 (function () {
@@ -19,6 +22,9 @@
   // ------------------------------------------------------------------ utilidades
   const $ = (id) => document.getElementById(id);
   const ALIAS = { T3: "T7", T4: "T8", T5: "P7", T6: "P8" };
+  // Posições 2D idealizadas do sistema 10-10 (vista de cima, nariz para cima, raio 1 =
+  // equador da cabeça), as mesmas das figuras do guia (scripts/figuras/desenho.py).
+  const POS = { A1: [-1.060, -0.120], A2: [1.060, -0.120], AF3: [-0.229, 0.648], AF4: [0.229, 0.648], AF7: [-0.470, 0.647], AF8: [0.470, 0.647], AFz: [0.000, 0.600], C1: [-0.200, 0.000], C2: [0.200, 0.000], C3: [-0.400, 0.000], C4: [0.400, 0.000], C5: [-0.600, 0.000], C6: [0.600, 0.000], CP1: [-0.188, -0.232], CP2: [0.188, -0.232], CP3: [-0.377, -0.251], CP4: [0.377, -0.251], CP5: [-0.568, -0.258], CP6: [0.568, -0.258], CPz: [0.000, -0.200], Cz: [0.000, 0.000], F1: [-0.156, 0.443], F10: [0.809, 0.588], F2: [0.156, 0.443], F3: [-0.316, 0.471], F4: [0.316, 0.471], F5: [-0.480, 0.481], F6: [0.480, 0.481], F7: [-0.647, 0.470], F8: [0.647, 0.470], F9: [-0.809, 0.588], FC1: [-0.188, 0.232], FC2: [0.188, 0.232], FC3: [-0.377, 0.251], FC4: [0.377, 0.251], FC5: [-0.568, 0.258], FC6: [0.568, 0.258], FCz: [0.000, 0.200], FT10: [0.951, 0.309], FT7: [-0.761, 0.247], FT8: [0.761, 0.247], FT9: [-0.951, 0.309], Fp1: [-0.247, 0.761], Fp2: [0.247, 0.761], Fpz: [0.000, 0.800], Fz: [0.000, 0.400], Iz: [0.000, -1.000], M1: [-1.000, -0.300], M2: [1.000, -0.300], O1: [-0.247, -0.761], O2: [0.247, -0.761], Oz: [0.000, -0.800], P1: [-0.156, -0.443], P10: [0.809, -0.588], P2: [0.156, -0.443], P3: [-0.316, -0.471], P4: [0.316, -0.471], P5: [-0.480, -0.481], P6: [0.480, -0.481], P7: [-0.647, -0.470], P8: [0.647, -0.470], P9: [-0.809, -0.588], PO3: [-0.229, -0.648], PO4: [0.229, -0.648], PO7: [-0.470, -0.647], PO8: [0.470, -0.647], POz: [0.000, -0.600], Pz: [0.000, -0.400], T10: [1.000, 0.000], T7: [-0.800, 0.000], T8: [0.800, 0.000], T9: [-1.000, 0.000], TP10: [0.951, -0.309], TP7: [-0.761, -0.247], TP8: [0.761, -0.247], TP9: [-0.951, -0.309] };
 
   function normalizarNome(n) {
     // "EEG Fp1-REF" -> "Fp1"; "T3" -> "T7"; "FP1" -> "Fp1"; "CZ" -> "Cz"
@@ -415,6 +421,110 @@
       `janela ${st.t0.toFixed(1)}–${(st.t0 + c.janela).toFixed(1)} s · filtros: HP ${c.hp || "—"} / LP ${c.lp || "—"} / notch ${c.notch || "—"} Hz` +
       ` · polaridade ${c.negUp ? "negativo para cima (clínica)" : "positivo para cima"}`;
     renderPSD();
+    renderPSDTodos();
+  }
+
+  // ------------------------------------------------------------------ PSD de todos os canais
+  function posicaoDerivacao(d) {
+    // posição de uma derivação: o eletrodo (+) ou, se houver um único (−), o ponto médio
+    const nomes = st.rec.canais.map((c) => c.nomeNorm);
+    const p = d.mais.map((i) => POS[nomes[i]]);
+    if (p.some((v) => !v)) return null;
+    if (d.menos.length === 1) {
+      const q = POS[nomes[d.menos[0]]];
+      if (!q) return null;
+      return [(p[0][0] + q[0]) / 2, (p[0][1] + q[1]) / 2];
+    }
+    return p[0];
+  }
+
+  function coresEspaciais(posicoes) {
+    // Como as "spatial colors" do MNE: R, G e B vêm das coordenadas normalizadas
+    // (esquerda→direita, trás→frente, borda→vértice) dos canais presentes.
+    const val = posicoes.filter(Boolean);
+    if (!val.length) return posicoes.map(() => "#888");
+    const xs = val.map((v) => v[0]), ys = val.map((v) => v[1]), zs = val.map((v) => 1 - Math.hypot(v[0], v[1]));
+    const norm = (v, a) => (v - Math.min(...a)) / (Math.max(...a) - Math.min(...a) || 1);
+    return posicoes.map((v) => {
+      if (!v) return "#9e9e9e";
+      const r = norm(v[0], xs), g = norm(v[1], ys), b = norm(1 - Math.hypot(v[0], v[1]), zs);
+      return `rgb(${Math.round(30 + 200 * r)},${Math.round(30 + 180 * g)},${Math.round(30 + 200 * b)})`;
+    });
+  }
+
+  function renderPSDTodos() {
+    const cv = $("eeg-psd-todos");
+    if (!cv || !st.cache) return;
+    const fs = st.rec.sfreq;
+    const { ctx, w, h } = prepararCanvas(cv);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+    const fmax = Math.min(fs / 2, 60);
+    const esq = 54, base = 26, topo = 22, dir = 10;
+    const espectros = st.cache.map((y) => {
+      if (y.length < 64) return null;
+      const { f, p } = welch(y, fs);
+      const v = [];
+      f.forEach((fi, k) => { if (fi >= 0.5 && fi <= fmax) v.push([fi, 10 * Math.log10(p[k] + 1e-12)]); });
+      return v;
+    });
+    const todos = espectros.filter(Boolean).flat().map((v) => v[1]).sort((a, b) => a - b);
+    if (!todos.length) return;
+    const ymin = todos[Math.floor(todos.length * 0.002)], ymax = todos[todos.length - 1];
+    const X = (fi) => esq + fi / fmax * (w - esq - dir);
+    const Y = (v) => topo + (1 - (v - ymin) / (ymax - ymin + 1e-9)) * (h - topo - base);
+    const posicoes = st.montagem.map(posicaoDerivacao);
+    const cores = coresEspaciais(posicoes);
+    st.insetPos = [];
+    // grade e eixos
+    ctx.strokeStyle = "#eee"; ctx.lineWidth = 1; ctx.font = "11px sans-serif"; ctx.fillStyle = "#555";
+    for (let fi = 0; fi <= fmax; fi += 10) {
+      ctx.beginPath(); ctx.moveTo(X(fi), topo); ctx.lineTo(X(fi), h - base); ctx.stroke();
+      ctx.fillText(fi + "", X(fi) - 4, h - 8);
+    }
+    const passo = (ymax - ymin) > 40 ? 10 : 5;
+    for (let v = Math.ceil(ymin / passo) * passo; v <= ymax; v += passo) {
+      ctx.beginPath(); ctx.moveTo(esq, Y(v)); ctx.lineTo(w - dir, Y(v)); ctx.stroke();
+      ctx.fillText(v + "", esq - 26, Y(v) + 4);
+    }
+    ctx.fillText("frequência (Hz)", w - 110, h - 8);
+    ctx.save(); ctx.translate(13, h / 2 + 34); ctx.rotate(-Math.PI / 2); ctx.fillText("dB (µV²/Hz)", 0, 0); ctx.restore();
+    // uma curva por canal (o selecionado por último, mais grosso)
+    const ordem = espectros.map((_, k) => k).filter((k) => k !== st.sel).concat([st.sel]);
+    for (const k of ordem) {
+      const v = espectros[k];
+      if (!v) continue;
+      ctx.strokeStyle = cores[k]; ctx.globalAlpha = k === st.sel ? 1 : 0.75;
+      ctx.lineWidth = k === st.sel ? 2.4 : 1;
+      ctx.beginPath();
+      v.forEach(([fi, y], i) => (i ? ctx.lineTo(X(fi), Y(y)) : ctx.moveTo(X(fi), Y(y))));
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#333"; ctx.font = "11px sans-serif";
+    ctx.fillText(`Espectro de todos os canais (Welch, janela visível) · destaque: ${st.montagem[st.sel].nome}`, esq, topo - 7);
+    // cabeça em miniatura no canto superior direito, com a cor de cada canal
+    const R = Math.min(52, (h - topo - base) / 2 - 8), cx = w - dir - R - 14, cy = topo + R + 10;
+    ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.fillRect(cx - R - 12, cy - R - 12, 2 * R + 24, 2 * R + 22);
+    ctx.strokeStyle = "#555"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - R * 0.16, cy - R * 0.99); ctx.lineTo(cx, cy - R * 1.12); ctx.lineTo(cx + R * 0.16, cy - R * 0.99); ctx.stroke();
+    for (const s of [-1, 1]) {
+      ctx.beginPath(); ctx.ellipse(cx + s * R * 1.03, cy, R * 0.06, R * 0.18, 0, 0, 2 * Math.PI); ctx.stroke();
+    }
+    posicoes.forEach((p, k) => {
+      if (!p) return;
+      const px = cx + p[0] * R * 0.95, py = cy - p[1] * R * 0.95;
+      st.insetPos.push([px, py, k]);
+      ctx.fillStyle = cores[k];
+      ctx.beginPath(); ctx.arc(px, py, k === st.sel ? 4.2 : 2.8, 0, 2 * Math.PI); ctx.fill();
+      if (k === st.sel) { ctx.strokeStyle = "#000"; ctx.lineWidth = 1.2; ctx.stroke(); }
+    });
+    const semPos = posicoes.filter((p) => !p).length;
+    if (semPos) {
+      ctx.fillStyle = "#777"; ctx.font = "9px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`${semPos} sem posição (cinza)`, cx, cy + R + 8);
+      ctx.textAlign = "left";
+    }
   }
 
   function renderPSD() {
@@ -501,6 +611,14 @@
       };
       leitor.readAsArrayBuffer(f);
     });
+    if ($("eeg-psd-todos")) $("eeg-psd-todos").addEventListener("click", (e) => {
+      // clique num ponto da cabeça em miniatura seleciona o canal
+      if (!st.rec || !st.insetPos) return;
+      const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let melhor = null, dmin = 8;
+      for (const [px, py, k] of st.insetPos) { const d = Math.hypot(px - x, py - y); if (d < dmin) { dmin = d; melhor = k; } }
+      if (melhor !== null) { st.sel = melhor; render(); }
+    });
     $("eeg-canvas").addEventListener("click", (e) => {
       if (!st.rec) return;
       const r = e.target.getBoundingClientRect();
@@ -525,5 +643,5 @@
   else document.addEventListener("DOMContentLoaded", iniciar);
 
   // exporta para testes
-  window.EEGViewer = { parseEDF, parseTAL, welch, filtrar, normalizarNome, buildMontage, gerarDemo };
+  window.EEGViewer = { parseEDF, parseTAL, welch, filtrar, normalizarNome, buildMontage, gerarDemo, coresEspaciais, POS };
 })();

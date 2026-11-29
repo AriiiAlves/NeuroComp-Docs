@@ -205,10 +205,6 @@
          <lastmod>2026-11-29</lastmod>
     </url>
     <url>
-         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg/04-visualizacao/visualizador-web/</loc>
-         <lastmod>2026-11-29</lastmod>
-    </url>
-    <url>
          <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg/05-analise/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
@@ -386,6 +382,46 @@
     </url>
     <url>
          <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg/referencias/glossario/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/conceitos-essenciais/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/exemplo-guiado-sono-ds006576/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/instalacao/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/passo-1-pre-processar/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/passo-2-modelos-e-umaps/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/passo-3-relatorio-e-demo-py/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/eeg-fm-analyzer/solucao-de-problemas/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/ferramentas/</loc>
+         <lastmod>2026-11-29</lastmod>
+    </url>
+    <url>
+         <loc>https://ariiialves.github.io/NeuroComp-Docs/ferramentas/visualizador-de-eeg/</loc>
          <lastmod>2026-11-29</lastmod>
     </url>
 </urlset>
