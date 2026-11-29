@@ -154,7 +154,7 @@ nav:
   - Início: index.md
 
   # ── Tópico: Guia Técnico em EEG (docs/eeg/) ─────────────────────────
-  - Guia Técnico em EEG:
+  - Da Neurociência ao EEG (Guia Técnico):
       - eeg/index.md
       - Como usar este guia: eeg/como-usar.md
       - 1. Neurociência:
