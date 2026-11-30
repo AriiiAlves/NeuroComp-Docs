@@ -1,23 +1,25 @@
 # Redes Neurais (Primeiro Estudo)
 
-Esse estudo foi meu primeiro contato com redes neurais. Todos os cálculos e explicações foram baseados no vídeo do 3Blue1Brown. 
+Esse estudo foi meu primeiro contato com redes neurais. Todos os cálculos e explicações foram baseados no vídeo do 3Blue1Brown.
+
+Penso em fazer um guia melhor, pois aprendi muito mais a fundo coisas sobre redes neurais após ter feito essas notas. Quando for possível, o farei aqui.
 
 <div class="nc-videos">
   <figure class="nc-video">
-    <iframe src="https://www.youtube.com/watch?v=aircAruvnKk&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" title="But what is a neural network? | Deep learning chapter 1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe src="https://www.youtube-nocookie.com/embed/aircAruvnKk?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" title="But what is a neural network? | Deep learning chapter 1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     <figcaption><strong>Vídeo 1</strong> · But what is a neural network?</figcaption>
   </figure>
   <figure class="nc-video">
-    <iframe src="https://www.youtube.com/watch?v=IHZwWFHWa-w&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=2" title="Gradient descent, how neural networks learn | Deep learning chapter 2" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe src="https://www.youtube-nocookie.com/embed/IHZwWFHWa-w?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=2" title="Gradient descent, how neural networks learn | Deep learning chapter 2" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     <figcaption><strong>Vídeo 2</strong> · Gradient descent, how neural networks learn</figcaption>
   </figure>
   <figure class="nc-video">
-    <iframe src="https://www.youtube.com/watch?v=Ilg3gGewQ5U&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=3" title="What is the retropopagation really doing? | Deep learning chapter 3" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <figcaption><strong>Vídeo 3</strong> · What is the retropopagation really doing?</figcaption>
+    <iframe src="https://www.youtube-nocookie.com/embed/Ilg3gGewQ5U?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=3" title="What is the backpropagation really doing? | Deep learning chapter 3" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <figcaption><strong>Vídeo 3</strong> · What is the backpropagation really doing?</figcaption>
   </figure>
   <figure class="nc-video">
-    <iframe src="https://www.youtube.com/watch?v=tIeHLnjs5U8&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=4" title="Retropopagation calculus | Deep learning chapter 3" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <figcaption><strong>Vídeo 4</strong> · Retropopagation calculus</figcaption>
+    <iframe src="https://www.youtube-nocookie.com/embed/tIeHLnjs5U8?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=4" title="backpropagation calculus | Deep learning chapter 3" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <figcaption><strong>Vídeo 4</strong> · backpropagation calculus</figcaption>
   </figure>
 </div>
 
