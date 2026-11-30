@@ -19,9 +19,10 @@
 
 ## Regras ao editar (todo o site)
 1. Toda página nova precisa entrar no `nav:` do `mkdocs.yml`, dentro do seu tópico. Novos tópicos entram acima do marcador `# ── NEW TOPICS`.
-2. Links internos são relativos entre arquivos `.md` (o MkDocs os converte). O build estrito acusa links quebrados.
-3. Não reescreva o conteúdo autoral dos tópicos que o usuário escreve: ajuste estrutura e formatação apenas quando pedido.
-4. Selos de autoria (`scripts/hook_ia.py`): `ai: true` ("AI Generated") ou `handwritten: true` ("Hand-Written", conteúdo escrito pelo usuário); `ai_note:`/`handwritten_note:` opcionais. No bloco `topic:` do `index.md`, o selo aparece só no cartão da página inicial; na front matter de uma página, aparece abaixo do título (páginas não herdam o selo do tópico). Ao criar um tópico gerado por IA, marque-o com `ai: true`; não marque como IA textos do usuário.
+2. Sub-itens de lista podem usar 2 espaços de recuo: `scripts/hook_listas.py` os converte para os 4 que o Python-Markdown exige.
+3. Links internos são relativos entre arquivos `.md` (o MkDocs os converte). O build estrito acusa links quebrados.
+4. Não reescreva o conteúdo autoral dos tópicos que o usuário escreve: ajuste estrutura e formatação apenas quando pedido.
+5. Selos de autoria (`scripts/hook_ia.py`): `ai: true` ("AI Generated") ou `handwritten: true` ("Hand-Written", conteúdo escrito pelo usuário); `ai_note:`/`handwritten_note:` opcionais. No bloco `topic:` do `index.md`, o selo aparece só no cartão da página inicial; na front matter de uma página, aparece abaixo do título (páginas não herdam o selo do tópico). Ao criar um tópico gerado por IA, marque-o com `ai: true`; não marque como IA textos do usuário.
 
 ## Regras do Guia Técnico em EEG (`docs/eeg/`)
 1. **Não edite `docs/eeg/_gerado/`** nem `docs/eeg/referencias/bibliografia.md` à mão: são gerados por `scripts/`. Snippets são incluídos com `--8<-- "eeg/_gerado/arquivo.md"`.

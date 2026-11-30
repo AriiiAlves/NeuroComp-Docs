@@ -97,6 +97,7 @@ extra_javascript:
 hooks:
   - scripts/hook_topicos.py      # monta os cartões de tópicos da página inicial
   - scripts/hook_traducao.py     # protege código/fórmulas da tradução automática
+  - scripts/hook_listas.py       # aceita sub-itens de lista recuados com 2 espaços
   - scripts/hook_ia.py           # selos de autoria: "AI Generated" (`ai: true`) e "Hand-Written" (`handwritten: true`)
 
 plugins:
@@ -277,6 +278,16 @@ nav:
       - "Passo 3: relatório e demo.py": eeg-fm-analyzer/passo-3-relatorio-e-demo-py.md
       - "Exemplo guiado: sono (ds006576)": eeg-fm-analyzer/exemplo-guiado-sono-ds006576.md
       - "Solução de problemas": eeg-fm-analyzer/solucao-de-problemas.md
+
+  # ── Topic: Notas de Livros (docs/notas-de-livros/) ────────────────────
+  - "Notas de Livros":
+      - notas-de-livros/index.md
+      - "O Cérebro e sua Mente: Uma Introdução à Neurociência Computacional": notas-de-livros/o-cerebro-e-sua-mente-uma-introducao-a-neurociencia-computacional.md
+
+  # ── Topic: Deep Learning from Scratch (docs/deep-learning/) ───────────
+  - "Deep Learning from Scratch":
+      - deep-learning/index.md
+      - "Redes Neurais": deep-learning/redes-neurais.md
 
   # ── NEW TOPICS: add new topics above this line ─────────────────────
   # Use `make new-topic SLUG=... TITLE="..."` to create the folder and this entry.
